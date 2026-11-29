@@ -32,7 +32,7 @@ https://axiomordo.com/meriden
 
 The next step, for companies that need a fuller readiness workflow, is the PSC Inspection AI Readiness Kit:
 
-https://meridencompliance.axiomordo.com/products/psc-inspection-ai-kit
+https://www.meridencompliance.com/kits/psc-inspection-ai-readiness-kit
 
 ## Facebook seafarer group post
 
@@ -175,6 +175,6 @@ That is what the PSC Inspection AI Readiness Kit is built for.
 It is a practical toolkit for maritime QHSE teams that want to pressure-test readiness before the PSCO does.
 
 PSC Inspection AI Readiness Kit:
-https://meridencompliance.axiomordo.com/products/psc-inspection-ai-kit
+https://www.meridencompliance.com/kits/psc-inspection-ai-readiness-kit
 
 Phil

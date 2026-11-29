@@ -986,7 +986,7 @@ function BrandPage({ brand }: { brand: Brand }) {
   );
 }
 function MeridenPage() {
-  const destination = "https://www.meridencompliance.com/";
+  const destination = "/platforms/meriden";
   useEffect(() => {
     window.location.replace(destination);
   }, []);
@@ -996,7 +996,7 @@ function MeridenPage() {
         <h1 className="text-3xl font-semibold">Meriden Compliance</h1>
         <p className="mt-5 text-lg text-white/70">
           Maritime AI governance documentation and specialist support.
-          Visit our dedicated website for current information and enquiries.
+          Browse the Meriden Compliance product directory.
         </p>
         <a href={destination} className="mt-8 inline-block rounded-full bg-[#147568] px-6 py-3 font-semibold">
           Visit Meriden Compliance
