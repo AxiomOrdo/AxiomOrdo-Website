@@ -10,7 +10,7 @@ export function activateSignalPage(source, origin) {
   if (!allowedHost || url.protocol !== 'https:' || url.origin !== origin || url.username || url.password || url.port) {
     throw new Error('SIGNAL_PORTAL_ORIGIN must be the verified HTTPS Signal origin.');
   }
-  const action = '<div class="actions"><a class="link-btn" href="' + url.origin + '/">Check a website for free</a><a href="#services">What your grade means</a></div>';
+  const action = '<div class="actions"><a class="link-btn" href="' + url.origin + '/">Check a website for free</a><a href="/signal/sample-report.html">View a sample report</a></div>';
   const services = `<section class="section" id="services" aria-labelledby="offers"><div class="wrap">
     <h2 id="offers">What your grade means</h2>
     <p>An A is the top grade. For grades B to E, you can buy the full automated report for £197 plus applicable tax. It arrives by email and stays available in your account.</p>

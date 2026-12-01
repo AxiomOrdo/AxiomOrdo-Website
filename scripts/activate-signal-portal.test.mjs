@@ -13,6 +13,7 @@ test('activated page leads to the verified portal and states the price', () => {
     assert.match(content, /What could keep your expertise out of the answer/);
     assert.match(content, /id="main"/);
     assert.match(content, /id="services"/);
+    assert.match(content, /href="\/signal\/sample-report\.html"/);
     assert.doesNotMatch(content, /check for yourself/);
   }
   assert.doesNotMatch(page,/Coming soon|Bookings and online payments are not open/i);
