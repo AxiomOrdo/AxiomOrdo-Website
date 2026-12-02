@@ -45,10 +45,11 @@ test('every public rendered inner page has one matching initial-HTML breadcrumb 
       const result = await page.evaluate(() => {
         const find = value => Array.isArray(value) ? value.flatMap(find) : value && typeof value === 'object' ? [...(value['@type'] === 'BreadcrumbList' ? [value] : []), ...find(value['@graph'])] : [];
         return {
+          language:document.documentElement.lang.split('-')[0],
           canonical:document.querySelector('link[rel="canonical"]')?.href,
           noindex:document.querySelector('meta[name="robots"]')?.content.includes('noindex'),
           schemas:[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(n => find(JSON.parse(n.textContent))),
-          navs:[...document.querySelectorAll('nav[aria-label="Breadcrumb"]')].map(nav => ({
+          navs:[...document.querySelectorAll('nav[aria-label="Breadcrumb"], nav[aria-label="Ruta de navegación"]')].map(nav => ({
             ordered:!!nav.querySelector('ol'),
             items:[...nav.querySelectorAll('li')].map(li => ({name:li.textContent.replace(/›/g,'').trim(),href:li.querySelector('a')?.getAttribute('href'),current:!!li.querySelector('[aria-current="page"]')})),
           })),
@@ -73,7 +74,7 @@ test('every public rendered inner page has one matching initial-HTML breadcrumb 
         if(i < items.length-1) assert.equal(new URL(nav.items[i].href,result.canonical).href,item.item);
         else { assert.equal(nav.items[i].href,undefined); assert.ok(nav.items[i].current); assert.equal(item.item,result.canonical); }
       });
-      assert.equal(items[0].name,'Home'); assert.equal(items[0].item,'https://www.axiomordo.com/');
+      assert.equal(items[0].name,result.language === 'es' ? 'Inicio' : 'Home'); assert.equal(items[0].item,'https://www.axiomordo.com/');
     }
     assert.ok(checked > 50,`checked ${checked} public routes`);
     t.diagnostic(`Verified ${checked} public inner pages from deployment routes.`);
