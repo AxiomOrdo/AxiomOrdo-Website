@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ordo Signal analiza cómo encuentran e interpretan tu web los buscadores y las herramientas de IA.">
+  <title>Ordo Signal | Auditoría de visibilidad web</title>
+  <link rel="canonical" href="https://www.axiomordo.com/signal/es/">
+  <link rel="alternate" hreflang="en" href="https://www.axiomordo.com/signal">
+  <link rel="alternate" hreflang="es" href="https://www.axiomordo.com/signal/es/">
+  <script type="application/ld+json" data-breadcrumbs>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.axiomordo.com/"},{"@type":"ListItem","position":2,"name":"Ordo Signal","item":"https://www.axiomordo.com/signal/es/"}]}</script>
+  <style>
+    :root{color-scheme:light;--navy:#0d182b;--sapphire:#1b3153;--ivory:#f4f0e7;--champagne:#d0b17a;--ink:#142238;--muted:#455369;--line:#c9c2b6;--light:#d3dced}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ivory);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    h1,h2,h3,p{margin:0}h1,h2,.grade{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    a{color:inherit;text-underline-offset:.24em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3265a0;outline-offset:4px}
+    .wrap{width:min(calc(100% - 2rem),70rem);margin-inline:auto}
+    .mast,.site-breadcrumbs,.hero,.footer{background:var(--navy);color:var(--ivory)}
+    .mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem;border-bottom:1px solid #58647a}
+    .brand{font-weight:750;text-decoration:none}
+    .site-breadcrumbs ol{display:flex;gap:.55rem;flex-wrap:wrap;list-style:none;padding:.65rem 0;margin:0 auto;color:var(--light);font-size:.85rem}
+    .site-breadcrumbs li{display:flex;gap:.55rem}
+    .hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2.25rem,5vw,4rem)}
+    .identity{display:flex;align-items:center;gap:.85rem}
+    .identity img{display:block;width:3.25rem;height:auto;border-radius:4px}
+    .identity span{font-size:.95rem;font-weight:720}.identity small{display:block;color:var(--light);font-size:.8rem;font-weight:400}
+    h1{font-size:clamp(2.55rem,6.2vw,5.2rem);line-height:1.02;letter-spacing:-.045em;max-width:16ch;margin:1rem 0 .65rem;text-wrap:balance}
+    .lede{color:var(--light);font-size:clamp(1rem,2vw,1.2rem);max-width:65ch}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:1rem;margin-top:1.7rem}
+    .instrument,.sample,.card,.example{border:1px solid var(--line);border-radius:.55rem;padding:clamp(1.15rem,3vw,1.7rem)}
+    .instrument{background:var(--ivory);color:var(--ink)}
+    .instrument h2{margin-top:0}.instrument p,.summary,.card p,.example p{color:var(--muted)}
+    .sample{background:var(--sapphire);border-color:#425879;text-align:center;display:grid;align-content:center;justify-items:center}
+    .sample .grade{font-size:clamp(4.2rem,9vw,6rem);line-height:1;padding:.35rem 0 .6rem;margin:.5rem 0 .65rem;width:100%;border-block:1px solid #8996ae}
+    .kicker,.badge{font-size:.76rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+    .sample .kicker{color:#f0d39e}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem 1.1rem;margin-top:1rem}
+    .link-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;border:1px solid transparent;border-radius:.32rem;background:var(--champagne);padding:.6rem 1.05rem;color:var(--navy);font:inherit;font-weight:760;text-decoration:none;cursor:pointer}
+    .link-btn:hover{background:#e1c493}.link-btn:disabled{cursor:wait}
+    h2{font-size:clamp(1.75rem,3.7vw,2.65rem);line-height:1.16;letter-spacing:-.025em;margin:.35rem 0 .65rem}
+    h3{font-size:1.15rem;line-height:1.3;margin:.55rem 0}
+    .section{padding:clamp(2.3rem,5vw,3.75rem) 0}.section+.section{border-top:1px solid var(--line)}
+    .summary{max-width:68ch}.example{max-width:68ch;margin-top:1rem;border-left:4px solid #92713e;background:#fffdf8}.example p+p{margin-top:.5rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1.3rem}
+    .card{background:#fffdf8}.badge{display:inline-block;background:#e9e2d4;color:#554019;border-radius:.25rem;padding:.28rem .5rem}
+    .footer{padding:2rem 0;font-size:.88rem}.footer p+p{margin-top:.35rem}
+    .skip{position:absolute;left:.75rem;top:-10rem;padding:.5rem;color:var(--navy);background:var(--champagne);z-index:2}.skip:focus{top:.75rem}
+    .mast a:focus-visible,.site-breadcrumbs a:focus-visible,.sample a:focus-visible,.footer a:focus-visible{outline-color:#f0d39e}
+    @media(max-width:42rem){.hero-grid{grid-template-columns:minmax(0,1fr)}.sample{text-align:left;justify-items:start}.sample .grade{font-size:4rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+    .instrument .hint{font-size:.88rem;margin-top:.7rem}
+    .sample p{color:var(--light)}
+    #main{scroll-margin-top:1rem}
+    @media(max-width:28rem){.mast .wrap{flex-wrap:wrap;padding-block:.85rem;gap:.5rem 1rem}.actions{align-items:flex-start;flex-direction:column}.instrument h2{overflow-wrap:anywhere}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="mast"><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">AxiomOrdo</a><a href="/signal/" lang="en" hreflang="en">English</a><a href="#services">Servicios</a></nav></header>
+  <nav class="site-breadcrumbs" aria-label="Ruta de navegación"><ol class="wrap"><li><a href="https://www.axiomordo.com/">Inicio</a></li><li><span aria-hidden="true">›</span><span aria-current="page">Ordo Signal</span></li></ol></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap">
+        <div class="identity"><img src="/signal/ordo-signal.jpg" width="104" height="104" alt=""><span>Ordo Signal<small>Un servicio de AxiomOrdo</small></span></div>
+        <h1 id="intro">¿Es fácil encontrar tu web?</h1>
+        <p class="lede">Descubre si los buscadores y las herramientas de IA pueden encontrar tus páginas y entender qué ofrece tu empresa.</p>
+        <div class="hero-grid">
+          <div class="instrument" aria-labelledby="instrument-title">
+            <h2 id="instrument-title">Obtén una calificación gratuita de tu web</h2>
+            <p>Introduce la dirección de tu web para comprobar si los buscadores y las herramientas de IA pueden acceder a tus páginas y entender su contenido.</p>
+            <div class="actions"><a class="link-btn" data-signal-portal href="https://signal-web-36268973764.europe-west2.run.app/?lang=es">Comprobar mi web gratis</a><a href="/signal/sample-report.html" hreflang="en">Ver el informe de ejemplo (en inglés)</a></div>
+            <p class="hint">El informe de ejemplo utiliza una empresa ficticia.</p>
+          </div>
+          <aside class="sample" aria-label="Calificación de ejemplo: C, resultado ilustrativo">
+            <span class="kicker">Calificación de ejemplo</span>
+            <span class="grade" aria-hidden="true">C</span>
+            <p>Resultado ilustrativo</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="checks">
+      <div class="wrap">
+        <h2 id="checks">Qué muestra la auditoría completa</h2>
+        <p class="summary">Revisamos cómo llega un buscador a tus páginas de servicios, si puede identificar quién firma el contenido y si encuentra las fuentes que respaldan lo que publicas. El informe indica dónde se pierde esa información y qué merece la pena corregir primero.</p>
+        <div class="example"><p><strong>Por ejemplo</strong></p><p>Un posible cliente busca asesoramiento sobre una nueva obligación de notificación. Tu web explica el cambio, pero no identifica al autor, no indica cuándo se revisó el texto ni enlaza a la norma. El cliente encuentra la información, pero no puede saber quién la respalda ni si sigue vigente.</p></div>
+      </div>
+    </section>
+    <section class="section" id="services" aria-labelledby="offers">
+      <div class="wrap">
+        <div class="kicker">Servicios</div>
+        <h2 id="offers">De la calificación al plan de acción</h2>
+        <p class="summary">Empieza con la calificación gratuita. Si tienes una pregunta sobre el informe o necesitas ayuda para aplicar los cambios, <a href="mailto:sales@axiomordo.com?subject=Consulta%20sobre%20Ordo%20Signal">escríbenos</a>.</p>
+        <div class="grid">
+          <article class="card"><h3>Auditoría inicial</h3><p>Revisión de las páginas públicas de tu web, con pruebas que respaldan cada hallazgo.</p></article>
+          <article class="card"><h3>Informe de visibilidad web</h3><p>El informe reúne las pruebas de las páginas revisadas. El plan prioriza los cambios según tu calificación y estima un máximo de 10 días laborables para aplicarlos.</p></article>
+          <article class="card"><h3>Implementación de mejoras</h3><p>Si necesitas ayuda para aplicar los cambios recomendados, consúltanos sobre el alcance y la verificación del trabajo.</p></article>
+          <article class="card"><h3>Seguimiento</h3><p>Si quieres repetir la auditoría para comparar qué ha cambiado, consulta las opciones de seguimiento.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <p>Ordo Signal es un servicio de AxiomOrdo Ltd.</p>
+    <p>Sociedad registrada en <span title="England and Wales">Inglaterra y Gales</span> con el número <a href="https://find-and-update.company-information.service.gov.uk/company/17179868">17179868</a>.</p>
+    <p>Domicilio social: <span lang="en">128 City Road, London, United Kingdom, EC1V 2NX</span>.</p>
+    <p><a href="mailto:sales@axiomordo.com">sales@axiomordo.com</a> · <a href="https://www.axiomordo.com/legal/privacy" hreflang="en">Aviso de privacidad (en inglés)</a></p>
+  </div></footer>
+</body>
+</html>

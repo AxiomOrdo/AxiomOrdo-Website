@@ -78,6 +78,8 @@
   "rewrites": [
     { "source": "/signal", "destination": "/signal/index.html" },
     { "source": "/signal/", "destination": "/signal/index.html" },
+    { "source": "/signal/es", "destination": "/signal/es/index.html" },
+    { "source": "/signal/es/", "destination": "/signal/es/index.html" },
     { "source": "/da/login", "destination": "https://da-customer-auth-264218818430.europe-west2.run.app/da/login" },
     { "source": "/da/auth/password", "destination": "https://da-customer-auth-264218818430.europe-west2.run.app/da/auth/password" },
     { "source": "/da/auth/reset", "destination": "https://da-customer-auth-264218818430.europe-west2.run.app/da/auth/reset" },

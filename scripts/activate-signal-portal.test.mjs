@@ -2,24 +2,28 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { activateSignalPage } from './activate-signal-portal.mjs';
-const original = readFileSync(new URL('../public/signal/index.html',import.meta.url),'utf8');
-test('unconfigured deployments retain the enquiry page', () => assert.equal(activateSignalPage(original,''),original));
-test('activated page leads to the verified portal and states the price', () => {
-  const page = activateSignalPage(original,'https://signal.axiomordo.com');
-  assert.match(page,/href="https:\/\/signal\.axiomordo\.com\/"/);
-  assert.match(page,/£197/);
-  for (const content of [original, page]) {
-    assert.match(content, /missing from a buyer’s AI shortlist/);
-    assert.match(content, /What could keep your expertise out of the answer/);
-    assert.match(content, /id="main"/);
-    assert.match(content, /id="services"/);
-    assert.match(content, /href="\/signal\/sample-report\.html"/);
-    assert.doesNotMatch(content, /check for yourself/);
-  }
-  assert.doesNotMatch(page,/Coming soon|Bookings and online payments are not open/i);
-});
-test('rejects unrelated or malformed targets', () => {
-  for (const url of ['https://signal.axiomordo.com.example.org','http://signal.axiomordo.com','https://signal.axiomordo.com/path']) {
-    assert.throws(() => activateSignalPage(original,url));
-  }
-});
+
+const productionOrigin = 'https://signal-web-36268973764.europe-west2.run.app';
+const routes = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).rewrites;
+
+for (const [language, directory, otherPage] of [['en', '', '/signal/es/'], ['es', 'es/', '/signal/']]) {
+  const path = `/signal/${directory}index.html`;
+  const page = readFileSync(new URL(`../public${path}`, import.meta.url), 'utf8');
+
+  test(`${language} landing page links to the free grade, other language and English sample`, () => {
+    assert.ok(routes.some(route => route.source === `/signal/${directory}` && route.destination === path));
+    assert.ok(page.includes(`data-signal-portal href="${productionOrigin}/?lang=${language}"`));
+    assert.ok(page.includes(`href="${otherPage}" lang=`));
+    assert.match(page, /href="\/signal\/sample-report.html" hreflang="en">[^<]*\((?:in English|en inglés)\)/);
+    assert.doesNotMatch(page, /noindex|Coming soon|Próximamente|30-day plan|plan de acción de 30 días/i);
+    assert.equal(activateSignalPage(page, ''), page);
+  });
+
+  test(`overriding the verified portal origin preserves the ${language} page`, () => {
+    const override = 'https://signal.axiomordo.com';
+    assert.equal(activateSignalPage(page, override), page.replace(productionOrigin, override));
+    for (const url of [override + '.example.org', 'http://signal.axiomordo.com', override + '/path']) {
+      assert.throws(() => activateSignalPage(page, url), /verified HTTPS Signal origin/);
+    }
+  });
+}

@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { activateSignalPage } from '../scripts/activate-signal-portal.mjs';
 const html = readFileSync(new URL('../public/signal/index.html', import.meta.url), 'utf8');
 
-test('unconfigured Signal leads with an example, not a non-functional grade form', () => {
+test('Signal leads with a free website grade and an illustrative example', () => {
   assert.match(html, /How easy is it to find your website\?/);
   assert.match(html, /See an example report/);
-  assert.match(html, /Bookings and online payments are not open yet/);
+  assert.match(html, /Check a website for free/);
   assert.doesNotMatch(html, /<form|<input|Get my free grade|View the £197 audit/);
-  assert.match(html, /Example grade<\/span>\s*<span class="grade">B<\/span>\s*<p>Illustrative result/);
+  assert.match(html, /Example grade<\/span>\s*<span class="grade">C<\/span>\s*<p>Illustrative result/);
   assert.equal(activateSignalPage(html, ''), html);
 });
 
@@ -20,10 +20,10 @@ test('preserves logo, sample, navigation, canonical, contact and privacy', () =>
   assert.match(html, /type="application\/ld\+json" data-breadcrumbs/);
 });
 
-test('keeps the pre-existing opt-in portal hook, with no default activation', () => {
+test('keeps the portal origin override and language choice', () => {
   const source = activateSignalPage(html, 'https://signal.axiomordo.com');
-  assert.match(source, /href="https:\/\/signal.axiomordo.com\/"[^>]*>Check a website for free/);
-  assert.match(source, /What your grade means/);
+  assert.match(source, /href="https:\/\/signal\.axiomordo\.com\/\?lang=en"[^>]*>Check a website for free/);
+  assert.match(source, /up to 10 working days/);
   assert.doesNotMatch(source, /Bookings and online payments are not open yet/);
   assert.throws(() => activateSignalPage(html, 'https://unrelated.example'), /verified HTTPS Signal origin/);
 });
