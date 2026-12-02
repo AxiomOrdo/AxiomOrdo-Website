@@ -36,6 +36,7 @@
     .instrument h2{margin-top:0}.instrument p,.summary,.card p,.example p{color:var(--muted)}
     .sample{background:var(--sapphire);border-color:#425879;text-align:center;display:grid;align-content:center;justify-items:center}
     .sample .grade{font-size:clamp(4.2rem,9vw,6rem);line-height:1;padding:.35rem 0 .6rem;margin:.5rem 0 .65rem;width:100%;border-block:1px solid #8996ae}
+    .sample .grade small{font-size:.33em;white-space:nowrap}
     .kicker,.badge{font-size:.76rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
     .sample .kicker{color:#f0d39e}
     .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem 1.1rem;margin-top:1rem}
@@ -47,6 +48,8 @@
     .summary{max-width:68ch}.example{max-width:68ch;margin-top:1rem;border-left:4px solid #92713e;background:#fffdf8}.example p+p{margin-top:.5rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1.3rem}
     .card{background:#fffdf8}.badge{display:inline-block;background:#e9e2d4;color:#554019;border-radius:.25rem;padding:.28rem .5rem}
+    .card .price{color:var(--ink);font:2rem/1.2 Georgia,serif;margin:.25rem 0 .65rem}
+    .grid+.summary{margin-top:1.3rem}
     .footer{padding:2rem 0;font-size:.88rem}.footer p+p{margin-top:.35rem}
     .skip{position:absolute;left:.75rem;top:-10rem;padding:.5rem;color:var(--navy);background:var(--champagne);z-index:2}.skip:focus{top:.75rem}
     .mast a:focus-visible,.site-breadcrumbs a:focus-visible,.sample a:focus-visible,.footer a:focus-visible{outline-color:#f0d39e}
@@ -56,7 +59,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="/">AxiomOrdo</a><a href="/signal/es/" lang="es" hreflang="es">Español</a><a href="#services">Signal services</a></nav></header>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="/">AxiomOrdo</a><a href="/signal/es/" lang="es" hreflang="es">Español</a><a href="#services">Report prices</a></nav></header>
   <nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li><span aria-hidden="true">›</span><span aria-current="page">Ordo Signal</span></li></ol></nav>
   <main id="main">
     <section class="hero" aria-labelledby="intro">
@@ -72,7 +75,7 @@
           </div>
           <aside class="sample" aria-label="Example grade">
             <span class="kicker">Example grade</span>
-            <span class="grade">C</span>
+            <span class="grade">C <small>(55–69.9)</small></span>
             <p>Illustrative result</p>
           </aside>
         </div>
@@ -93,15 +96,15 @@
     </section>
     <section class="section" id="services" aria-labelledby="offers">
       <div class="wrap">
-        <div class="kicker">Services</div>
-        <h2 id="offers">From your grade to an action plan</h2>
-        <p class="summary">Start with the free grade. If you have a question about the full report or would like help making changes, <a href="mailto:sales@axiomordo.com?subject=Ordo%20Signal%20enquiry">email us</a>.</p>
+        <h2 id="offers">Website visibility report prices</h2>
+        <p class="summary">The free check assesses up to 50 distinct public pages. Your grade shows how many pages Signal assessed and how many addresses it discovered. Each paid report is available in English or Spanish and includes the evidence behind your grade and a prioritised plan for up to 10 working days of implementation.</p>
         <div class="grid">
-          <article class="card"><h3>Readiness audit</h3><p>A first look at public website signals, with evidence behind each finding.</p></article>
-          <article class="card"><h3>Website visibility report</h3><p>Findings from your sampled pages, supporting evidence and a plan tailored to your grade. The plan estimates up to 10 working days to make the recommended changes.</p></article>
-          <article class="card"><h3>Implementation help</h3><p>Ask about the scope of work and how to verify the changes your team makes.</p></article>
-          <article class="card"><h3>Follow-up</h3><p>Ask about repeating an audit to compare what changed on your website.</p></article>
+          <article class="card"><h3>Small Site</h3><p class="price">£197</p><p>Up to 10 public pages and 2 manually reviewed templates.</p></article>
+          <article class="card"><h3>Business</h3><p class="price">£297</p><p>Up to 50 public pages and 3 manually reviewed templates.</p></article>
+          <article class="card"><h3>Ecommerce</h3><p class="price">£497</p><p>Up to 500 public pages and 5 manually reviewed templates.</p></article>
         </div>
+        <p class="summary">Manual review costs £50 per additional template. Your fixed quote names each additional template before checkout. All prices are in GBP, plus applicable tax.</p>
+        <p class="actions"><a href="mailto:sales@axiomordo.com?subject=Ordo%20Signal%20enquiry">Ask about a report, implementation help or a follow-up audit</a></p>
       </div>
     </section>
   </main>

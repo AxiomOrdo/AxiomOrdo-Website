@@ -33,6 +33,7 @@
     .instrument h2{margin-top:0}.instrument p,.summary,.card p,.example p{color:var(--muted)}
     .sample{background:var(--sapphire);border-color:#425879;text-align:center;display:grid;align-content:center;justify-items:center}
     .sample .grade{font-size:clamp(4.2rem,9vw,6rem);line-height:1;padding:.35rem 0 .6rem;margin:.5rem 0 .65rem;width:100%;border-block:1px solid #8996ae}
+    .sample .grade small{font-size:.33em;white-space:nowrap}
     .kicker,.badge{font-size:.76rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
     .sample .kicker{color:#f0d39e}
     .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem 1.1rem;margin-top:1rem}
@@ -44,6 +45,8 @@
     .summary{max-width:68ch}.example{max-width:68ch;margin-top:1rem;border-left:4px solid #92713e;background:#fffdf8}.example p+p{margin-top:.5rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1.3rem}
     .card{background:#fffdf8}.badge{display:inline-block;background:#e9e2d4;color:#554019;border-radius:.25rem;padding:.28rem .5rem}
+    .card .price{color:var(--ink);font:2rem/1.2 Georgia,serif;margin:.25rem 0 .65rem}
+    .grid+.summary{margin-top:1.3rem}
     .footer{padding:2rem 0;font-size:.88rem}.footer p+p{margin-top:.35rem}
     .skip{position:absolute;left:.75rem;top:-10rem;padding:.5rem;color:var(--navy);background:var(--champagne);z-index:2}.skip:focus{top:.75rem}
     .mast a:focus-visible,.site-breadcrumbs a:focus-visible,.sample a:focus-visible,.footer a:focus-visible{outline-color:#f0d39e}
@@ -58,7 +61,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
-  <header class="mast"><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">AxiomOrdo</a><a href="/signal/" lang="en" hreflang="en">English</a><a href="#services">Servicios</a></nav></header>
+  <header class="mast"><nav class="wrap" aria-label="Navegación principal"><a class="brand" href="/">AxiomOrdo</a><a href="/signal/" lang="en" hreflang="en">English</a><a href="#services">Precios</a></nav></header>
   <nav class="site-breadcrumbs" aria-label="Ruta de navegación"><ol class="wrap"><li><a href="https://www.axiomordo.com/">Inicio</a></li><li><span aria-hidden="true">›</span><span aria-current="page">Ordo Signal</span></li></ol></nav>
   <main id="main">
     <section class="hero" aria-labelledby="intro">
@@ -75,7 +78,7 @@
           </div>
           <aside class="sample" aria-label="Calificación de ejemplo: C, resultado ilustrativo">
             <span class="kicker">Calificación de ejemplo</span>
-            <span class="grade" aria-hidden="true">C</span>
+            <span class="grade">C <small>(55–69,9)</small></span>
             <p>Resultado ilustrativo</p>
           </aside>
         </div>
@@ -90,15 +93,15 @@
     </section>
     <section class="section" id="services" aria-labelledby="offers">
       <div class="wrap">
-        <div class="kicker">Servicios</div>
-        <h2 id="offers">De la calificación al plan de acción</h2>
-        <p class="summary">Empieza con la calificación gratuita. Si tienes una pregunta sobre el informe o necesitas ayuda para aplicar los cambios, <a href="mailto:sales@axiomordo.com?subject=Consulta%20sobre%20Ordo%20Signal">escríbenos</a>.</p>
+        <h2 id="offers">Precios del informe de visibilidad web</h2>
+        <p class="summary">La evaluación gratuita revisa hasta 50 páginas públicas distintas. Tu calificación indica cuántas páginas evaluó Signal y cuántas direcciones descubrió. Cada informe de pago está disponible en inglés o español e incluye las pruebas que respaldan tu calificación y un plan de hasta 10 días laborables para aplicar las mejoras por orden de prioridad.</p>
         <div class="grid">
-          <article class="card"><h3>Auditoría inicial</h3><p>Revisión de las páginas públicas de tu web, con pruebas que respaldan cada hallazgo.</p></article>
-          <article class="card"><h3>Informe de visibilidad web</h3><p>El informe reúne las pruebas de las páginas revisadas. El plan prioriza los cambios según tu calificación y estima un máximo de 10 días laborables para aplicarlos.</p></article>
-          <article class="card"><h3>Implementación de mejoras</h3><p>Si necesitas ayuda para aplicar los cambios recomendados, consúltanos sobre el alcance y la verificación del trabajo.</p></article>
-          <article class="card"><h3>Seguimiento</h3><p>Si quieres repetir la auditoría para comparar qué ha cambiado, consulta las opciones de seguimiento.</p></article>
+          <article class="card"><h3>Sitio pequeño</h3><p class="price">197 £</p><p>Hasta 10 páginas públicas y 2 plantillas revisadas manualmente.</p></article>
+          <article class="card"><h3>Empresa</h3><p class="price">297 £</p><p>Hasta 50 páginas públicas y 3 plantillas revisadas manualmente.</p></article>
+          <article class="card"><h3>Comercio electrónico</h3><p class="price">497 £</p><p>Hasta 500 páginas públicas y 5 plantillas revisadas manualmente.</p></article>
         </div>
+        <p class="summary">La revisión manual cuesta 50 £ por cada plantilla adicional. El presupuesto a precio fijo identifica cada plantilla adicional antes del pago. Todos los precios se expresan en libras esterlinas (GBP), más los impuestos aplicables.</p>
+        <p class="actions"><a href="mailto:sales@axiomordo.com?subject=Consulta%20sobre%20Ordo%20Signal">Consúltanos sobre el informe, la aplicación de mejoras o una auditoría de seguimiento</a></p>
       </div>
     </section>
   </main>
