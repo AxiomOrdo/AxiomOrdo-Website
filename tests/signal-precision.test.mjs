@@ -10,7 +10,7 @@ test('Signal leads with a free website grade and an illustrative example', () =>
   assert.match(html, /See an example report/);
   assert.match(html, /Check a website for free/);
   assert.doesNotMatch(html, /<form|<input|Get my free grade|View the £197 audit/);
-  assert.match(html, /Example grade<\/span>\s*<span class="grade">C<\/span>\s*<p>Illustrative result/);
+  assert.match(html, /Example grade<\/span>\s*<span class="grade">C <small>\(55–69\.9\)<\/small><\/span>\s*<p>Illustrative result/);
   assert.equal(activateSignalPage(html, ''), html);
 });
 
@@ -41,14 +41,14 @@ for (const [language, page, tiers, terms] of [
     ['Small Site', '£197', 'Up to 10 public pages and 2 manually reviewed templates'],
     ['Business', '£297', 'Up to 50 public pages and 3 manually reviewed templates'],
     ['Ecommerce', '£497', 'Up to 500 public pages and 5 manually reviewed templates'],
-  ], [/free grade/i, /evidence behind your grade/i, /English or Spanish/, /up to 10 working days/,
+  ], [/up to 50 distinct public pages/i, /evidence behind your grade/i, /English or Spanish/, /up to 10 working days/,
     /£50 per additional template/, /fixed quote names each additional template before checkout/,
     /plus applicable tax/]],
   ['Spanish', spanish, [
     ['Sitio pequeño', '197 £', 'Hasta 10 páginas públicas y 2 plantillas revisadas manualmente'],
     ['Empresa', '297 £', 'Hasta 50 páginas públicas y 3 plantillas revisadas manualmente'],
     ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas y 5 plantillas revisadas manualmente'],
-  ], [/calificación gratuita/i, /pruebas que respaldan tu calificación/, /inglés o español/, /hasta 10 días laborables/,
+  ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /pruebas que respaldan tu calificación/, /inglés o español/, /hasta 10 días laborables/,
     /50 £ por cada plantilla adicional/, /presupuesto a precio fijo identifica cada plantilla adicional antes del pago/,
     /más los impuestos aplicables/]],
 ]) {
