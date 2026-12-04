@@ -8,7 +8,14 @@ const terms = '/armed-forces-discount.html';
 test('central Armed Forces offer describes scope and private claims', () => {
   const page = read('public' + terms);
   assert.match(page, /10% Armed Forces discount/);
-  assert.match(page, /serving personnel and veterans of the UK Armed Forces, and veteran-owned businesses/i);
+  const eligibility = page.match(/<p class="lead">([^<]+)<\/p>/i)?.[1] ?? '';
+  for (const group of [
+    'UK Armed Forces serving personnel',
+    'veterans',
+    'military families',
+    'HM Armed Forces Veteran Card holders',
+    'veteran-owned businesses'
+  ]) assert.ok(eligibility.toLowerCase().includes(group.toLowerCase()), 'Missing eligible group: ' + group);
   assert.ok(page.includes('href="/signal"'));
   assert.ok(page.includes('href="https://www.meridencompliance.com/shop"'));
   assert.match(page, /href="mailto:sales@axiomordo\.com\?subject=Armed%20Forces%20discount">Email us before paying/);
