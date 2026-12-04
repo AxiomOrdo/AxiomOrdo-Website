@@ -10,11 +10,12 @@ for (const [language, directory, otherPage] of [['en', '', '/signal/es/'], ['es'
   const path = `/signal/${directory}index.html`;
   const page = readFileSync(new URL(`../public${path}`, import.meta.url), 'utf8');
 
-  test(`${language} landing page links to the free grade, other language and English sample`, () => {
+  test(`${language} landing page links to the free grade, other language and localised sample`, () => {
     assert.ok(routes.some(route => route.source === `/signal/${directory}` && route.destination === path));
     assert.ok(page.includes(`data-signal-portal href="${productionOrigin}/?lang=${language}"`));
     assert.ok(page.includes(`href="${otherPage}" lang=`));
-    assert.match(page, /href="\/signal\/sample-report.html" hreflang="en">[^<]*\((?:in English|en inglés)\)/);
+    if (language === "es") assert.match(page, /href="\/signal\/es\/sample-report.html" hreflang="es"/);
+    else assert.match(page, /href="\/signal\/sample-report.html" hreflang="en">[^<]*\((?:in English|en inglés)\)/);
     assert.doesNotMatch(page, /noindex|Coming soon|Próximamente|30-day plan|plan de acción de 30 días/i);
     assert.equal(activateSignalPage(page, ''), page);
   });

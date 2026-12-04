@@ -1591,6 +1591,10 @@ function AxiomOrdoHome() {
               positions — across emissions, safety, product compliance, and fire
               safety.
             </p>
+            <p className="mt-6 text-sm leading-6 text-cyan-100">
+              <a href="/armed-forces-discount.html" className="font-semibold underline underline-offset-4">10% Armed Forces discount</a>{" "}
+              on Ordo Signal website audits and Meriden Compliance products.
+            </p>
             <div className="motion-fade mt-10 flex flex-col gap-4 sm:flex-row">
               <CTA to="#platforms">Explore our platforms</CTA>
               <CTA to={ARDS_URL} isExternal secondary>
