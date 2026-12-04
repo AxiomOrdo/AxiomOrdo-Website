@@ -5,7 +5,7 @@ import test from 'node:test';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const terms = '/armed-forces-discount.html';
 
-test('central Armed Forces offer describes scope, private claims and conditional pound-for-pound giving', () => {
+test('central Armed Forces offer describes scope and private claims', () => {
   const page = read('public' + terms);
   assert.match(page, /10% Armed Forces discount/);
   assert.match(page, /serving personnel and veterans of the UK Armed Forces, and veteran-owned businesses/i);
@@ -14,7 +14,7 @@ test('central Armed Forces offer describes scope, private claims and conditional
   assert.match(page, /href="mailto:sales@axiomordo\.com\?subject=Armed%20Forces%20discount">Email us before paying/);
   assert.match(page, /confirm eligibility privately/);
   assert.match(page, /don’t send a service number/);
-  assert.match(page, /Once AxiomOrdo is operating at a profit, we’ll match every pound saved/);
+  assert.doesNotMatch(page, /charities|donation|match every pound/i);
   assert.doesNotMatch(page, /Gate Zero|Covenant (?:signatory|logo)|Employer Recognition/);
 });
 
