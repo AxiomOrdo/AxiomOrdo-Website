@@ -722,6 +722,9 @@ function GroupFooter({ brand }: { brand?: { name: string; accent: string } }) {
           </div>
         </div>
         <div className="mt-10 space-y-6"><CompanyIdentity /><CorporatePolicyLinks /></div>
+        <a href="https://www.britishveteranowned.co.uk/directory/axiomordo-ltd" className="mt-8 inline-flex rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
+          <img src="/images/british-veteran-owned-white.png" alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={144} height={86} loading="lazy" />
+        </a>
         <p className="mt-12 text-xs text-white/60">
           © {new Date().getFullYear()} AxiomOrdo Ltd. All rights reserved.
         </p>
