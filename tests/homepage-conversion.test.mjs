@@ -1,39 +1,45 @@
 // Initial-HTML checks for the AxiomOrdo homepage. They replace the tests that
 // required the Meriden-first design and the ownership FAQ.
 //
-// They read index.html as served, with no browser and no install:
-//   node scripts/prerender.mjs && node --test tests/
+// They read index.html as served, with JavaScript disabled in Chromium:
+//   node scripts/prerender-homepage.mjs && node --test tests/
 //
 // Several assertions pin the current state of a status gate. When a gate is
-// opened in src/content/site.ts, change the matching assertion in the same
+// opened in src/homepage/content.ts, change the matching assertion in the same
 // commit, so a gate can never open by accident.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import playwright from "../apps/aopdf/node_modules/playwright/index.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const head = html.slice(0, html.indexOf("<body"));
 const body = html.slice(html.indexOf('<div id="root">'), html.indexOf("<!--/root"));
 
-const plain = (s) =>
-  s
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
-
+// Parse with the browser HTML parser; never approximate entity decoding or tag stripping.
+const browser = await playwright.chromium.launch();
+let snapshot;
+try {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  await context.route('**/*', route => route.abort());
+  const page = await context.newPage();
+  await page.setContent(html, { waitUntil: 'domcontentloaded' });
+  snapshot = await page.evaluate(() => {
+    const text = element => element.innerText.replace(/\s+/g, ' ').trim();
+    return {
+      text: text(document.querySelector('#root')),
+      footer: text(document.querySelector('footer')),
+      headings: [...document.querySelectorAll('h1')].map(text),
+      links: [...document.querySelectorAll('#root a')].map(a => ({
+        href: a.getAttribute('href') ?? '', tool: a.dataset.tool,
+        placement: a.dataset.placement, label: text(a),
+      })),
+    };
+  });
+} finally { await browser.close(); }
+const { links, text } = snapshot;
 const attr = (attrs, name) => (new RegExp(`${name}="([^"]*)"`).exec(attrs) || [])[1];
-const links = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
-  href: attr(m[1], "href") ?? "",
-  tool: attr(m[1], "data-tool"),
-  placement: attr(m[1], "data-placement"),
-  label: plain(m[2]),
-}));
-const text = plain(body);
 const AO = "";
 const MERIDEN = "https://www.meridencompliance.com";
 
@@ -42,12 +48,12 @@ test("the page is in the initial HTML, with crawlable links", () => {
   for (const l of links) {
     assert.ok(l.href, `link "${l.label}" has no href`);
     assert.ok(l.label, `link to ${l.href} has no text`);
-    assert.ok(!l.href.startsWith("javascript:"), `link "${l.label}" is not a real destination`);
+    assert.ok(new Set(["https:", "http:", "mailto:"]).has(new URL(l.href, "https://www.axiomordo.com").protocol), `link "${l.label}" is not a real destination`);
   }
 });
 
 test("one h1 carries the group promise, and it is not a Meriden hero", () => {
-  const h1 = [...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => plain(m[1]));
+  const h1 = snapshot.headings;
   assert.equal(h1.length, 1);
   assert.equal(h1[0], "Audits and document tools that show their working.");
   assert.doesNotMatch(h1[0], /meriden|maritime/i);
@@ -138,9 +144,9 @@ test("existing article URLs are preserved, with the title as the anchor", () => 
 
 test("company identity is in the footer and the ownership FAQ is gone", () => {
   const footer = body.slice(body.indexOf("<footer"));
-  assert.match(plain(footer), /company number 17179868/);
+  assert.match(snapshot.footer, /company number 17179868/);
   assert.ok(footer.includes(`href="${AO}/legal/ico-registration/"`));
-  assert.match(plain(footer), /ICO registration ZC216112/);
+  assert.match(snapshot.footer, /ICO registration ZC216112/);
   assert.ok(footer.includes(`href="${AO}/company/about"`));
   assert.doesNotMatch(text, /Who runs AxiomOrdo|What can you buy from AxiomOrdo today/);
 });
