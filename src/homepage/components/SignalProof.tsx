@@ -68,7 +68,7 @@ export function SignalProof({ repeatAction }: { repeatAction: boolean }) {
             <p className="mt-5 text-sm leading-6 text-muted">{proof.sampleNote}</p>
             <a href={proof.exampleReport.href} data-tool="ordo-signal" data-placement="example-report"
               className="mt-5 inline-flex min-h-11 items-center rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-ink">
-              <LabelWithArrow label={proof.exampleReport.label} />
+              <span><LabelWithArrow label={proof.exampleReport.label} /></span>
             </a>
           </article>
         </div>
