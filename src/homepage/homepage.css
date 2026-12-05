@@ -1,0 +1,42 @@
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Surfaces */
+  --color-graphite: #050810; /* group header and footer */
+  --color-carbon: #0b0f18; /* the single dark panel */
+  --color-paper: #f6f3eb; /* page */
+  --color-card: #fffdf8; /* raised surface on paper */
+
+  /* Text */
+  --color-ink: #102638;
+  --color-navy: #19364d;
+  --color-muted: #41586c;
+  --color-mist: #c4d8e9; /* body text on dark */
+  --color-haze: #acb8cb; /* secondary text on dark */
+
+  /* Lines and accents */
+  --color-line: #d8e4e7; /* section dividers on paper */
+  --color-edge: #c9c2b6; /* card borders on paper */
+  --color-gold: #c6a460; /* accent rule, focus ring on dark */
+  --color-champagne: #d0b17a; /* Ordo Signal primary button */
+  --color-blue: #1167ba; /* links and focus ring on paper */
+  --color-evidence: #62bbff; /* accent on the dark panel */
+
+  /* Status marks. Each is paired with a shape and words, never colour alone. */
+  --color-open: #147568;
+  --color-partial: #7a5c12;
+  --color-closed: #54687c;
+}
+
+
+.conversion-homepage { -webkit-font-smoothing: antialiased; }
+.conversion-homepage h1, .conversion-homepage h2, .conversion-homepage h3 { text-wrap: balance; }
+.conversion-homepage [id] { scroll-margin-top: 1.25rem; }
+.conversion-homepage :focus-visible { outline: 2px solid #1167ba; outline-offset: 4px; }
+.conversion-homepage .on-dark :focus-visible { outline-color: #c6a460; }
+.conversion-homepage .brand-mark { display: block; aspect-ratio: 1; background: url('/images/axiomordo-logo.png') center / contain no-repeat; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .conversion-homepage *, .conversion-homepage *::before, .conversion-homepage *::after { transition-duration: 0.01ms !important; }
+}
