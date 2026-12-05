@@ -110,97 +110,107 @@ after(async () => {
   server?.kill("SIGTERM");
 });
 
-test("homepage leads reviewers to the working AO-PDF interface and synthetic files", async () => {
+test("homepage leads buyers to the Meriden shop, Gate Zero pilot and insights", async () => {
   const page = await browser.newPage();
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /open ao-pdf/i }).waitFor(),
+    page.getByRole("link", { name: /explore the meriden shop/i }).first().waitFor(),
   );
   assert.equal(
-    await page.getByRole("link", { name: /open ao-pdf/i }).getAttribute("href"),
-    "/ao-pdf/",
+    await page.getByRole("link", { name: /explore the meriden shop/i }).first().getAttribute("href"),
+    "https://www.meridencompliance.com/shop",
   );
-  assert.equal(
-    await page.getByRole("link", { name: /synthetic source document a/i }).getAttribute("href"),
-    "/samples/axiomordo-synthetic-source-a.pdf",
+  assert.ok(
+    await page.getByRole("link", { name: /view gate zero/i }).count() >= 1,
+    "Gate Zero pilot link should be visible",
   );
-  assert.equal(
-    await page.getByRole("link", { name: /synthetic source document b/i }).getAttribute("href"),
-    "/samples/axiomordo-synthetic-source-b.pdf",
+  assert.ok(
+    await page.getByRole("link", { name: /browse all insights/i }).count() >= 1,
+    "Insights link should be visible",
   );
-
+  const body = await page.locator("body").innerText();
+  assert.doesNotMatch(body, /try document assurance/i);
+  assert.doesNotMatch(body, /nine specialist platforms/i);
+  assert.doesNotMatch(body, /nine platforms/i);
+  assert.doesNotMatch(body, /in development/i);
+  assert.doesNotMatch(body, /register interest/i);
+  assert.doesNotMatch(body, /seeking venture funding/i);
+  assert.doesNotMatch(body, /placeholder hub/i);
   await page.close();
 });
 
-test("homepage makes company identity, founder verification and funding intent public", async () => {
+test("homepage makes company identity and founder verification public", async () => {
   const page = await browser.newPage();
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("heading", { name: /axiomordo is seeking venture funding/i }).waitFor(),
+    page.getByRole("heading", { name: /who runs axiomordo/i }).waitFor(),
   );
   assert.equal(
-    await page.getByRole("link", { name: /sales@axiomordo\.com/i }).first().getAttribute("href"),
-    "mailto:sales@axiomordo.com?subject=Venture%20funding%20enquiry",
-  );
-  await assert.doesNotReject(() =>
-    page.getByRole("heading", { name: /phillip inzaghi/i }).waitFor(),
-  );
-  assert.equal(
-    await page.getByRole("link", { name: /verify.*companies house/i }).getAttribute("href"),
+    await page.getByRole("link", { name: /verify.*companies house/i }).first().getAttribute("href"),
     "https://find-and-update.company-information.service.gov.uk/company/17179868/officers",
   );
-
+  assert.ok(
+    await page.getByRole("link", { name: /ico registration zc216112/i }).count() >= 1,
+    "ICO registration should be linked from the homepage",
+  );
   await page.close();
 });
 
-test("Gate Zero is described as a paid SaaS product in pilot qualification", async () => {
+test("Gate Zero is presented as a construction evidence pilot with an enquiry path", async () => {
   const page = await browser.newPage();
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   const body = await page.locator("body").innerText();
 
-  assert.match(body, /paid SaaS product/i);
-  assert.match(body, /pilot qualification/i);
-  assert.match(body, /recurring workspace subscriptions/i);
+  assert.match(body, /Gate Zero/);
+  assert.match(body, /construction evidence/i);
+  assert.match(body, /pilot enquiries are open/i);
+  assert.match(body, /building safety regulator/i);
+  assert.doesNotMatch(body, /buy now/i);
   assert.doesNotMatch(body, /download a sample handover/i);
   assert.doesNotMatch(body, /recorded engine results/i);
-
+  const enquiry = page.getByRole("link", { name: /enquire about a gate zero pilot/i });
+  assert.equal(await enquiry.getAttribute("href"), "mailto:sales@axiomordo.com?subject=Pilot%20access%20%E2%80%94%20repository%20review");
   await page.close();
 });
 
-test("JavaScript-independent fallback exposes the same verification path", async () => {
+test("JavaScript-independent fallback exposes the same buyer paths", async () => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "load" });
   const body = await page.locator("body").innerText();
 
-  assert.match(body, /AO-PDF/);
+  assert.match(body, /Meriden/);
+  assert.match(body, /Gate Zero/);
   assert.match(body, /Phillip Inzaghi/);
-  assert.match(body, /seeking venture funding/i);
+  assert.doesNotMatch(body, /seeking venture funding/i);
+  assert.doesNotMatch(body, /try document assurance/i);
   assert.equal(
-    await page.getByRole("link", { name: /open ao-pdf/i }).getAttribute("href"),
-    "/ao-pdf/",
+    await page.getByRole("link", { name: /explore the meriden shop/i }).first().getAttribute("href"),
+    "https://www.meridencompliance.com/shop",
   );
 
   await context.close();
 });
 
-test("reviewer journey remains visible on a mobile viewport", async () => {
+test("buyer journey remains visible on a mobile viewport", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /open ao-pdf/i }).waitFor(),
+    page.getByRole("link", { name: /explore the meriden shop/i }).first().waitFor(),
   );
   await assert.doesNotReject(() =>
-    page.getByRole("heading", { name: /axiomordo is seeking venture funding/i }).waitFor(),
+    page.getByRole("heading", { name: /what can you buy from axiomordo today/i }).waitFor(),
   );
+  const body = await page.locator("body").innerText();
+  assert.doesNotMatch(body, /seeking venture funding/i);
 
   await page.close();
 });
@@ -262,7 +272,7 @@ test("AO-PDF merges both public samples into a downloaded two-page file", async 
   await page.close();
 });
 
-test("pre-rendered company page connects the founder, products and funding contact", async () => {
+test("pre-rendered company page connects the founder and current offers", async () => {
   const html = await readFile(
     new URL("../public/architecture-v2/routes/company/about.html", import.meta.url),
     "utf8",
@@ -270,20 +280,20 @@ test("pre-rendered company page connects the founder, products and funding conta
 
   assert.match(html, /Phillip Inzaghi/);
   assert.match(html, /company\/17179868\/officers/);
-  assert.match(html, /AO-PDF/);
+  assert.match(html, /meridencompliance\.com\/shop/);
   assert.match(html, /https:\/\/gate-zero\.tech\//);
-  assert.match(html, /AxiomOrdo is seeking venture funding/);
-  assert.match(html, /mailto:sales@axiomordo\.com\?subject=Venture%20funding%20enquiry/);
+  assert.match(html, /\/signal/);
+  assert.doesNotMatch(html, /seeking venture funding/i);
+  assert.doesNotMatch(html, /Venture%20funding%20enquiry/);
 });
 
-
-test("Document Assurance is discoverable separately from AO-PDF", async () => {
+test("Document Assurance is not promoted from the homepage while direct trial routes are preserved", async () => {
   const page = await browser.newPage();
   try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(baseUrl);
-    assert.equal(await page.getByRole("link", { name: "Try Document Assurance →" }).getAttribute("href"), "/da");
+    assert.equal(await page.getByRole("link", { name: "Try Document Assurance →" }).count(), 0);
     assert.deepEqual(errors, []);
     const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
     assert.equal(config.framework, "vite");
