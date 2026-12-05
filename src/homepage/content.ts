@@ -290,6 +290,12 @@ export const company = {
   lastReviewed: { iso: "2026-12-05", display: "5 December 2026" },
 };
 
+export const veteranOwned = {
+  href: "https://www.britishveteranowned.co.uk/directory/axiomordo-ltd",
+  image: "/images/british-veteran-owned-white.png",
+  label: "British Veteran Owned",
+};
+
 export const companyLinks: LinkItem[] = [
   { label: "About AxiomOrdo", href: `${AO}/company/about` },
   { label: "Founder: Phillip Inzaghi", href: `${AO}/authors/phillip-inzaghi` },
@@ -303,7 +309,7 @@ export const companyLinks: LinkItem[] = [
   { label: "ICO registration ZC216112", href: `${AO}/legal/ico-registration/` },
   {
     label: "British Veteran Owned listing",
-    href: "https://www.britishveteranowned.co.uk/directory/axiomordo-ltd",
+    href: veteranOwned.href,
   },
   { label: "Armed Forces discount", href: `${AO}/armed-forces-discount.html` },
 ];
