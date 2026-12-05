@@ -57,6 +57,7 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
     [data-armed-forces-discount]{margin-block:.85rem;color:inherit}
   </style>
+  <link rel="stylesheet" href="/analytics/clarity-consent.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -120,5 +121,15 @@
       <p><a href="https://www.britishveteranowned.co.uk/directory/axiomordo-ltd"><img src="/images/british-veteran-owned-white.png" alt="AxiomOrdo Ltd is verified by British Veteran Owned" width="144" height="86" loading="lazy"></a></p>
     </div>
   </footer>
+  <details id="analytics-settings" hidden data-clarity-mask="true">
+    <summary>Analytics settings</summary>
+    <p>With your permission, Microsoft Clarity records clicks, scrolling and how these two public pages are used so we can improve them. It is optional and you can change your choice here at any time. <a href="/legal/cookies">Cookie notice</a></p>
+    <div data-analytics-actions>
+      <button type="button" data-analytics-accept>Allow analytics</button>
+      <button type="button" data-analytics-decline>Keep analytics off</button>
+    </div>
+    <p role="status" data-analytics-status></p>
+  </details>
+  <script defer src="/analytics/clarity-consent.js"></script>
 </body>
 </html>

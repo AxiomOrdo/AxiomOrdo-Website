@@ -1,0 +1,25 @@
+#analytics-settings {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1rem max(1.25rem, calc((100% - 76rem) / 2));
+  color: #f6f3eb;
+  background: #0b0f19;
+  border-top: 1px solid #697386;
+  font: 0.9375rem/1.5 system-ui, sans-serif;
+}
+#analytics-settings summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; align-content: center; }
+#analytics-settings p { margin: 0 0 .75rem; max-width: 48rem; }
+#analytics-settings a { color: inherit; text-decoration: underline; }
+#analytics-settings [data-analytics-actions] { display: flex; flex-wrap: wrap; gap: .5rem; }
+#analytics-settings button {
+  min-height: 2.75rem;
+  padding: .375rem .75rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #aab3c2;
+  border-radius: .25rem;
+  font: inherit;
+  cursor: pointer;
+}
+#analytics-settings button:disabled { color: #aab3c2; cursor: default; }
+#analytics-settings :focus-visible { outline: 2px solid #92deff; outline-offset: 3px; }
