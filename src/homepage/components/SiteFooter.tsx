@@ -1,4 +1,4 @@
-import { company, companyLinks, groupBrands, legalLinks, tools } from "../content";
+import { company, companyLinks, groupBrands, legalLinks, tools, veteranOwned } from "../content";
 import { Container } from "./ui";
 
 interface FooterItem {
@@ -49,6 +49,10 @@ export function SiteFooter() {
               className="mt-1 inline-flex min-h-11 items-center text-sm text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
             >
               {company.email}
+            </a>
+            <a href={veteranOwned.href} className="mt-5 flex w-fit flex-col gap-2 rounded text-sm text-mist underline-offset-4 hover:text-white hover:underline">
+              <img src={veteranOwned.image} alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={1920} height={1146} className="h-auto w-36" loading="lazy" />
+              <span>{veteranOwned.label}</span>
             </a>
           </div>
 
