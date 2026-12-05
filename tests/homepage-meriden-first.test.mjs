@@ -79,3 +79,27 @@ test('llms.txt summarises current offers with canonical destinations', () => {
   assert.match(llms, /axiomordo\.com\/signal/);
   assert.doesNotMatch(llms, /coming soon/i);
 });
+
+test('E02 hybrid: graphite header, paper homepage, one dark Gate Zero panel, no homepage motion', () => {
+  const source = read('src/App.tsx');
+  const home = source.slice(source.indexOf('function AxiomOrdoHome()'), source.indexOf('// App Router'));
+  // No motion-dependent visibility on the homepage (other pages out of scope).
+  assert.ok(!home.includes('motion-fade'), 'homepage must not use motion-fade');
+  assert.ok(!home.includes('motion-drift'), 'homepage must not use motion-drift');
+  // Meriden paper body with deep-ocean ink and shield navy/gold accents.
+  assert.ok(home.includes('#F6F3EB'), 'paper background');
+  assert.ok(home.includes('#102638'), 'deep-ocean ink');
+  assert.ok(home.includes('#19364D'), 'shield navy');
+  assert.ok(home.includes('#C6A460'), 'shield gold accent rule');
+  // Exactly one dark Gate Zero panel (carbon) inside the paper body.
+  assert.ok(home.includes('#0B0F18'), 'Gate Zero carbon panel');
+  assert.ok(home.includes('#62BBFF'), 'Gate Zero evidence blue');
+  assert.equal((home.match(/background: "#0B0F18"/g) || []).length, 1, 'only the Gate Zero panel uses the carbon background');
+  // Graphite group header.
+  const nav = source.slice(source.indexOf('function GroupNav()'), source.indexOf('function GroupFooter'));
+  assert.ok(nav.includes('bg-[#050810]'), 'graphite header background');
+  assert.ok(nav.includes('focus-visible:outline'), 'visible focus in header navigation');
+  // Bounded self-audit proof line, mirrored in the crawlable fallback.
+  assert.ok(home.includes('99 URLs attempted, 91 distinct pages assessed'));
+  assert.ok(read('index.html').includes('99 URLs attempted, 91 distinct pages assessed'));
+});

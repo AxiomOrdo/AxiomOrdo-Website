@@ -623,9 +623,9 @@ function BrandNav({ brand, cta }: { brand: { name: string; accent: string; href:
 
 function GroupNav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/25 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#C4D8E9]/20 bg-[#050810]">
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 text-white sm:px-8" aria-label="Primary">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
           <img
             src="/images/axiomordo-logo.png"
             alt="AxiomOrdo"
@@ -640,19 +640,19 @@ function GroupNav() {
           </div>
         </Link>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium sm:gap-5 sm:text-sm">
-          <a href={MERIDEN_HOME_URL} className="text-white/75 transition hover:text-white">
+          <a href={MERIDEN_HOME_URL} className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             Meriden Compliance
           </a>
-          <a href={INSIGHTS_CANONICAL_URL} className="text-white/75 transition hover:text-white">
+          <a href={INSIGHTS_CANONICAL_URL} className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             Insights
           </a>
-          <Link to="/company/about" className="text-white/75 transition hover:text-white">
+          <Link to="/company/about" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             About
           </Link>
-          <Link to="/contact" className="text-white/75 transition hover:text-white">
+          <Link to="/contact" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             Contact
           </Link>
-          <a href={GATE_ZERO_URL} className="shrink-0 rounded-full border border-cyan-300/40 px-3 py-1.5 text-cyan-100 transition hover:bg-cyan-300/10 sm:px-4 sm:py-2">
+          <a href={GATE_ZERO_URL} className="shrink-0 rounded-full border border-[#29BAF2]/50 px-3 py-1.5 text-[#7DD3FC] transition hover:bg-[#29BAF2]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2] sm:px-4 sm:py-2">
             Gate Zero pilot ↗
           </a>
         </div>
@@ -1590,8 +1590,10 @@ function AxiomOrdoHome() {
     },
   ];
 
+  const goldRule = <div aria-hidden="true" className="mt-5 h-[3px] w-14 rounded-full bg-[#C6A460]" />;
+
   return (
-    <main className="text-white" style={{ background: "#050810" }}>
+    <main className="bg-[#F6F3EB] text-[#102638]" style={{ background: "#F6F3EB", color: "#102638" }}>
       {/* Organization and FAQ structured data are served in the static
           index.html fallback so they are present in the initial HTML. */}
       <PageSeo
@@ -1602,41 +1604,39 @@ function AxiomOrdoHome() {
       <GroupNav />
 
       {/* ── Hero: what is available now ── */}
-      <section className="relative min-h-screen overflow-hidden">
-        <img
-          src="/images/axiomordo-evidence-engine.jpg"
-          alt="Regulatory intelligence operations"
-          className="motion-drift absolute inset-0 h-full w-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,8,16,0.97)_0%,rgba(5,8,16,0.78)_45%,rgba(5,8,16,0.25)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#050810] to-transparent" />
-
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-16 pt-32 sm:px-8">
+      <section className="border-b border-[#D8E4E7]">
+        <div className="mx-auto max-w-7xl px-5 pb-16 pt-36 sm:px-8 sm:pt-40">
           <div className="max-w-3xl">
-            <p className="motion-fade text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#1167BA]">
               AxiomOrdo Ltd
             </p>
-            <h1 className="motion-fade mt-6 text-5xl font-semibold tracking-[-0.04em] text-white sm:text-7xl lg:text-8xl">
+            <h1 className="mt-6 text-5xl font-semibold tracking-[-0.04em] text-[#102638] sm:text-7xl lg:text-8xl">
               Practical maritime compliance tools for ship and shore teams.
             </h1>
-            <p className="motion-fade mt-7 max-w-2xl text-xl leading-8 text-white/60 sm:text-2xl sm:leading-9">
+            {goldRule}
+            <p className="mt-7 max-w-2xl text-xl leading-8 text-[#41586C] sm:text-2xl sm:leading-9">
               Editable templates and guidance for ship managers and QHSE teams,
               built around the work they need to document, review and verify.
             </p>
-            <div className="motion-fade mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <CTA to={MERIDEN_SHOP_URL} isExternal>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <a
+                href={MERIDEN_SHOP_URL}
+                className="inline-flex items-center justify-center rounded-full bg-[#19364D] px-7 py-3.5 text-sm font-semibold text-[#F6F3EB] transition hover:bg-[#102638] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]"
+              >
                 Explore the Meriden shop
-              </CTA>
-              <a href={INSIGHTS_CANONICAL_URL} className="text-sm font-semibold text-cyan-100 underline underline-offset-4 transition hover:text-white">
+              </a>
+              <a href={INSIGHTS_CANONICAL_URL} className="text-sm font-semibold text-[#1167BA] underline underline-offset-4 transition hover:text-[#102638] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                 Read our insights
               </a>
             </div>
-            <div className="motion-fade mt-10 flex flex-wrap items-center gap-4">
-              <a href="https://www.britishveteranowned.co.uk/directory/axiomordo-ltd" className="inline-flex shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
-                <img src="/images/british-veteran-owned-white.png" alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={144} height={86} loading="lazy" />
-              </a>
-              <p className="max-w-sm text-sm leading-6 text-cyan-100">
-                <a href="/armed-forces-discount.html" className="font-semibold underline underline-offset-4">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <span className="inline-flex shrink-0 rounded-xl bg-[#102638] p-2">
+                <a href="https://www.britishveteranowned.co.uk/directory/axiomordo-ltd" className="inline-flex rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A460]">
+                  <img src="/images/british-veteran-owned-white.png" alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={144} height={86} loading="lazy" />
+                </a>
+              </span>
+              <p className="max-w-sm text-sm leading-6 text-[#41586C]">
+                <a href="/armed-forces-discount.html" className="font-semibold text-[#102638] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   10% Armed Forces discount on Meriden products
                 </a>{" "}
                 — eligibility details linked.
@@ -1648,65 +1648,66 @@ function AxiomOrdoHome() {
 
       {/* ── Available now: Meriden, with a direct answer first ── */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="available-now">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/40">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#1167BA]">
           Available now
         </p>
-        <h2 id="available-now" className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+        <h2 id="available-now" className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-[#19364D] sm:text-5xl">
           What can you buy from AxiomOrdo today?
         </h2>
-        <ul className="mt-8 max-w-3xl space-y-4 text-lg leading-8 text-white/60">
+        {goldRule}
+        <ul className="mt-8 max-w-3xl space-y-4 text-lg leading-8 text-[#41586C]">
           <li>
-            <a href={MERIDEN_SHOP_URL} className="font-semibold text-white underline underline-offset-4">Meriden Compliance templates and guidance</a>{" "}
+            <a href={MERIDEN_SHOP_URL} className="font-semibold text-[#102638] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">Meriden Compliance templates and guidance</a>{" "}
             for maritime teams — browse packs and individual templates in the Meriden shop.
           </li>
           <li>
-            <a href={SIGNAL_PATH} className="font-semibold text-white underline underline-offset-4">An Ordo Signal website readiness audit</a>{" "}
+            <a href={SIGNAL_PATH} className="font-semibold text-[#102638] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">An Ordo Signal website readiness audit</a>{" "}
             — start with a free grade, then see the evidence behind it.
           </li>
           <li>
-            <a href={GATE_ZERO_URL} className="font-semibold text-white underline underline-offset-4">Gate Zero</a>{" "}
+            <a href={GATE_ZERO_URL} className="font-semibold text-[#102638] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">Gate Zero</a>{" "}
             is available by pilot enquiry for construction evidence checking. It is not sold as a self-serve purchase on this page.
           </li>
         </ul>
 
         <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h3 className="text-2xl font-semibold tracking-tight text-[#19364D] sm:text-3xl">
               Meriden Compliance
             </h3>
-            <p className="mt-5 text-lg leading-8 text-white/60">
+            <p className="mt-5 text-lg leading-8 text-[#41586C]">
               Meriden provides editable Word templates with matching PDFs for
               controlling AI use inside maritime safety management systems:
               what may be entered, what must be checked, who signs off, and who
               remains accountable.
             </p>
-            <ul className="mt-6 space-y-3 text-base leading-7 text-white/55">
+            <ul className="mt-6 space-y-3 text-base leading-7 text-[#41586C]">
               <li>
-                <span className="font-semibold text-white">Core 25 pack:</span> 25 editable
+                <span className="font-semibold text-[#102638]">Core 25 pack:</span> 25 editable
                 Word templates with matching PDFs covering day-to-day AI governance checks.
               </li>
               <li>
-                <span className="font-semibold text-white">Full 63 library:</span> Core 25 plus
+                <span className="font-semibold text-[#102638]">Full 63 library:</span> Core 25 plus
                 38 additional governance documents — 63 titles in total, with 3 separate support documents.
               </li>
               <li>
-                <span className="font-semibold text-white">Individual templates:</span> buy one
+                <span className="font-semibold text-[#102638]">Individual templates:</span> buy one
                 Core 25 template, or choose 10 templates to fill gaps in procedures you already have.
               </li>
             </ul>
-            <p className="mt-6 text-base leading-7 text-white/50">
+            <p className="mt-6 text-base leading-7 text-[#41586C]">
               Templates are documents to adapt, review and approve inside your
               safety management system. They do not certify compliance, and
               implementation or training is separate unless agreed. Current
               packs, prices and checkout availability are shown in the{" "}
-              <a href={MERIDEN_SHOP_URL} className="font-semibold text-cyan-100 underline underline-offset-4">
+              <a href={MERIDEN_SHOP_URL} className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                 Meriden shop
               </a>
               .
             </p>
             <a
               href={MERIDEN_SHOP_URL}
-              className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+              className="mt-8 inline-flex rounded-full bg-[#19364D] px-6 py-3 text-sm font-semibold text-[#F6F3EB] transition hover:bg-[#102638] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]"
             >
               Explore the Meriden shop
             </a>
@@ -1718,7 +1719,7 @@ function AxiomOrdoHome() {
               className="aspect-[16/9] w-full rounded-3xl object-cover"
               loading="lazy"
             />
-            <figcaption className="mt-3 text-sm leading-6 text-white/40">
+            <figcaption className="mt-3 text-sm leading-6 text-[#54687C]">
               Meriden guidance covers controlled AI use inside maritime safety
               management systems — documented, reviewed and verified.
             </figcaption>
@@ -1727,20 +1728,21 @@ function AxiomOrdoHome() {
       </section>
 
       {/* ── Trust: who runs AxiomOrdo ── */}
-      <section className="border-y border-white/8 bg-white/[0.02] py-24 sm:py-28" aria-labelledby="who-runs">
+      <section className="border-y border-[#D8E4E7] py-24 sm:py-28" aria-labelledby="who-runs">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/40">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#1167BA]">
               Trust and verification
             </p>
-            <h2 id="who-runs" className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h2 id="who-runs" className="mt-5 text-3xl font-semibold tracking-tight text-[#19364D] sm:text-5xl">
               Who runs AxiomOrdo, and how can I verify it?
             </h2>
+            {goldRule}
           </div>
-          <div className="space-y-6 text-lg leading-8 text-white/60">
+          <div className="space-y-6 text-lg leading-8 text-[#41586C]">
             <p>
               AxiomOrdo Ltd is registered in England and Wales, company number{" "}
-              <a href="https://find-and-update.company-information.service.gov.uk/company/17179868" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">
+              <a href="https://find-and-update.company-information.service.gov.uk/company/17179868" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#102638] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                 17179868
               </a>
               . Its founder and director is Phillip Inzaghi, an ISM Lead Auditor
@@ -1748,29 +1750,34 @@ function AxiomOrdoHome() {
             </p>
             <ul className="space-y-3 text-base leading-7">
               <li>
-                <a href="https://find-and-update.company-information.service.gov.uk/company/17179868/officers" target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-100 underline underline-offset-4">
+                <a href="https://find-and-update.company-information.service.gov.uk/company/17179868/officers" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   Verify Phillip Inzaghi at Companies House
                 </a>{" "}
                 — the public register entry for AxiomOrdo Ltd and its officers.
               </li>
               <li>
-                <a href={ICO_REGISTRATION_PATH} className="font-semibold text-cyan-100 underline underline-offset-4">
+                <a href={ICO_REGISTRATION_PATH} className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   ICO registration ZC216112
                 </a>{" "}
                 — AxiomOrdo Ltd’s data protection registration details and certificate.
               </li>
               <li>
                 Contact us at{" "}
-                <a href={`mailto:${company.contactEmail}`} className="font-semibold text-cyan-100 underline underline-offset-4">
+                <a href={`mailto:${company.contactEmail}`} className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   {company.contactEmail}
                 </a>{" "}
                 or through the{" "}
-                <Link to="/contact" className="font-semibold text-cyan-100 underline underline-offset-4">
+                <Link to="/contact" className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   contact page
                 </Link>
                 . Tell us what you need; we will explain the next step, scope and price before any commitment.
               </li>
             </ul>
+            <p className="text-base leading-7">
+              Ordo Signal is the audit service behind our own website audit of
+              5 December 2026: 99 URLs attempted, 91 distinct pages assessed.
+              That baseline predates this redesign.
+            </p>
             <div className="flex flex-wrap gap-3 pt-2">
               {[
                 "ISM Lead Auditor",
@@ -1783,7 +1790,7 @@ function AxiomOrdoHome() {
               ].map((cred) => (
                 <span
                   key={cred}
-                  className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/55"
+                  className="rounded-full border border-[#19364D]/30 px-4 py-2 text-xs font-medium text-[#19364D]"
                 >
                   {cred}
                 </span>
@@ -1793,26 +1800,32 @@ function AxiomOrdoHome() {
         </div>
       </section>
 
-      {/* ── Gate Zero pilot: separate panel, not a shop product ── */}
+      {/* ── Gate Zero pilot: the one distinct dark block ── */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="gate-zero-pilot">
-        <article className="rounded-[2rem] border border-cyan-300/25 bg-cyan-300/5 p-8 sm:p-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">
+        <article
+          className="p-8 text-[#F2F5FC] sm:p-12"
+          style={{
+            background: "#0B0F18",
+            clipPath: "polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px))",
+          }}
+        >
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#62BBFF]">
             Construction evidence pilot
           </p>
           <h2 id="gate-zero-pilot" className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Gate Zero
           </h2>
-          <p className="mt-5 max-w-3xl text-xl leading-8 text-white/75">
+          <p className="mt-5 max-w-3xl text-xl leading-8 text-[#F2F5FC]">
             Organise and review documents for a construction evidence submission.
           </p>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-white/60">
+          <p className="mt-4 max-w-3xl text-base leading-7 text-[#ACB8CB]">
             Gate Zero checks documentary evidence for a Gateway 2 application, or
             an agreed contributory evidence pack, against specified controls and
             criteria. It identifies missing, inconsistent or unresolved evidence
             and distinguishes customer declarations from attributed designer or
             specialist decisions.
           </p>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-white/60">
+          <p className="mt-4 max-w-3xl text-base leading-7 text-[#ACB8CB]">
             Gate Zero checks documents only. Technical design adequacy remains
             with your competent professionals, and regulatory decisions remain
             with the Building Safety Regulator. Pilot enquiries are open; the
@@ -1820,10 +1833,10 @@ function AxiomOrdoHome() {
             date is promised here.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href={GATE_ZERO_URL} className="inline-flex rounded-full bg-cyan-200 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100">
+            <a href={GATE_ZERO_URL} className="inline-flex rounded-full bg-[#62BBFF] px-6 py-3 text-sm font-semibold text-[#0B0F18] transition hover:bg-[#8fd0ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               View Gate Zero ↗
             </a>
-            <a href={GATE_ZERO_PILOT_ENQUIRY_URL} className="text-sm font-semibold text-cyan-100 underline underline-offset-4 transition hover:text-white">
+            <a href={GATE_ZERO_PILOT_ENQUIRY_URL} className="text-sm font-semibold text-[#62BBFF] underline underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               Enquire about a Gate Zero pilot
             </a>
           </div>
@@ -1831,15 +1844,16 @@ function AxiomOrdoHome() {
       </section>
 
       {/* ── Insights: three published pieces, canonical destinations ── */}
-      <section className="border-t border-white/8 py-24 sm:py-32" aria-labelledby="insights-heading">
+      <section className="border-t border-[#D8E4E7] py-24 sm:py-32" aria-labelledby="insights-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/40">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#1167BA]">
             Insights
           </p>
-          <h2 id="insights-heading" className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h2 id="insights-heading" className="mt-5 text-3xl font-semibold tracking-tight text-[#19364D] sm:text-5xl">
             Read our insights
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/55">
+          {goldRule}
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#41586C]">
             Published analysis by Phillip Inzaghi on maritime QHSE and AI
             governance, with the source trail kept visible. Articles are
             published on the Meriden Compliance website.
@@ -1850,22 +1864,22 @@ function AxiomOrdoHome() {
               <a
                 key={article.title}
                 href={article.href}
-                className="group flex flex-col justify-between rounded-2xl border border-white/8 bg-white/[0.025] p-7 transition hover:border-cyan-300/35"
+                className="group flex flex-col justify-between rounded-2xl border border-[#D8E4E7] bg-white p-7 transition hover:border-[#1167BA]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]"
               >
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-300/70">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#1167BA]">
                     {article.topic}
                   </p>
-                  <h3 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-white">
+                  <h3 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-[#19364D]">
                     {article.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-white/50">{article.blurb}</p>
+                  <p className="mt-3 text-sm leading-6 text-[#41586C]">{article.blurb}</p>
                 </div>
                 <div className="mt-7">
-                  <p className="text-xs font-medium text-white/40">
+                  <p className="text-xs font-medium text-[#54687C]">
                     By Phillip Inzaghi · Published {article.date}
                   </p>
-                  <span className="mt-3 inline-block text-sm font-semibold text-cyan-300 transition group-hover:translate-x-1">
+                  <span className="mt-3 inline-block text-sm font-semibold text-[#1167BA] transition group-hover:translate-x-1">
                     Read article ↗
                   </span>
                 </div>
@@ -1875,12 +1889,12 @@ function AxiomOrdoHome() {
 
           <a
             href={INSIGHTS_CANONICAL_URL}
-            className="mt-10 inline-flex rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+            className="mt-10 inline-flex rounded-full border border-[#19364D] px-6 py-3 text-sm font-semibold text-[#19364D] transition hover:bg-[#19364D] hover:text-[#F6F3EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]"
           >
             Browse all insights
           </a>
 
-          <p className="mt-16 text-xs text-white/35">
+          <p className="mt-16 text-xs text-[#54687C]">
             Homepage last reviewed 5 December 2026.
           </p>
         </div>
