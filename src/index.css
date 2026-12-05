@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./homepage/homepage.css";
 
 :root {
   color: #0f172a;
@@ -16,6 +17,51 @@ body {
   margin: 0;
   min-width: 320px;
 }
+
+/* Initial HTML remains usable before React starts or when JavaScript is off.
+   These selectors disappear with the fallback; other routes are unaffected. */
+#root:has(> .homepage-fallback),
+.homepage-fallback {
+  background: #f6f3eb;
+  color: #102638;
+}
+
+.fallback-header,
+.fallback-footer {
+  background: #050810;
+  color: #c4d8e9;
+  padding: 1.5rem max(1.25rem, calc((100vw - 76rem) / 2));
+}
+
+.fallback-header,
+.fallback-header nav,
+.fallback-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.fallback-header { justify-content: space-between; }
+.fallback-wordmark { display: inline-flex; align-items: center; gap: .75rem; color: white; font-weight: 700; }
+.homepage-fallback { padding: 0 max(1.25rem, calc((100vw - 76rem) / 2)); line-height: 1.75; }
+.homepage-fallback section { padding: 4rem 0; border-bottom: 1px solid #d8e4e7; }
+.homepage-fallback h1 { max-width: 16ch; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.04em; }
+.homepage-fallback h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.2; font-weight: 600; }
+.homepage-fallback h3 { margin-top: 2rem; font-size: 1.5rem; font-weight: 600; }
+.homepage-fallback p, .homepage-fallback ul { margin-top: 1.5rem; max-width: 76ch; }
+.homepage-fallback li + li { margin-top: 1rem; }
+.homepage-fallback a, .fallback-footer a { text-decoration: underline; text-underline-offset: .2em; }
+.homepage-fallback a { color: #1167ba; }
+.homepage-fallback a:focus-visible, .fallback-header a:focus-visible, .fallback-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.fallback-discount { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.fallback-discount img { background: #19364d; border-radius: .5rem; padding: .5rem; }
+.homepage-fallback .fallback-hero > p:nth-of-type(2) > a:first-child { display: inline-block; padding: .75rem 1.5rem; border-radius: 2rem; background: #19364d; color: #f6f3eb; font-weight: 600; text-decoration: none; }
+.homepage-fallback section[aria-labelledby="fallback-gate-zero"] { margin: 4rem 0; padding: 2rem; background: #0b0f18; color: #f2f5fc; }
+.homepage-fallback section[aria-labelledby="fallback-gate-zero"] a { color: #62bbff; }
+.fallback-footer { padding-top: 3rem; padding-bottom: 3rem; line-height: 1.75; }
+.fallback-footer p { margin-top: 1rem; }
+.fallback-footer nav { margin-top: 1rem; }
 
 @keyframes drift {
   0% {

@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import test, { after, before } from "node:test";
 
 import playwright from "../apps/aopdf/node_modules/playwright/index.js";
@@ -110,24 +111,120 @@ after(async () => {
   server?.kill("SIGTERM");
 });
 
-test("homepage leads buyers to the Meriden shop, Gate Zero pilot and insights", async () => {
+// Exercise the built HTML and actual architecture pages, including full-document
+// navigation. Vite's development SPA fallback cannot reveal these regressions.
+async function withBuiltHomepage(run) {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const fixture = createServer(async (request, response) => {
+    try {
+      const pathname = new URL(request.url, 'http://fixture.invalid').pathname;
+      let destination = pathname;
+      for (const rule of config.rewrites) {
+        if (rule.source === pathname) { destination = rule.destination; break; }
+        const prefix = rule.source.split('/:path*')[0];
+        if (rule.source.endsWith('/:path*') && pathname.startsWith(`${prefix}/`)) {
+          destination = rule.destination.replace(':path*', pathname.slice(prefix.length + 1));
+          break;
+        }
+      }
+      const file = pathname === '/' ? new URL('../dist/index.html', import.meta.url)
+        : new URL(`../public${destination}`, import.meta.url);
+      if (pathname !== '/' && !file.href.startsWith(new URL('../public/', import.meta.url).href)) throw new Error('outside fixture');
+      const content = await readFile(file);
+      const type = file.pathname.endsWith('.js') ? 'text/javascript' : file.pathname.endsWith('.png') ? 'image/png' : file.pathname.endsWith('.svg') ? 'image/svg+xml' : 'text/html';
+      response.writeHead(200, { 'Content-Type': type });
+      response.end(content);
+    } catch { response.writeHead(404); response.end('Not found'); }
+  });
+  await new Promise(resolve => fixture.listen(0, '127.0.0.1', resolve));
+  try { await run(`http://127.0.0.1:${fixture.address().port}`); }
+  finally { await new Promise(resolve => fixture.close(resolve)); }
+}
+
+test('built homepage About and Contact links load their server pages', async () => {
+  await withBuiltHomepage(async origin => {
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      try {
+        for (const [path, title] of [['/company/about', 'About AxiomOrdo Ltd'], ['/contact', 'Contact AxiomOrdo']]) {
+          await page.goto(origin, { waitUntil: 'networkidle' });
+          const count = await page.locator(`a[href="${path}"]`).count();
+          assert.ok(count >= 2, 'header and footer paths are present');
+          for (let i = 0; i < count; i++) {
+            await page.goto(origin, { waitUntil: 'networkidle' });
+            await page.locator(`a[href="${path}"]`).nth(i).click();
+            await page.getByRole('heading', { name: title, exact: true }).waitFor({ timeout: 3000 });
+            assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://www.axiomordo.com${path}`);
+          }
+        }
+      } finally { await page.close(); }
+    }
+  });
+});
+
+test('initial homepage is readable and preserves priority navigation without JavaScript', async () => {
+  await withBuiltHomepage(async origin => {
+    for (const width of [1440, 390, 320]) {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      try {
+        await page.goto(origin);
+        const layout = await page.evaluate(() => {
+          const main = document.querySelector('main');
+          const nav = document.querySelector('nav[aria-label="Primary"]');
+          return { background: getComputedStyle(main).backgroundColor, navTop: nav.getBoundingClientRect().top, titleTop: document.querySelector('h1').getBoundingClientRect().top, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.equal(layout.background, 'rgb(246, 243, 235)', 'initial paper background');
+        assert.ok(layout.navTop < layout.titleTop, 'primary navigation precedes the hero');
+        assert.equal(layout.overflow, false);
+        for (const href of ['/contact', '/company/about', '/signal', '/ao-pdf/', 'https://ards.axiomordo.com/', '/legal/ico-registration/']) {
+          assert.ok(await page.locator(`a[href="${href}"]`).count(), `initial HTML preserves ${href}`);
+        }
+        assert.match(await page.locator('body').innerText(), /fully automated customer journey is not yet live/);
+      } finally { await context.close(); }
+    }
+  });
+});
+
+test('homepage footer navigation has readable text contrast', async () => {
+  await withBuiltHomepage(async origin => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(origin, { waitUntil: 'networkidle' });
+      const contrast = await page.locator('nav[aria-label="Footer"] a').first().evaluate(link => {
+        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        const background = getComputedStyle(link.closest('footer')).backgroundColor;
+        ctx.fillStyle = background; ctx.fillRect(0, 0, 1, 1);
+        const bg = ctx.getImageData(0, 0, 1, 1).data;
+        ctx.fillStyle = getComputedStyle(link).color; ctx.fillRect(0, 0, 1, 1);
+        const fg = ctx.getImageData(0, 0, 1, 1).data;
+        const luminance = rgb => [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => { const x = rgb[i] / 255; return sum + weight * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); }, 0);
+        return (luminance(fg) + 0.05) / (luminance(bg) + 0.05);
+      });
+      assert.ok(contrast >= 4.5, `footer contrast ${contrast.toFixed(2)}:1`);
+    } finally { await page.close(); }
+  });
+});
+
+test("homepage leads buyers to Signal options, group brands and insights", async () => {
   const page = await browser.newPage();
   page.setDefaultTimeout(5_000);
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /explore the meriden shop/i }).first().waitFor(),
+    page.getByRole("link", { name: /see audit options/i }).first().waitFor(),
   );
   assert.equal(
-    await page.getByRole("link", { name: /explore the meriden shop/i }).first().getAttribute("href"),
-    "https://www.meridencompliance.com/shop",
+    await page.getByRole("link", { name: /see audit options/i }).first().getAttribute("href"),
+    "/signal#services",
   );
   assert.ok(
-    await page.getByRole("link", { name: /view gate zero/i }).count() >= 1,
+    await page.getByRole("link", { name: /read about the gate zero/i }).count() >= 1,
     "Gate Zero pilot link should be visible",
   );
   assert.ok(
-    await page.getByRole("link", { name: /browse all insights/i }).count() >= 1,
+    await page.getByRole("link", { name: /browse all meriden compliance insights/i }).count() >= 1,
     "Insights link should be visible",
   );
   const body = await page.locator("body").innerText();
@@ -147,11 +244,11 @@ test("homepage makes company identity and founder verification public", async ()
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("heading", { name: /who runs axiomordo/i }).waitFor(),
+    page.getByRole("link", { name: /founder: phillip inzaghi/i }).waitFor(),
   );
   assert.equal(
-    await page.getByRole("link", { name: /verify.*companies house/i }).first().getAttribute("href"),
-    "https://find-and-update.company-information.service.gov.uk/company/17179868/officers",
+    await page.getByRole("link", { name: /companies house record/i }).first().getAttribute("href"),
+    "https://find-and-update.company-information.service.gov.uk/company/17179868",
   );
   assert.ok(
     await page.getByRole("link", { name: /ico registration zc216112/i }).count() >= 1,
@@ -173,8 +270,8 @@ test("Gate Zero is presented as a construction evidence pilot with an enquiry pa
   assert.doesNotMatch(body, /buy now/i);
   assert.doesNotMatch(body, /download a sample handover/i);
   assert.doesNotMatch(body, /recorded engine results/i);
-  const enquiry = page.getByRole("link", { name: /enquire about a gate zero pilot/i });
-  assert.equal(await enquiry.getAttribute("href"), "mailto:sales@axiomordo.com?subject=Pilot%20access%20%E2%80%94%20repository%20review");
+  const enquiry = page.getByRole("link", { name: /read about the gate zero construction evidence pilot/i });
+  assert.equal(await enquiry.getAttribute("href"), "https://gate-zero.tech/");
   await page.close();
 });
 
@@ -191,8 +288,8 @@ test("JavaScript-independent fallback exposes the same buyer paths", async () =>
   assert.doesNotMatch(body, /seeking venture funding/i);
   assert.doesNotMatch(body, /try document assurance/i);
   assert.equal(
-    await page.getByRole("link", { name: /explore the meriden shop/i }).first().getAttribute("href"),
-    "https://www.meridencompliance.com/shop",
+    await page.getByRole("link", { name: /see audit options/i }).first().getAttribute("href"),
+    "/signal#services",
   );
 
   await context.close();
@@ -204,10 +301,10 @@ test("buyer journey remains visible on a mobile viewport", async () => {
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /explore the meriden shop/i }).first().waitFor(),
+    page.getByRole("link", { name: /see audit options/i }).first().waitFor(),
   );
   await assert.doesNotReject(() =>
-    page.getByRole("heading", { name: /what can you buy from axiomordo today/i }).waitFor(),
+    page.getByRole("heading", { name: "Ordo Signal", exact: true }).waitFor(),
   );
   const body = await page.locator("body").innerText();
   assert.doesNotMatch(body, /seeking venture funding/i);
@@ -251,8 +348,8 @@ test("AO-PDF merges both public samples into a downloaded two-page file", async 
   });
   await page.goto(`${baseUrl}/ao-pdf/tools/merge/index.html`, { waitUntil: "networkidle" });
   await page.locator('input[type="file"]').setInputFiles([
-    new URL("../public/samples/axiomordo-synthetic-source-a.pdf", import.meta.url).pathname,
-    new URL("../public/samples/axiomordo-synthetic-source-b.pdf", import.meta.url).pathname,
+    fileURLToPath(new URL("../public/samples/axiomordo-synthetic-source-a.pdf", import.meta.url)),
+    fileURLToPath(new URL("../public/samples/axiomordo-synthetic-source-b.pdf", import.meta.url)),
   ]);
 
   const downloadPromise = page.waitForEvent("download");
@@ -312,4 +409,53 @@ test("Document Assurance is not promoted from the homepage while direct trial ro
   } finally {
     await page.close();
   }
+});
+
+test('built homepage works with keyboard, labels its sample and fits mobile widths', async () => {
+  await withBuiltHomepage(async origin => {
+    for (const width of [320, 390, 768, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      try {
+        await page.goto(origin, { waitUntil: 'networkidle' });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}px overflow`);
+        assert.equal(await page.locator('h1').count(), 1);
+        assert.equal(await page.locator('a[href^="/da"]').count(), 0);
+        assert.doesNotMatch(await page.locator('main').innerText(), /Reserved for|space stays empty/);
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Skip to main content');
+        await page.waitForFunction(() => document.querySelector('a[href="#main"]').getBoundingClientRect().top >= 0);
+        const skipBox = await page.locator('a[href="#main"]').boundingBox();
+        assert.ok(skipBox.y >= 0, 'skip link is visible on focus');
+        await page.keyboard.press('Enter');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+        await page.goto(origin, { waitUntil: 'networkidle' });
+        let reachedSample = false;
+        const seen = new Set();
+        const linkCount = await page.locator('a:visible').count();
+        for (let i = 0; i < linkCount + 2; i++) {
+          await page.keyboard.press('Tab');
+          const focus = await page.evaluate(() => {
+            const el = document.activeElement;
+            const style = getComputedStyle(el);
+            const after = getComputedStyle(el, '::after');
+            return { href: el.getAttribute('href'), outline: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0 || after.outlineStyle !== 'none' && parseFloat(after.outlineWidth) > 0 };
+          });
+          if (!focus.href) continue;
+          assert.ok(focus.outline, `visible keyboard focus: ${focus.href}`);
+          seen.add(focus.href);
+          if (focus.href === '/signal/sample-report.html') reachedSample = true;
+        }
+        assert.ok(reachedSample, 'sample link is keyboard reachable');
+        assert.ok(seen.has('/signal#services'), 'audit action is keyboard reachable');
+        assert.ok(seen.has('/contact'), 'contact is keyboard reachable');
+        await page.locator('a[href="/signal/sample-report.html"]').focus();
+        await page.keyboard.press('Enter');
+        await page.waitForURL('**/signal/sample-report.html');
+        assert.match(await page.locator('body').innerText(), /fictional/i);
+        assert.deepEqual(errors, [], 'no runtime or hydration errors');
+      } finally { await page.close(); }
+    }
+  });
 });
