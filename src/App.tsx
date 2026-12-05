@@ -646,12 +646,12 @@ function GroupNav() {
           <a href={INSIGHTS_CANONICAL_URL} className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             Insights
           </a>
-          <Link to="/company/about" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
+          <a href="/company/about" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             About
-          </Link>
-          <Link to="/contact" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
+          </a>
+          <a href="/contact" className="text-[#C4D8E9] transition hover:text-white rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2]">
             Contact
-          </Link>
+          </a>
           <a href={GATE_ZERO_URL} className="shrink-0 rounded-full border border-[#29BAF2]/50 px-3 py-1.5 text-[#7DD3FC] transition hover:bg-[#29BAF2]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29BAF2] sm:px-4 sm:py-2">
             Gate Zero pilot ↗
           </a>
@@ -679,45 +679,45 @@ function GroupFooter({ brand }: { brand?: { name: string; accent: string } }) {
                 >
                   {brand.name}
                 </p>
-                <p className="mt-1 text-xs text-white/35">
+                <p className="mt-1 text-xs text-white/70">
                   an AxiomOrdo company
                 </p>
               </>
             ) : (
               <>
                 <p className="text-base font-semibold text-white">AxiomOrdo Ltd</p>
-                <p className="mt-1 text-xs text-white/35">
+                <p className="mt-1 text-xs text-white/70">
                   Regulatory Intelligence Group
                 </p>
               </>
             )}
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/35">
-            <a href={MERIDEN_HOME_URL} className="transition hover:text-white/65">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
+            <a href={MERIDEN_HOME_URL} className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               Meriden Compliance
             </a>
-            <a href={INSIGHTS_CANONICAL_URL} className="transition hover:text-white/65">
+            <a href={INSIGHTS_CANONICAL_URL} className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               Insights
             </a>
-            <Link to="/company/about" className="transition hover:text-white/65">
+            <a href="/company/about" className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               About
-            </Link>
-            <Link to="/contact" className="transition hover:text-white/65">
+            </a>
+            <a href="/contact" className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               Contact
-            </Link>
-            <a href={SIGNAL_PATH} className="transition hover:text-white/65">
+            </a>
+            <a href={SIGNAL_PATH} className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               Ordo Signal
             </a>
-            <Link to="/authors/phillip-inzaghi" className="transition hover:text-white/65">
+            <Link to="/authors/phillip-inzaghi" className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               Author
             </Link>
-            <a href="/ao-pdf" className="transition hover:text-white/65">
+            <a href="/ao-pdf" className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               AO-PDF
             </a>
-            <a href={ARDS_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white/65">
+            <a href={ARDS_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               ARDS Standard
             </a>
-            <a href={ICO_REGISTRATION_PATH} className="transition hover:text-white/65">
+            <a href={ICO_REGISTRATION_PATH} className="transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
               ICO registration ZC216112
             </a>
           </nav>
@@ -1767,9 +1767,9 @@ function AxiomOrdoHome() {
                   {company.contactEmail}
                 </a>{" "}
                 or through the{" "}
-                <Link to="/contact" className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
+                <a href="/contact" className="font-semibold text-[#1167BA] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1167BA]">
                   contact page
-                </Link>
+                </a>
                 . Tell us what you need; we will explain the next step, scope and price before any commitment.
               </li>
             </ul>

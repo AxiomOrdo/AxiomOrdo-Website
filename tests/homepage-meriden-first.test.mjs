@@ -4,6 +4,9 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
+// Match complete URL tokens, not substrings of a different destination.
+const urlsIn = (text) => new Set(text.match(/https?:\/\/[^\s\"'<>]+/g) ?? []);
+
 const unpromotedBrands = ['verilog', 'emissary', 'sentinel', 'carbonledger', 'fuelpath', 'goldenthread', 'clearmark'];
 
 test('homepage HTML serves Organization and FAQ structured data matching visible copy', () => {
@@ -22,10 +25,10 @@ test('homepage HTML serves Organization and FAQ structured data matching visible
 
 test('homepage promotes Meriden first and Gate Zero as a pilot, with no coming-soon promotion', () => {
   const source = read('src/App.tsx');
-  assert.ok(source.includes('https://www.meridencompliance.com/shop'));
+  assert.ok(urlsIn(source).has('https://www.meridencompliance.com/shop'));
   assert.ok(source.includes('href="/armed-forces-discount.html"'));
   assert.ok(source.includes('british-veteran-owned-white.png'));
-  assert.ok(source.includes('https://gate-zero.tech/'));
+  assert.ok(urlsIn(source).has('https://gate-zero.tech/'));
   for (const banned of [
     'In development',
     'Register interest',
@@ -62,8 +65,8 @@ test('unready concept brands are removed from sitemap promotion but their routes
 
 test('architecture template navigation and footer promote only current offers', () => {
   const template = read('public/architecture-v2/index.html');
-  assert.ok(template.includes('https://www.meridencompliance.com/shop'));
-  assert.ok(template.includes('https://gate-zero.tech/'));
+  assert.ok(urlsIn(template).has('https://www.meridencompliance.com/shop'));
+  assert.ok(urlsIn(template).has('https://gate-zero.tech/'));
   assert.ok(template.includes('ICO registration ZC216112'));
   assert.ok(!template.includes('href="/sentinel"'));
   assert.ok(!template.includes('href="/clearmark"'));
