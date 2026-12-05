@@ -110,6 +110,102 @@ after(async () => {
   server?.kill("SIGTERM");
 });
 
+// Exercise the built HTML and actual architecture pages, including full-document
+// navigation. Vite's development SPA fallback cannot reveal these regressions.
+async function withBuiltHomepage(run) {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const fixture = createServer(async (request, response) => {
+    try {
+      const pathname = new URL(request.url, 'http://fixture.invalid').pathname;
+      let destination = pathname;
+      for (const rule of config.rewrites) {
+        if (rule.source === pathname) { destination = rule.destination; break; }
+        const prefix = rule.source.split('/:path*')[0];
+        if (rule.source.endsWith('/:path*') && pathname.startsWith(`${prefix}/`)) {
+          destination = rule.destination.replace(':path*', pathname.slice(prefix.length + 1));
+          break;
+        }
+      }
+      const file = pathname === '/' ? new URL('../dist/index.html', import.meta.url)
+        : new URL(`../public${destination}`, import.meta.url);
+      if (pathname !== '/' && !file.href.startsWith(new URL('../public/', import.meta.url).href)) throw new Error('outside fixture');
+      const content = await readFile(file);
+      const type = file.pathname.endsWith('.js') ? 'text/javascript' : file.pathname.endsWith('.png') ? 'image/png' : file.pathname.endsWith('.svg') ? 'image/svg+xml' : 'text/html';
+      response.writeHead(200, { 'Content-Type': type });
+      response.end(content);
+    } catch { response.writeHead(404); response.end('Not found'); }
+  });
+  await new Promise(resolve => fixture.listen(0, '127.0.0.1', resolve));
+  try { await run(`http://127.0.0.1:${fixture.address().port}`); }
+  finally { await new Promise(resolve => fixture.close(resolve)); }
+}
+
+test('built homepage About and Contact links load their server pages', async () => {
+  await withBuiltHomepage(async origin => {
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      try {
+        for (const [path, title] of [['/company/about', 'About AxiomOrdo Ltd'], ['/contact', 'Contact AxiomOrdo']]) {
+          await page.goto(origin, { waitUntil: 'networkidle' });
+          const count = await page.locator(`a[href="${path}"]`).count();
+          assert.ok(count >= 2, 'header and footer paths are present');
+          for (let i = 0; i < count; i++) {
+            await page.goto(origin, { waitUntil: 'networkidle' });
+            await page.locator(`a[href="${path}"]`).nth(i).click();
+            await page.getByRole('heading', { name: title, exact: true }).waitFor({ timeout: 3000 });
+            assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://www.axiomordo.com${path}`);
+          }
+        }
+      } finally { await page.close(); }
+    }
+  });
+});
+
+test('initial homepage is readable and preserves priority navigation without JavaScript', async () => {
+  await withBuiltHomepage(async origin => {
+    for (const width of [1440, 390, 320]) {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      try {
+        await page.goto(origin);
+        const layout = await page.evaluate(() => {
+          const main = document.querySelector('main');
+          const nav = document.querySelector('nav[aria-label="Primary navigation"]');
+          return { background: getComputedStyle(main).backgroundColor, navTop: nav.getBoundingClientRect().top, titleTop: document.querySelector('h1').getBoundingClientRect().top, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.equal(layout.background, 'rgb(246, 243, 235)', 'initial paper background');
+        assert.ok(layout.navTop < layout.titleTop, 'primary navigation precedes the hero');
+        assert.equal(layout.overflow, false);
+        for (const href of ['/contact', '/company/about', '/signal', '/ao-pdf', 'https://ards.axiomordo.com/', '/legal/ico-registration/']) {
+          assert.ok(await page.locator(`a[href="${href}"]`).count(), `initial HTML preserves ${href}`);
+        }
+        assert.match(await page.locator('body').innerText(), /fully automated customer journey is not yet live/);
+      } finally { await context.close(); }
+    }
+  });
+});
+
+test('homepage footer navigation has readable text contrast', async () => {
+  await withBuiltHomepage(async origin => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(origin, { waitUntil: 'networkidle' });
+      const contrast = await page.locator('nav[aria-label="Footer"] a').first().evaluate(link => {
+        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        const background = getComputedStyle(link.closest('footer')).backgroundColor;
+        ctx.fillStyle = background; ctx.fillRect(0, 0, 1, 1);
+        const bg = ctx.getImageData(0, 0, 1, 1).data;
+        ctx.fillStyle = getComputedStyle(link).color; ctx.fillRect(0, 0, 1, 1);
+        const fg = ctx.getImageData(0, 0, 1, 1).data;
+        const luminance = rgb => [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => { const x = rgb[i] / 255; return sum + weight * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); }, 0);
+        return (luminance(fg) + 0.05) / (luminance(bg) + 0.05);
+      });
+      assert.ok(contrast >= 4.5, `footer contrast ${contrast.toFixed(2)}:1`);
+    } finally { await page.close(); }
+  });
+});
+
 test("homepage leads buyers to the Meriden shop, Gate Zero pilot and insights", async () => {
   const page = await browser.newPage();
   page.setDefaultTimeout(5_000);
