@@ -12,8 +12,8 @@ const corporateByRoute = Object.fromEntries(corporate.notices.map((notice) => [`
 
 const groups = {
   platforms: {
-    title: "Regulatory intelligence platforms",
-    description: "AxiomOrdo platforms convert complex regulatory obligations into traceable decisions, structured evidence and operational action.",
+    title: "Current AxiomOrdo offers",
+    description: "Meriden Compliance products, Ordo Signal website audits and the Gate Zero pilot are the offers AxiomOrdo currently promotes. Other concept routes are retained for direct access only.",
   },
   solutions: {
     title: "Compliance decision support",
@@ -44,7 +44,7 @@ const groups = {
 const details = {
   "/company/about": {
     title: "About AxiomOrdo Ltd",
-    description: "Meet AxiomOrdo founder Phillip Inzaghi, verify the company record, try AO-PDF and explore Gate Zero's public product demonstration.",
+    description: "Meet AxiomOrdo founder Phillip Inzaghi, verify the company record, explore Meriden Compliance products and Ordo Signal audits, and enquire about the Gate Zero pilot.",
   },
   "/platforms/meriden": {
     title: "Meriden maritime compliance",
@@ -65,33 +65,35 @@ const legacyRoutes = {
     title: "Phillip Inzaghi author",
     description: "Phillip Inzaghi writes on maritime QHSE, regulatory intelligence, AI governance, evidence provenance and auditability.",
   },
+  // Concept products below are not currently offered. Their routes are kept
+  // for direct access (see unpromotedRoutes) but carry no sales claim.
   "/verilog": {
-    title: "VeriLog audit evidence",
-    description: "VeriLog structures SMS documentation into a defensible audit record before the external auditor arrives.",
+    title: "VeriLog",
+    description: "VeriLog is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/emissary": {
-    title: "Emissary CBAM evidence",
-    description: "Emissary structures supplier emissions data and CBAM declaration evidence before reporting deadlines.",
+    title: "Emissary",
+    description: "Emissary is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/sentinel": {
-    title: "Sentinel EUDR due diligence",
-    description: "Sentinel traces EUDR due-diligence evidence from products and suppliers to origin and geolocation records.",
+    title: "Sentinel",
+    description: "Sentinel is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/carbonledger": {
-    title: "CarbonLedger EU ETS position",
-    description: "CarbonLedger tracks verified emissions, allowance position and surrender exposure across the EU ETS year.",
+    title: "CarbonLedger",
+    description: "CarbonLedger is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/fuelpath": {
-    title: "FuelPath FuelEU Maritime",
-    description: "FuelPath calculates FuelEU Maritime GHG-intensity position, pooling options and penalty exposure.",
+    title: "FuelPath",
+    description: "FuelPath is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/goldenthread": {
-    title: "Golden Thread fire-safety evidence",
-    description: "Golden Thread maintains fire-safety information, change records and evidence through the building lifecycle.",
+    title: "Golden Thread",
+    description: "Golden Thread is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/clearmark": {
-    title: "ClearMark PFAS evidence",
-    description: "ClearMark classifies SKU-level PFAS evidence and identifies targeted testing, supplier or reformulation actions.",
+    title: "ClearMark",
+    description: "ClearMark is not currently offered by AxiomOrdo. See Meriden Compliance products and Ordo Signal audits for current offers.",
   },
   "/meriden-compliance": {
     title: "Meriden Compliance",
@@ -141,17 +143,12 @@ const legacyRoutes = {
 
 const groupContent = {
   platforms: {
-    section: "Platform portfolio",
-    intro: "Each platform has a defined regulatory domain, user, evidence model and decision output.",
+    section: "Available now",
+    intro: "Current offers only. Concept products that are not ready to buy are not promoted here; their routes remain available for direct access.",
     cards: [
-      ["Meriden", "Maritime compliance, audit readiness and management-system transition.", "/platforms/meriden"],
-      ["Sentinel", "EUDR due-diligence evidence traced from product to plot.", "/sentinel"],
-      ["ClearMark", "SKU-level PFAS exposure and evidence classification.", "/clearmark"],
-      ["VeriLog", "Structured audit evidence before the external auditor arrives.", "/verilog"],
-      ["Emissary", "CBAM embedded-carbon evidence and declaration preparation.", "/emissary"],
-      ["CarbonLedger", "EU ETS position, allowance exposure and surrender preparation.", "/carbonledger"],
-      ["FuelPath", "FuelEU Maritime GHG-intensity position and penalty exposure.", "/fuelpath"],
-      ["Golden Thread", "Building and fire-safety evidence maintained through the asset lifecycle.", "/goldenthread"],
+      ["Meriden Compliance", "Editable maritime templates and guidance, available through the Meriden shop.", "/platforms/meriden"],
+      ["Ordo Signal", "Website readiness audits for regulatory, compliance and environmental consultancies.", "/signal"],
+      ["Gate Zero", "Construction evidence pilot: organise and review documents for a Gateway 2 submission.", "https://gate-zero.tech/"],
     ],
   },
   solutions: {
@@ -237,13 +234,14 @@ function staticContent(route) {
   if (group && parts.length === 1) return group;
   if (route === "/company/about") {
     return {
-      section: "Company, founder and products",
-      intro: "AxiomOrdo Ltd is the company developing and operating AO-PDF and Gate Zero. Phillip Inzaghi is its sole founder, director and current core team.",
+      section: "Company, founder and current offers",
+      intro: "AxiomOrdo Ltd offers Meriden Compliance products and Ordo Signal website audits. Gate Zero construction evidence checking is available by pilot enquiry. Phillip Inzaghi is its sole founder, director and current core team.",
       cards: [
         ["Phillip Inzaghi", "Verify AxiomOrdo Ltd's founder and director through the public Companies House record.", "https://find-and-update.company-information.service.gov.uk/company/17179868/officers"],
-        ["AO-PDF", "Use AxiomOrdo's operational browser-based document interface without creating an account.", "/ao-pdf/"],
-        ["Gate Zero", "Explore AxiomOrdo's paid SaaS product as it progresses through controlled pilot qualification.", "https://gate-zero.tech/"],
-        ["Venture funding", "AxiomOrdo is seeking venture funding. Contact sales@axiomordo.com for investment enquiries.", "mailto:sales@axiomordo.com?subject=Venture%20funding%20enquiry"],
+        ["Meriden Compliance", "Editable maritime templates and guidance in the Meriden shop.", "https://www.meridencompliance.com/shop"],
+        ["Ordo Signal", "Website readiness audits, starting with a free grade.", "/signal"],
+        ["Gate Zero", "Construction evidence pilot for Gateway 2 submissions. Pilot enquiries are open.", "https://gate-zero.tech/"],
+        ["Insights", "Published maritime QHSE and AI governance articles by Phillip Inzaghi.", "https://www.meridencompliance.com/insights"],
       ],
     };
   }
@@ -332,7 +330,7 @@ function sitemapRoutes() {
 }
 
 const navigationNames = new Map(Object.values(groupContent).flatMap(group => group.cards.map(([name, , path]) => [path, name])));
-for (const [key, group] of Object.entries(groupContent)) navigationNames.set(`/${key}`, key === "company" ? "Company" : group.section.replace("Platform portfolio", "Platforms").replace("Solution areas", "Solutions").replace("Resource library", "Resources").replace("Trust documentation", "Trust").replace("Legal documents", "Legal"));
+for (const [key, group] of Object.entries(groupContent)) navigationNames.set(`/${key}`, key === "company" ? "Company" : group.section.replace("Platform portfolio", "Platforms").replace("Available now", "Platforms").replace("Solution areas", "Solutions").replace("Resource library", "Resources").replace("Trust documentation", "Trust").replace("Legal documents", "Legal"));
 const logicalParents = {
   "/meriden": "/platforms/meriden",
 };
@@ -357,14 +355,41 @@ const routes = [...new Set([...sourceRoutes, ...explicitRoutes, ...Object.keys(l
 
 // Exact migrated Meriden routes are redirected, not canonical group-site pages.
 const migratedMeridenPaths = new Set(["/meriden/psc-checklist", "/meriden/ai-readiness-pilot", "/meriden-compliance/insights", "/meriden-compliance/insights/maritime-qhse", "/meriden-compliance/insights/maritime-qhse/false-assurance-maritime-compliance", "/meriden-compliance/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved"]);
+// Concept routes that are not currently offered: pages are still generated
+// so direct links keep working, but they are removed from promotion
+// (homepage, navigation, cards and sitemap). This is a de-promotion
+// decision by the site owner, recorded here; it is not a deletion and
+// the routes are not noindexed.
+const unpromotedRoutes = new Set([
+  "/verilog",
+  "/emissary",
+  "/sentinel",
+  "/carbonledger",
+  "/fuelpath",
+  "/goldenthread",
+  "/clearmark",
+]);
+// Substantive content changes in this batch only.
+const sitemapLastmod = {
+  "/": "2026-12-05",
+  "/company/about": "2026-12-05",
+  "/platforms": "2026-12-05",
+};
 const sitemapUrls = [
   "/",
   ...new Set([...sourceRoutes, ...explicitRoutes, ...Object.keys(legacyRoutes)].filter((route) => route !== "/")),
-].filter(route => !migratedMeridenPaths.has(route.replace(/\/$/, ""))).sort();
+].filter(route => !migratedMeridenPaths.has(route.replace(/\/$/, "")))
+ .filter(route => !unpromotedRoutes.has(route.replace(/\/$/, "")))
+ .sort();
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapUrls.map((route) => `  <url><loc>${siteOrigin}${route}</loc></url>`),
+  ...sitemapUrls.map((route) => {
+    const lastmod = sitemapLastmod[route];
+    return lastmod
+      ? `  <url><loc>${siteOrigin}${route}</loc><lastmod>${lastmod}</lastmod></url>`
+      : `  <url><loc>${siteOrigin}${route}</loc></url>`;
+  }),
   "</urlset>",
   "",
 ].join("\n");

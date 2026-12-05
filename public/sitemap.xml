@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.axiomordo.com/</loc></url>
+  <url><loc>https://www.axiomordo.com/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://www.axiomordo.com/ao-pdf/</loc></url>
   <url><loc>https://www.axiomordo.com/ards</loc></url>
   <url><loc>https://www.axiomordo.com/authors/phillip-inzaghi</loc></url>
-  <url><loc>https://www.axiomordo.com/carbonledger</loc></url>
-  <url><loc>https://www.axiomordo.com/clearmark</loc></url>
   <url><loc>https://www.axiomordo.com/company</loc></url>
-  <url><loc>https://www.axiomordo.com/company/about</loc></url>
+  <url><loc>https://www.axiomordo.com/company/about</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://www.axiomordo.com/company/authority-policy</loc></url>
   <url><loc>https://www.axiomordo.com/company/governance</loc></url>
   <url><loc>https://www.axiomordo.com/company/methodology</loc></url>
   <url><loc>https://www.axiomordo.com/company/partners</loc></url>
   <url><loc>https://www.axiomordo.com/contact</loc></url>
-  <url><loc>https://www.axiomordo.com/emissary</loc></url>
-  <url><loc>https://www.axiomordo.com/fuelpath</loc></url>
-  <url><loc>https://www.axiomordo.com/goldenthread</loc></url>
   <url><loc>https://www.axiomordo.com/industries</loc></url>
   <url><loc>https://www.axiomordo.com/industries/chemicals-manufacturing</loc></url>
   <url><loc>https://www.axiomordo.com/industries/consumer-products</loc></url>
@@ -46,7 +41,7 @@
   <url><loc>https://www.axiomordo.com/meriden/psc-readiness</loc></url>
   <url><loc>https://www.axiomordo.com/meriden/resources</loc></url>
   <url><loc>https://www.axiomordo.com/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/</loc></url>
-  <url><loc>https://www.axiomordo.com/platforms</loc></url>
+  <url><loc>https://www.axiomordo.com/platforms</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://www.axiomordo.com/platforms/meriden</loc></url>
   <url><loc>https://www.axiomordo.com/resources</loc></url>
   <url><loc>https://www.axiomordo.com/resources/case-studies</loc></url>
@@ -57,7 +52,6 @@
   <url><loc>https://www.axiomordo.com/resources/regulatory-briefings</loc></url>
   <url><loc>https://www.axiomordo.com/resources/research</loc></url>
   <url><loc>https://www.axiomordo.com/resources/tools</loc></url>
-  <url><loc>https://www.axiomordo.com/sentinel</loc></url>
   <url><loc>https://www.axiomordo.com/solutions</loc></url>
   <url><loc>https://www.axiomordo.com/solutions/audit-assurance</loc></url>
   <url><loc>https://www.axiomordo.com/solutions/authority-mapping</loc></url>
@@ -73,5 +67,4 @@
   <url><loc>https://www.axiomordo.com/trust/responsible-disclosure</loc></url>
   <url><loc>https://www.axiomordo.com/trust/security</loc></url>
   <url><loc>https://www.axiomordo.com/trust/subprocessors</loc></url>
-  <url><loc>https://www.axiomordo.com/verilog</loc></url>
 </urlset>
