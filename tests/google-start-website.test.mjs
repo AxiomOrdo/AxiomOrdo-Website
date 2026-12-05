@@ -55,7 +55,7 @@ test("architecture breadcrumbs preserve URL encoding and configured routes canno
     assert.deepEqual(await page.locator('#crumbs a').evaluateAll((links) => links.map((link) => [link.textContent, link.getAttribute('href')])), [
       ['Home', '/'], ['Platforms', '/platforms'],
     ]);
-    assert.equal(await page.locator('#crumbs [aria-current="page"]').textContent(), 'Meriden');
+    assert.equal(await page.locator('#crumbs [aria-current="page"]').textContent(), 'Meriden Compliance');
     for (const payload of [
       '<img src=x onerror="window.__breadcrumbExecuted=true">',
       '%3Csvg%20onload%3Dwindow.__breadcrumbExecuted%3Dtrue%3E',

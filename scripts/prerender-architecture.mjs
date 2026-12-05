@@ -330,7 +330,7 @@ function sitemapRoutes() {
 }
 
 const navigationNames = new Map(Object.values(groupContent).flatMap(group => group.cards.map(([name, , path]) => [path, name])));
-for (const [key, group] of Object.entries(groupContent)) navigationNames.set(`/${key}`, key === "company" ? "Company" : group.section.replace("Platform portfolio", "Platforms").replace("Solution areas", "Solutions").replace("Resource library", "Resources").replace("Trust documentation", "Trust").replace("Legal documents", "Legal"));
+for (const [key, group] of Object.entries(groupContent)) navigationNames.set(`/${key}`, key === "company" ? "Company" : group.section.replace("Platform portfolio", "Platforms").replace("Available now", "Platforms").replace("Solution areas", "Solutions").replace("Resource library", "Resources").replace("Trust documentation", "Trust").replace("Legal documents", "Legal"));
 const logicalParents = {
   "/meriden": "/platforms/meriden",
 };
