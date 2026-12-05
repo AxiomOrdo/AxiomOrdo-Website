@@ -51,7 +51,7 @@ export function SiteFooter() {
               {company.email}
             </a>
             <a href={veteranOwned.href} className="mt-5 flex w-fit flex-col gap-2 rounded text-sm text-mist underline-offset-4 hover:text-white hover:underline">
-              <img src={veteranOwned.image} alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={144} height={96} className="h-auto w-36" loading="lazy" />
+              <img src={veteranOwned.image} alt="AxiomOrdo Ltd is verified by British Veteran Owned" width={1920} height={1146} className="h-auto w-36" loading="lazy" />
               <span>{veteranOwned.label}</span>
             </a>
           </div>
