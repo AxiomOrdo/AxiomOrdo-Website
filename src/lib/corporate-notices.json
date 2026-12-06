@@ -33,7 +33,7 @@
         {
           "heading": "Website providers and optional instrumentation",
           "paragraphs": [
-            "The corporate website does not automatically load advertising tags, optional performance measurement or the local Trace inspector. This does not stop hosting and delivery providers from processing request metadata to operate and secure the website, and is not a promise that browser extensions or external services never collect information.",
+            "The AxiomOrdo homepage and public Ordo Signal landing page use Microsoft Clarity only if you allow optional analytics. We use clicks, scrolling and session replays to see what is hard to find or use. Microsoft processes technical and interaction data, including page and device information and pseudonymous identifiers, to provide Clarity. We do not enable advertising storage or send customer identifiers. Clarity is not used on sign-in, checkout, uploads or private reports. We rely on your consent for optional analytics; you can withdraw it in Analytics settings at any time. Hosting providers still process request metadata to operate and secure the website.",
             "Vercel provides website hosting and delivery. Email correspondence passes through the email providers used by you and us. Information may be disclosed where required by law or necessary to investigate misuse. We do not sell enquiry information or treat an enquiry as a marketing subscription."
           ]
         },
@@ -74,15 +74,15 @@
         {
           "heading": "Application cookies and storage",
           "paragraphs": [
-            "The corporate website does not automatically load advertising tags, optional performance measurement or the local Trace inspector. It does not implement login cookies, shopping-cart cookies or application persistence in localStorage or sessionStorage. This describes the current application: hosting infrastructure, browser extensions and linked services have separate behaviour.",
+            "The public site saves your analytics choice in browser storage for up to 180 days. If you allow analytics, Microsoft Clarity can set optional first-party cookies such as _clck (browser identifier and settings) and _clsk (connects page views in a session). Advertising storage is denied. Microsoft normally retains Clarity session recordings for 30 days. Linked services have separate policies.",
             "Earlier versions loaded a local Trace inspector which stored page paths, page titles, followed links and Trace actions under sessionStorage key axiomordo.trace.v1. Disabling the component does not erase existing tab data. Use your browser’s site-storage controls to remove old records. Closing the tab normally ends session storage, subject to browser restoration behaviour."
           ]
         },
         {
           "heading": "Optional technologies and future changes",
           "paragraphs": [
-            "No optional advertising or performance measurement is automatically enabled by these corporate pages, so they do not present an advertising-cookie acceptance banner. Browser storage used by earlier website versions is described above; no new consent-preference storage is introduced here.",
-            "Before re-enabling optional browser measurement or other technologies, we must document the purpose and applicable legal category, validate consent where required or all conditions of an applicable exception, and provide the required notice and objection or other controls. Absence of cookies alone does not determine whether a technology needs consent. We will update these notices to match any enabled functionality."
+            "Clarity is off until you select Allow analytics in Analytics settings on the AxiomOrdo homepage or the public Ordo Signal landing page. The site works without it.",
+            "To withdraw consent, return to Analytics settings on either of those pages and select Turn analytics off. This stops future collection from that browser; it does not undo processing that already took place. For questions about analytics data, email sales@axiomordo.com."
           ]
         },
         {
