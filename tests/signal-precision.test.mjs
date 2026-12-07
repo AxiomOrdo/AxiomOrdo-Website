@@ -38,21 +38,21 @@ test('mobile panel order, narrow layout, focus and reduced motion have explicit 
 
 for (const [language, page, tiers, terms] of [
   ['English', html, [
-    ['Small Site', '£197', 'Up to 10 public pages and 2 manually reviewed templates'],
-    ['Business', '£297', 'Up to 50 public pages and 3 manually reviewed templates'],
-    ['Ecommerce', '£497', 'Up to 500 public pages and 5 manually reviewed templates'],
+    ['Business', '£297', 'Up to 50 public pages'],
+    ['Extended', '£397', 'Up to 250 public pages'],
+    ['Ecommerce', '£497', 'Up to 500 public pages'],
   ], [/up to 50 distinct public pages/i, /evidence behind your grade/i, /English or Spanish/, /up to 10 working days/,
-    /£50 per additional template/, /fixed quote names each additional template before checkout/,
+    /more than 500 pages, contact us for a quote/i, /confirm the scope in writing before payment/,
     /plus applicable tax/]],
   ['Spanish', spanish, [
-    ['Sitio pequeño', '197 £', 'Hasta 10 páginas públicas y 2 plantillas revisadas manualmente'],
-    ['Empresa', '297 £', 'Hasta 50 páginas públicas y 3 plantillas revisadas manualmente'],
-    ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas y 5 plantillas revisadas manualmente'],
+    ['Empresa', '297 £', 'Hasta 50 páginas públicas'],
+    ['Ampliado', '397 £', 'Hasta 250 páginas públicas'],
+    ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas'],
   ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /pruebas que respaldan tu calificación/, /inglés o español/, /hasta 10 días laborables/,
-    /50 £ por cada plantilla adicional/, /presupuesto a precio fijo identifica cada plantilla adicional antes del pago/,
+    /más de 500 páginas, pídenos un presupuesto/i, /confirmaremos el alcance por escrito antes del pago/i,
     /más los impuestos aplicables/]],
 ]) {
-  test(`${language} report pricing pairs each fee with its review scope and quotes extras before checkout`, () => {
+  test(`${language} report pricing pairs each fee with the page count and quotes sites over 500`, () => {
     const cards = Array.from(page.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g), match => match[1]);
     for (const [name, price, scope] of tiers) {
       const card = cards.find(content => content.includes(`<h3>${name}</h3>`));
@@ -61,5 +61,6 @@ for (const [language, page, tiers, terms] of [
       assert.ok(card.includes(scope), `${name} · ${scope}`);
     }
     for (const term of terms) assert.match(page, term);
+    assert.doesNotMatch(page, /£197|197 £|(?:Up to 10 public pages|Hasta 10 páginas públicas)\b/i);
   });
 }
