@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { activateSignalPage } from './activate-signal-portal.mjs';
 
-const productionOrigin = 'https://signal-web-36268973764.europe-west2.run.app';
+const productionOrigin = 'https://signal-live-web-36268973764.europe-west2.run.app';
 const routes = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).rewrites;
 
 for (const [language, directory, otherPage] of [['en', '', '/signal/es/'], ['es', 'es/', '/signal']]) {

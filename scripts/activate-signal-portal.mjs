@@ -6,7 +6,7 @@ export function activateSignalPage(source, origin) {
   if (!origin) return source;
   const url = new URL(origin);
   const allowedHost = url.hostname === 'signal.axiomordo.com' ||
-    /^signal-web-[0-9]+\.europe-west2\.run\.app$/.test(url.hostname);
+    /^signal-(?:live-)?web-[0-9]+\.europe-west2\.run\.app$/.test(url.hostname);
   if (!allowedHost || url.protocol !== 'https:' || url.origin !== origin || url.username || url.password || url.port) {
     throw new Error('SIGNAL_PORTAL_ORIGIN must be the verified HTTPS Signal origin.');
   }
