@@ -6,7 +6,7 @@ import { activateSignalPage } from './activate-signal-portal.mjs';
 const productionOrigin = 'https://signal-web-36268973764.europe-west2.run.app';
 const routes = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).rewrites;
 
-for (const [language, directory, otherPage] of [['en', '', '/signal/es/'], ['es', 'es/', '/signal/']]) {
+for (const [language, directory, otherPage] of [['en', '', '/signal/es/'], ['es', 'es/', '/signal']]) {
   const path = `/signal/${directory}index.html`;
   const page = readFileSync(new URL(`../public${path}`, import.meta.url), 'utf8');
 

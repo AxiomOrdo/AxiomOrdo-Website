@@ -354,7 +354,7 @@ const routes = [...new Set([...sourceRoutes, ...explicitRoutes, ...Object.keys(l
   .sort();
 
 // Exact migrated Meriden routes are redirected, not canonical group-site pages.
-const migratedMeridenPaths = new Set(["/meriden/psc-checklist", "/meriden/ai-readiness-pilot", "/meriden-compliance/insights", "/meriden-compliance/insights/maritime-qhse", "/meriden-compliance/insights/maritime-qhse/false-assurance-maritime-compliance", "/meriden-compliance/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved"]);
+const migratedMeridenPaths = new Set(["/meriden-compliance", "/meriden/psc-checklist", "/meriden/ai-readiness-pilot", "/meriden-compliance/insights", "/meriden-compliance/insights/maritime-qhse", "/meriden-compliance/insights/maritime-qhse/false-assurance-maritime-compliance", "/meriden-compliance/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved"]);
 // Concept routes that are not currently offered: pages are still generated
 // so direct links keep working, but they are removed from promotion
 // (homepage, navigation, cards and sitemap). This is a de-promotion
