@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pro workspace · Document Assurance</title>
+<style>body{margin:0;background:#f3f5f8;color:#182b40;font:1rem/1.55 system-ui,sans-serif}header{background:#13283f;color:white;padding:1.25rem 6vw}main{box-sizing:border-box;max-width:33rem;margin:7vh auto;padding:2rem;background:white;border:1px solid #d3dce3;border-radius:.65rem}h1{font-size:1.65rem;line-height:1.2}label{display:block;margin-top:1rem}input,button{box-sizing:border-box;font:inherit;padding:.65rem}input{width:100%}button{margin-top:1rem;cursor:pointer;background:#174969;color:white;border:0;border-radius:.25rem}a{color:#174969}:focus-visible{outline:3px solid #ab6c00;outline-offset:2px}@media(max-width:36rem){main{margin:1.5rem 1rem}}</style></head>
+<body><header>AXIOMORDO · Document Assurance</header><main>
+<h1 id="heading">Document Assurance sign-in</h1>
+<p id="status" role="status" aria-live="polite">Checking your session…</p>
+<noscript><p>JavaScript is required to verify your session. <a href="/da/login">Open the sign-in page</a>.</p></noscript>
+<form id="signin" method="post" action="/da/auth/password" hidden><fieldset style="border:0;padding:0" disabled>
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+<button type="submit">Sign in</button></fieldset></form>
+<button id="signout" type="button" hidden>Sign out</button>
+<p><a href="/da/login">Account sign-in and password help</a></p>
+</main><script src="/da-workspace-status.js" defer></script></body></html>
