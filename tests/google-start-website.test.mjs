@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import test, { after, before } from "node:test";
 
 import playwright from "../apps/aopdf/node_modules/playwright/index.js";
+import { publicProjectRoute } from "../scripts/da-trial/preview-routes.mjs";
 
 const require = createRequire(import.meta.url);
 const { PDFDocument } = require("../apps/aopdf/node_modules/pdf-lib");
@@ -395,15 +396,17 @@ test("Document Assurance is not promoted from the homepage while direct trial ro
     const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
     assert.equal(config.framework, "vite");
     assert.equal(config.outputDirectory, "dist");
-    for (const source of ["/da", "/da/", "/da/:path*"]) {
-      const route = config.rewrites.find((entry) => entry.source === source);
-      assert.ok(route, `Missing public trial proxy: ${source}`);
-      assert.match(route.destination, /^https:\/\/da-trial-[a-z0-9.-]+\.run\.app\/da/);
+    const trial = publicProjectRoute();
+    const publicPaths = new RegExp(trial.src);
+    assert.deepEqual(trial.has, [{ type: "host", value: "www.axiomordo.com" }]);
+    for (const source of ["/da", "/da/", "/da/basic/report"]) {
+      assert.equal(source.replace(publicPaths, trial.dest), "https://da-trial-public-264218818430.europe-west2.run.app" + source);
+      assert.deepEqual(config.rewrites.find((entry) => entry.source === source),
+        { source, destination: "/da-trial-unavailable.html", statusCode: 503 });
     }
-    for (const source of ["/da/workspace/"]) {
-      const workspace = config.rewrites.find((entry) => entry.source === source);
-      assert.ok(workspace.destination.endsWith("/da/workspace/"), "Keep the loopback worksheet base slash through the proxy");
-    }
+    assert.equal(publicPaths.test("/da/workspace/"), false);
+    assert.equal(config.rewrites.find((entry) => entry.source === "/da/workspace/")?.destination, "/da-workspace-status.html");
+    assert.equal(config.rewrites.find((entry) => entry.source === "/da/:path*")?.statusCode, 404);
     assert.ok(config.redirects.some((entry) => entry.source === "/da/workspace" && entry.destination === "/da/workspace/"));
     assert.ok(config.redirects.some((entry) => entry.source === "/docassurance" && entry.destination === "/da"));
   } finally {
