@@ -22,7 +22,11 @@ test('the site has a Trial-only holding response and a separate Pro status page'
   }
   assert.equal(config.rewrites.find(r => r.source === '/da/workspace/').destination, '/da-workspace-status.html');
   assert.equal(config.rewrites.find(r => r.source === '/da/:path*').statusCode, 404);
-  assert.ok(!config.rewrites.some(r => r.destination.startsWith(trial) || r.destination.includes('da-premium')));
+  for (const rule of config.rewrites) {
+    const destination = new URL(rule.destination, 'https://www.axiomordo.com');
+    assert.notEqual(destination.origin, trial);
+    assert.ok(!destination.hostname.split('.')[0].startsWith('da-premium-'));
+  }
 });
 test('the Trial account link reaches the status page and login retains its usual address', () => {
   for (const path of ['/da/account', '/da/account/']) {

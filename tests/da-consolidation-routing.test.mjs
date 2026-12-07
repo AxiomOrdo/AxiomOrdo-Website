@@ -10,6 +10,10 @@ const active = previewConfig(config, trialOrigin, 'preview');
 const holding = previewConfig(config, trialOrigin, 'preview', 'holding');
 const oldOrigin = 'https://da-trial-67645337660.europe-west2.run.app';
 const auth = 'https://da-customer-auth-264218818430.europe-west2.run.app';
+function destinationOrigin(destination) {
+  return destination ? new URL(destination, 'https://www.axiomordo.com').origin : null;
+}
+
 function rewrite(list, path) {
   return list.find(r => r.dest && !r.status?.toString().startsWith('3') && new RegExp(r.src).test(path));
 }
@@ -18,7 +22,7 @@ test('only supported anonymous paths reach Trial and credentials are removed at 
   for (const path of ['/da','/da/','/da/basic/report','/da/privacy','/da/cookies','/da/terms',
     '/da/accessibility','/da/gallery/manifest','/da/gallery/assets/example.png','/da/gallery/download/example.docx']) {
     const rule = rewrite(active.routes, path);
-    assert.ok(rule.dest.startsWith(trialOrigin + '/'));
+    assert.ok(destinationOrigin(rule.dest) === trialOrigin);
     for (const key of ['cookie','authorization','x-serverless-authorization']) {
       assert.ok(rule.transforms.some(t => t.type === 'request.headers' && t.op === 'delete' && t.target.key === key));
     }
@@ -28,12 +32,12 @@ test('only supported anonymous paths reach Trial and credentials are removed at 
     assert.equal(rewrite(active.routes, path).status, 404);
   }
   assert.equal(rewrite(active.routes, '/da/workspace/').dest, '/da-workspace-status.html');
-  assert.ok(!active.routes.some(r => r.dest?.startsWith(oldOrigin)));
+  assert.ok(!active.routes.some(r => destinationOrigin(r.dest) === oldOrigin));
 });
 
 test('login, session and unrelated routing compile exactly as in the original deployment', () => {
   function nonTrial(r) {
-    return !(r.dest?.startsWith(oldOrigin) || r.dest?.startsWith(trialOrigin)
+    return !(destinationOrigin(r.dest) === oldOrigin || destinationOrigin(r.dest) === trialOrigin
       || ['/da-workspace-status.html','/da-trial-unavailable.html'].includes(r.dest?.split('?')[0]));
   }
   assert.deepEqual(active.routes.filter(nonTrial), baseline.filter(nonTrial));
@@ -41,21 +45,21 @@ test('login, session and unrelated routing compile exactly as in the original de
     assert.equal(rewrite(active.routes, p).dest, auth + p);
     assert.deepEqual(rewrite(active.routes, p), rewrite(baseline, p));
   }
-  assert.ok(!config.rewrites.some(r => r.destination.startsWith(oldOrigin)));
+  assert.ok(!config.rewrites.some(r => destinationOrigin(r.destination) === oldOrigin));
 });
 
 test('holding mode closes every Trial path with 503 and preserves workspace, sign-in and unrelated routes', () => {
   assert.equal(holding.routes.length, active.routes.length);
   for (const [i, rule] of active.routes.entries()) {
     const next = holding.routes[i];
-    if (rule.dest?.startsWith(trialOrigin)) {
+    if (destinationOrigin(rule.dest) === trialOrigin) {
       assert.equal(next.src, rule.src);
       assert.equal(next.status, 503);
       assert.equal(next.dest, '/da-trial-unavailable.html');
       assert.match(next.headers['Cache-Control'], /no-store/);
     } else assert.deepEqual(next, rule);
   }
-  assert.ok(!holding.routes.some(r => r.dest?.startsWith(oldOrigin) || r.dest?.startsWith(trialOrigin)));
+  assert.ok(!holding.routes.some(r => destinationOrigin(r.dest) === oldOrigin || destinationOrigin(r.dest) === trialOrigin));
 });
 
 test('unexpected origins, environments, modes and drift fail before generation', () => {
