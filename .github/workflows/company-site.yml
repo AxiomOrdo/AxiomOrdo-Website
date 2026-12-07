@@ -6,6 +6,10 @@ on:
       - "src/**"
       - "vercel.json"
       - "tests/meriden-migration.test.mjs"
+      - "tests/signal-discovery.test.mjs"
+      - "public/llms.txt"
+      - "public/sitemap.xml"
+      - "public/sitemaps/**"
       - "tests/da-login-routing.test.mjs"
       - "apps/aopdf/app/**"
       - "apps/aopdf/components/breadcrumbs.tsx"
@@ -29,6 +33,10 @@ on:
       - "src/**"
       - "vercel.json"
       - "tests/meriden-migration.test.mjs"
+      - "tests/signal-discovery.test.mjs"
+      - "public/llms.txt"
+      - "public/sitemap.xml"
+      - "public/sitemaps/**"
       - "tests/da-login-routing.test.mjs"
       - "apps/aopdf/app/**"
       - "apps/aopdf/components/breadcrumbs.tsx"
@@ -68,6 +76,7 @@ jobs:
       - run: npm run test:google-start
       - run: node --test tests/meriden-canonical.test.mjs tests/meriden-migration.test.mjs
       - run: node --test tests/da-login-routing.test.mjs
+      - run: node --test tests/signal-discovery.test.mjs tests/signal-precision.test.mjs scripts/activate-signal-portal.test.mjs
       - name: Verify initial HTML breadcrumbs and safe serialization
         run: node --test tests/breadcrumbs.test.mjs tests/breadcrumb-rendering.test.mjs tests/csp-data-scripts.test.mjs
       - name: Verify breadcrumb desktop and mobile browser behavior

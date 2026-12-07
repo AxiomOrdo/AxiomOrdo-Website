@@ -6,6 +6,7 @@
 
 - [Meriden Compliance shop](https://www.meridencompliance.com/shop): editable Word templates with matching PDFs for controlling AI use inside maritime safety management systems. Core 25 pack (25 templates) and Full 63 library (63 titles, with 3 separate support documents). Current packs, prices and checkout availability are shown in the shop. Templates do not certify compliance.
 - [Ordo Signal](https://www.axiomordo.com/signal): Independent website readiness audits for businesses that rely on enquiries. Start with a free grade or request a fixed quote for an evidence-backed report.
+- [Ordo Signal en español](https://www.axiomordo.com/signal/es/): Auditorías independientes de preparación web. Comprueba tu web gratis o solicita un presupuesto para un informe en español.
 
 ## Pilot
 
@@ -13,6 +14,7 @@
 
 ## Insights
 
+- [Fire risk assessments and the old five-employee rule](https://www.axiomordo.com/signal/fire-risk-assessment-five-employee-rule.html): Ordo Signal guide to identifying outdated fire-safety website wording in England and Wales, with replacement wording and links to Home Office guidance.
 - [Meriden Compliance Insights](https://www.meridencompliance.com/insights): published articles by Phillip Inzaghi on maritime QHSE and AI governance, including "Why Work Should Not Start Just Because the Permit Is Approved" (6 August 2026), "False Assurance in Maritime Compliance" (4 August 2026) and "AI Governance in Maritime" (1 August 2026).
 
 ## Company
