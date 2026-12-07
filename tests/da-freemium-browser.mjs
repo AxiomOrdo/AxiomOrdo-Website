@@ -26,9 +26,13 @@ try{
   await page.getByLabel('Conclusion',{exact:true}).fill('An example conclusion.');
   assert.equal(await page.locator('#preview-introduction').textContent(),'Fictional opening <literal> & source.');
   assert.equal(await page.locator('#preview-introduction literal').count(),0);
+  for (const section of ['discussion', 'conclusion']) {
+    assert.equal(await page.locator('#preview-'+section).textContent(),
+      await page.getByLabel(section[0].toUpperCase()+section.slice(1), {exact:true}).inputValue());
+  }
   await page.getByRole('button',{name:'Findings, requires Pro'}).click();
   await page.getByRole('dialog').waitFor();
-  assert.match(await page.getByRole('dialog').innerText(),/not open for customer subscriptions/);
+  assert.match(await page.getByRole('dialog').innerText(),/Pro is not open for purchase\./);
   await page.getByRole('button',{name:'Back to the builder'}).click();
   const pending=page.waitForEvent('download');
   await page.getByRole('button',{name:'Download SAMPLE Word'}).click();

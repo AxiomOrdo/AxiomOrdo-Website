@@ -15,17 +15,21 @@ test('only explicit login routes reach the login service before the DA catchall'
     assert.equal(config.rewrites[index].destination, auth + path);
   }
 });
-test('public builder, workspace and remaining DA routes retain the trial backend', () => {
-  for (const path of ['/da', '/da/', '/da/workspace/', '/da/:path*']) {
-    assert.equal(config.rewrites.find(r => r.source === path)?.destination, trial + path);
+test('the site has a Trial-only holding response and a separate Pro status page', () => {
+  for (const source of ['/da', '/da/', '/da/basic/report']) {
+    assert.deepEqual(config.rewrites.find(r => r.source === source),
+      {source, destination: '/da-trial-unavailable.html', statusCode: 503});
   }
-  assert.ok(!config.rewrites.some(r => r.destination.includes('da-premium')));
+  assert.equal(config.rewrites.find(r => r.source === '/da/workspace/').destination, '/da-workspace-status.html');
+  assert.equal(config.rewrites.find(r => r.source === '/da/:path*').statusCode, 404);
+  assert.ok(!config.rewrites.some(r => r.destination.startsWith(trial) || r.destination.includes('da-premium')));
 });
-test('account entry redirects to login without replacing the workspace entry', () => {
-  for (const path of ['/da/account', '/da/account/', '/da/login/']) {
+test('the Trial account link reaches the status page and login retains its usual address', () => {
+  for (const path of ['/da/account', '/da/account/']) {
     const rule = config.redirects.find(r => r.source === path);
-    assert.equal(rule?.destination, '/da/login');
+    assert.equal(rule?.destination, '/da/workspace/');
     assert.equal(rule?.permanent, false);
   }
+  assert.equal(config.redirects.find(r => r.source === '/da/login/')?.destination, '/da/login');
   assert.equal(config.redirects.find(r => r.source === '/da/workspace')?.destination, '/da/workspace/');
 });
