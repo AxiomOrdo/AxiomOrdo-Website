@@ -42,15 +42,15 @@ for (const [language, page, tiers, terms] of [
     ['Extended', '£397', 'Up to 250 public pages'],
     ['Ecommerce', '£497', 'Up to 500 public pages'],
   ], [/up to 50 distinct public pages/i, /evidence behind your grade/i, /English or Spanish/, /up to 10 working days/,
-    /more than 500 pages, contact us for a quote/i, /confirm the scope in writing before payment/,
-    /plus applicable tax/]],
+    /more than 500 pages, contact us for a quote/i, /two UK working days/,
+    /no VAT charged/]],
   ['Spanish', spanish, [
     ['Empresa', '297 £', 'Hasta 50 páginas públicas'],
     ['Ampliado', '397 £', 'Hasta 250 páginas públicas'],
     ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas'],
   ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /pruebas que respaldan tu calificación/, /inglés o español/, /hasta 10 días laborables/,
-    /más de 500 páginas, pídenos un presupuesto/i, /confirmaremos el alcance por escrito antes del pago/i,
-    /más los impuestos aplicables/]],
+    /más de 500 páginas, pídenos un presupuesto/i, /dos días laborables del Reino Unido/,
+    /sin IVA/]],
 ]) {
   test(`${language} report pricing pairs each fee with the page count and quotes sites over 500`, () => {
     const cards = Array.from(page.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g), match => match[1]);
