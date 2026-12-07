@@ -28,8 +28,8 @@ export const hero = {
 
 export const signal = {
   name: "Ordo Signal",
-  /** Brief wording. £197 is the Small Site report on /signal#services (checked). */
-  offer: { lead: "Website readiness audits", price: "from £197" },
+  /** Brief wording. The entry price is the 50-page report on /signal#services. */
+  offer: { lead: "Website readiness audits", price: "from £297" },
   summary: "See how clearly search engines and AI tools can read your website.",
   /**
    * The label says what happens next. It is not "Buy now": the route is an
@@ -72,7 +72,7 @@ export const tools: Tool[] = [
     job: "Audit how search engines and AI tools read your website",
     href: `${AO}/signal`,
     external: false,
-    note: "Paid audits from £197. You enquire first.",
+    note: "Paid audits from £297. You enquire first.",
   },
   {
     /*

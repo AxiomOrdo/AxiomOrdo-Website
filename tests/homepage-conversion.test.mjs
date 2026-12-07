@@ -68,7 +68,7 @@ test("the hierarchy runs: Signal action, tools index, product proof, group brand
 });
 
 test("the Signal action says what happens next and is never a purchase button", () => {
-  assert.match(text, /Website readiness audits from £197/);
+  assert.match(text, /Website readiness audits from £297/);
   const actions = links.filter((l) => l.label === "See audit options");
   assert.equal(actions.length, 1, "the static page is the control arm: one Signal action, in the first screen");
   assert.equal(actions[0].href, `${AO}/signal#services`);
