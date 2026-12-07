@@ -13,7 +13,7 @@ const corporateByRoute = Object.fromEntries(corporate.notices.map((notice) => [`
 const groups = {
   platforms: {
     title: "Current AxiomOrdo offers",
-    description: "Meriden Compliance products, Ordo Signal website audits and the Gate Zero pilot are the offers AxiomOrdo currently promotes. Other concept routes are retained for direct access only.",
+    description: "Explore current AxiomOrdo offers: Meriden Compliance products, Ordo Signal website audits and the Gate Zero construction evidence pilot.",
   },
   solutions: {
     title: "Compliance decision support",
@@ -369,11 +369,14 @@ const unpromotedRoutes = new Set([
   "/goldenthread",
   "/clearmark",
 ]);
-// Substantive content changes in this batch only.
+// Documented substantive content dates; do not refresh for builds or metadata-only edits.
 const sitemapLastmod = {
   "/": "2026-12-05",
   "/company/about": "2026-12-05",
   "/platforms": "2026-12-05",
+  "/signal": "2026-12-06", // Offer and quote wording: a8e846f.
+  "/signal/es/": "2026-12-04", // Armed Forces offer: 800cf24.
+  "/signal/fire-risk-assessment-five-employee-rule.html": "2026-12-02", // Publication: 4264274.
 };
 const sitemapUrls = [
   "/",
