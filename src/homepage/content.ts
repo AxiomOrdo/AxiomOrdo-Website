@@ -114,19 +114,17 @@ export const tools: Tool[] = [
   },
   {
     /*
-     * GATE (closed): under repair until the server and the visitor route both
-     * pass. Checked: /da and /da/gallery return 503, so no link is offered.
-     * When it passes: status "open", statusLabel "Open",
-     * job "Build a formatted report from your text", href `${AO}/da`.
+     * Public Trial restored in PR #117; signed-out Word SAMPLE download verified.
+     * Recheck the visitor route before release. This card does not promote Pro.
      */
     id: "document-assurance",
     name: "Document Assurance",
-    status: "under-repair",
-    statusLabel: "Under repair",
-    job: "Builds a formatted report from your text",
-    href: null,
+    status: "open",
+    statusLabel: "Free trial",
+    job: "Build a sample report from your text",
+    href: `${AO}/da/`,
     external: false,
-    note: "Not open to visitors while the service is repaired. The link returns when it passes its checks.",
+    note: "Preview your text and download a watermarked Word sample.",
   },
 ];
 

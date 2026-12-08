@@ -16,8 +16,10 @@ const groups: { heading: string; items: FooterItem[] }[] = [
   {
     heading: "Tools",
     items: tools.map((tool) => ({
-      label: tool.name === "Document Assurance" ? "Document Assurance (unavailable)" : tool.href === null ? `${tool.name} (${tool.statusLabel.toLowerCase()})` : tool.name,
-      href: tool.name === "Document Assurance" ? "https://www.axiomordo.com/da" : tool.href,
+      label: tool.href === null || tool.id === "document-assurance"
+        ? `${tool.name} (${tool.statusLabel.toLowerCase()})`
+        : tool.name,
+      href: tool.href,
       tool: tool.id,
     })),
   },

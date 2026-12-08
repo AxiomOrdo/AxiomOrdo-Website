@@ -385,13 +385,15 @@ test("pre-rendered company page connects the founder and current offers", async 
   assert.doesNotMatch(html, /Venture%20funding%20enquiry/);
 });
 
-test("Document Assurance is not promoted from the homepage while direct trial routes are preserved", async () => {
+test("the homepage links the public Document Assurance trial without promoting Pro", async () => {
   const page = await browser.newPage();
   try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(baseUrl);
-    assert.equal(await page.getByRole("link", { name: "Try Document Assurance →" }).count(), 0);
+    assert.equal(await page.getByRole("link", { name: "Build a sample report from your text", exact: true }).getAttribute("href"), "/da/");
+    assert.equal(await page.getByRole("link", { name: "Document Assurance (free trial)", exact: true }).getAttribute("href"), "/da/");
+    assert.equal(await page.locator('a[href^="/da"]').count(), 2);
     assert.deepEqual(errors, []);
     const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
     assert.equal(config.framework, "vite");
@@ -424,7 +426,8 @@ test('built homepage works with keyboard, labels its sample and fits mobile widt
         await page.goto(origin, { waitUntil: 'networkidle' });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width}px overflow`);
         assert.equal(await page.locator('h1').count(), 1);
-        assert.equal(await page.locator('a[href^="/da"]').count(), 0);
+        assert.equal(await page.locator('a[href^="/da"]').count(), 2);
+        assert.equal(await page.locator('a[href="/da/"]').count(), 2);
         assert.doesNotMatch(await page.locator('main').innerText(), /Reserved for|space stays empty/);
         await page.keyboard.press('Tab');
         assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Skip to main content');
