@@ -1,0 +1,37 @@
+[
+  {
+    "id": "axiomordo",
+    "label": "AxiomOrdo",
+    "href": "https://www.axiomordo.com/"
+  },
+  {
+    "id": "meriden",
+    "label": "Meriden Compliance",
+    "href": "https://www.meridencompliance.com/"
+  },
+  {
+    "id": "signal",
+    "label": "Ordo Signal",
+    "href": "https://www.axiomordo.com/signal"
+  },
+  {
+    "id": "aopdf",
+    "label": "AO-PDF",
+    "href": "https://www.axiomordo.com/ao-pdf/"
+  },
+  {
+    "id": "da",
+    "label": "Document Assurance — unavailable",
+    "href": "https://www.axiomordo.com/da"
+  },
+  {
+    "id": "gate-zero",
+    "label": "Gate Zero — enquiry",
+    "href": "https://gate-zero.tech/"
+  },
+  {
+    "id": "ards",
+    "label": "ARDS",
+    "href": "https://ards.axiomordo.com/"
+  }
+]

@@ -16,13 +16,13 @@ const groups: { heading: string; items: FooterItem[] }[] = [
   {
     heading: "Tools",
     items: tools.map((tool) => ({
-      label: tool.href === null ? `${tool.name} (${tool.statusLabel.toLowerCase()})` : tool.name,
-      href: tool.href,
+      label: tool.name === "Document Assurance" ? "Document Assurance (unavailable)" : tool.href === null ? `${tool.name} (${tool.statusLabel.toLowerCase()})` : tool.name,
+      href: tool.name === "Document Assurance" ? "https://www.axiomordo.com/da" : tool.href,
       tool: tool.id,
     })),
   },
   {
-    heading: "Group brands",
+    heading: "Part of AxiomOrdo",
     items: groupBrands.map((brand) => ({ label: brand.name, href: brand.link.href, brand: brand.id })),
   },
   { heading: "Company", items: companyLinks },
@@ -38,7 +38,7 @@ export function SiteFooter() {
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2.5 text-white">
               <span aria-hidden="true" className="brand-mark h-8" />
-              <span className="text-[1.0625rem] font-bold tracking-[-0.01em]">AxiomOrdo</span>
+              <a href="https://www.axiomordo.com/" className="text-[1.0625rem] font-bold tracking-[-0.01em]">AxiomOrdo</a>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-6">
               {company.name}. {company.registration} {company.registeredOffice}

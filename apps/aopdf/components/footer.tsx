@@ -1,3 +1,4 @@
+import { SiteNetwork } from "../../../src/components/SiteNetwork";
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import corporate from '../../../src/lib/corporate-notices.json';
@@ -12,7 +13,7 @@ export default function Footer() {
           </div>
           <span className="text-sm font-semibold text-zinc-400">AO-PDF</span>
         </div>
-        <div className="flex items-center gap-6 text-xs text-zinc-600">
+        <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
           <Link href="/tools" className="hover:text-zinc-400 transition-colors">Tools</Link>
           <Link href="/limits" className="hover:text-zinc-400 transition-colors">Limits</Link>
           <Link href="/privacy" className="hover:text-zinc-400 transition-colors">Privacy</Link>
@@ -32,6 +33,7 @@ export default function Footer() {
         <p>Registered office: {corporate.company.registeredOffice}</p>
         <p>Contact: <a href={`mailto:${corporate.company.contactEmail}`} className="underline">{corporate.company.contactEmail}</a></p>
       </div>
+      <div className="max-w-7xl mx-auto px-6 text-zinc-400"><p className="text-sm">Related resources: <a className="underline" href="https://www.axiomordo.com/trust/data-handling">Data handling by product</a> · <a className="underline" href="https://www.meridencompliance.com/resources/">Meriden document resources</a></p><SiteNetwork current="aopdf" /></div>
     </footer>
   );
 }

@@ -22,6 +22,10 @@ on:
       - "scripts/prerender-architecture.mjs"
       - "scripts/site-content/**"
       - "tests/priority-content.test.mjs"
+      - "scripts/site-network.mjs"
+      - "scripts/complete-company-footers.mjs"
+      - "tests/site-network.test.mjs"
+      - "apps/aopdf/components/footer.tsx"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
       - "tests/csp-data-scripts.test.mjs"
@@ -51,6 +55,10 @@ on:
       - "scripts/prerender-architecture.mjs"
       - "scripts/site-content/**"
       - "tests/priority-content.test.mjs"
+      - "scripts/site-network.mjs"
+      - "scripts/complete-company-footers.mjs"
+      - "tests/site-network.test.mjs"
+      - "apps/aopdf/components/footer.tsx"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
       - "tests/csp-data-scripts.test.mjs"
@@ -80,7 +88,7 @@ jobs:
       - run: npm run test:google-start
       - run: node --test tests/meriden-canonical.test.mjs tests/meriden-migration.test.mjs
       - run: node --test tests/da-login-routing.test.mjs
-      - run: node --test tests/signal-discovery.test.mjs tests/signal-precision.test.mjs scripts/activate-signal-portal.test.mjs
+      - run: node --test tests/signal-discovery.test.mjs tests/signal-precision.test.mjs scripts/activate-signal-portal.test.mjs tests/site-network.test.mjs
       - name: Verify authored priority pages and retired routes
         run: node --test tests/priority-content.test.mjs
       - name: Verify initial HTML breadcrumbs and safe serialization
