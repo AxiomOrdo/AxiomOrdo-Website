@@ -30,3 +30,8 @@ Spec: C:/Users/AxiomOrdo/Downloads/AxiomOrdo-cross-site-linking-design.md (appro
 ## Ledger
 - Planning: baseline company site cfa1628 includes newly merged Signal buyer-language pages; preserve them.
 - Scope: seven sites confirmed; design explicitly approved. Existing earlier orders, paid delivery and DA billing remain outside navigation changes.
+
+- Implementation: four scoped branches/PRs (company #122, Meriden #58, ARDS #11, Gate #132). Gate static 17/17; Gate browser passed; ARDS desktop/mobile 3/3; company helper 3/3.
+- Independent reviewer /root/network_review approved with minor issues, no blocking findings. Resolved contextual maritime overmatching, homepage Gate enquiry label and line-ending churn. No new product activation.
+- Ruling: the seven approved canonical public destinations are the navigation scope; private Signal application checkout and customer delivery templates remain untouched, as required by the design.
+- Validation: all 14 canonical/topic destinations returned HTTP200 with expected final URLs. Meriden local WSL validation encountered existing Windows esbuild dependencies; repository CI runs the required full validation in a clean Linux environment.

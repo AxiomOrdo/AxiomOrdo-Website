@@ -4,8 +4,8 @@ import { completePublicNavigation } from '../scripts/site-network.mjs';
 const page='<!doctype html><html><head></head><body><main>Content</main><footer><a href="/legal/privacy">Privacy</a></footer></body></html>';
 test('public Signal pages get canonical reciprocal links and relevant resources once',()=>{
  const result=completePublicNavigation(page,'signal/index.html');
- assert.match(result,/https:\/\/www.meridencompliance.com\//);
- assert.match(result,/https:\/\/ards.axiomordo.com\//);
+ assert.match(result,/https:\/\/www\.meridencompliance\.com\//);
+ assert.match(result,/https:\/\/ards\.axiomordo\.com\//);
  assert.match(result,/Document Assurance — unavailable/);
  assert.match(result,/company\/methodology/);
  assert.match(result,/href="\/legal\/privacy"/);
@@ -20,5 +20,5 @@ test('Spanish Signal and DA status get accurate headings and destinations',()=>{
  assert.match(completePublicNavigation(page,'signal/es/index.html'),/Recursos relacionados/);
  const result=completePublicNavigation(page,'da-trial-unavailable.html');
  assert.match(result,/Local PDF tools/);
- assert.doesNotMatch(result,/href="https:\/\/www.axiomordo.com\/da"/);
+ assert.doesNotMatch(result,/href="https:\/\/www\.axiomordo\.com\/da"/);
 });
