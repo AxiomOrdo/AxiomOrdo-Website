@@ -99,10 +99,15 @@ test("four tools are visible, each labelled by its job and its status", () => {
   assert.equal(aoPdf.href, `${AO}/ao-pdf/`);
   assert.equal(aoPdf.label, "Merge and split PDFs in your browser, with no upload");
 
-  // Gate closed: under repair, so named but not linked.
-  assert.equal(inIndex("document-assurance").length, 0);
-  assert.ok(links.filter((l) => /axiomordo\.com\/da(\/|$)/.test(l.href)).every(l => /unavailable/i.test(l.label)), "Document Assurance links must disclose unavailability");
-  assert.match(text, /Under repair/);
+  // The public Trial is live; the closed Pro workspace is not promoted.
+  const [trial] = inIndex("document-assurance");
+  assert.equal(trial?.href, `${AO}/da/`);
+  assert.equal(trial?.label, "Build a sample report from your text");
+  const trialLinks = links.filter((l) => l.href === `${AO}/da/`);
+  assert.equal(trialLinks.length, 2, "Trial card and footer must link the same URL");
+  assert.ok(trialLinks.some((l) => l.label === "Document Assurance (free trial)"));
+  assert.ok(!links.some((l) => /\/da\/(work|log|checkout)/.test(l.href)));
+  assert.doesNotMatch(text, /Document Assurance \(unavailable\)/i);
 });
 
 test("every anchor is descriptive", () => {
