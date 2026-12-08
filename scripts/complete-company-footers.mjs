@@ -1,3 +1,4 @@
+import { completePublicNavigation } from './site-network.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,7 +57,7 @@ export function completeCompanyFooters(outputRoot = join(repositoryRoot, 'dist')
   const files = htmlFiles(outputRoot);
   for (const file of files) {
     const before = readFileSync(file, 'utf8');
-    const after = completeCompanyFooter(before, relative(outputRoot, file));
+    const after = completePublicNavigation(completeCompanyFooter(before, relative(outputRoot, file)), relative(outputRoot, file));
     if (after !== before) { writeFileSync(file, after); changed += 1; }
   }
   return { scanned: files.length, changed };

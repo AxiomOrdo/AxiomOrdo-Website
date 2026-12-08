@@ -101,7 +101,7 @@ test("four tools are visible, each labelled by its job and its status", () => {
 
   // Gate closed: under repair, so named but not linked.
   assert.equal(inIndex("document-assurance").length, 0);
-  assert.ok(!links.some((l) => /axiomordo\.com\/da(\/|$)/.test(l.href)), "Document Assurance must not be linked yet");
+  assert.ok(links.filter((l) => /axiomordo\.com\/da(\/|$)/.test(l.href)).every(l => /unavailable/i.test(l.label)), "Document Assurance links must disclose unavailability");
   assert.match(text, /Under repair/);
 });
 

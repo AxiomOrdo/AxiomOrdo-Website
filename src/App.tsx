@@ -1,3 +1,4 @@
+import { SiteNetwork } from "./components/SiteNetwork";
 import ConversionHome from "./homepage/ConversionHome";
 import { useEffect } from "react";
 import {
@@ -729,6 +730,7 @@ function GroupFooter({ brand }: { brand?: { name: string; accent: string } }) {
           © {new Date().getFullYear()} AxiomOrdo Ltd. All rights reserved.
         </p>
       </div>
+    <div className="mx-auto max-w-7xl px-5 text-white/70"><SiteNetwork /></div>
     </footer>
   );
 }
