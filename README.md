@@ -2,6 +2,29 @@
 
 Company website source for `https://www.axiomordo.com`.
 
+## Content completeness — 8 December 2026
+
+Twenty buyer-verification routes that served generic "Route scope" copy now
+render authored pages: methodology, authority and evidence policy, the trust
+centre (security, data handling, availability, subprocessors, AI governance and
+responsible disclosure), the resources hub (insights, guides, tools, case
+studies), the Meriden overview and two Meriden service pages, the 30-day AI
+rollout guide, and the audit-assurance and evidence-provenance capability pages.
+
+Content lives in `scripts/site-content/*.mjs` and is rendered by
+`scripts/prerender-architecture.mjs`. Four empty resource sections
+(regulatory-briefings, research, documentation, glossary) were retired and
+permanently redirected to `/resources`. The decisions, sources, claims
+deliberately not made and remaining gaps are recorded in
+`docs/content-completeness-2026-12.md`.
+
+```sh
+node --test tests/priority-content.test.mjs
+```
+
+This check fails if a priority route returns to placeholder copy, loses its
+owner/review date, emits unresolved internal links or unescaped markup.
+
 ## Branded report gallery
 
 `https://www.axiomordo.com/da/gallery` shows three actual report designs:
