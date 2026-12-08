@@ -43,3 +43,109 @@ test('Signal navigation links use the English canonical URL directly', () => {
     assert.ok(read(path).includes('href="/signal"'), path);
   }
 });
+
+const intents = [
+  'website-checker',
+  'website-audit-service',
+  'full-website-review',
+  'ai-website-modernisation',
+  'website-redesign-migration',
+  'website-not-showing-on-google',
+].map(slug => '/signal/' + slug);
+
+test('each Signal intent is a distinct indexable destination, not an alias or duplicate', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const sitemapUrls = [...read('public/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  assert.equal(new Set(sitemapUrls).size, sitemapUrls.length);
+  for (const path of intents) {
+    const page = read('public' + path + '.html');
+    const canonical = 'https://www.axiomordo.com' + path;
+    assert.ok(page.includes('<link rel="canonical" href="' + canonical + '">'), path);
+    assert.equal(sitemapUrls.filter(url => url === canonical).length, 1, path);
+    assert.ok(!sitemapUrls.includes(canonical + '.html') && !sitemapUrls.includes(canonical + '/'), path);
+    assert.equal((page.match(/<h1\b/g) || []).length, 1, path);
+    assert.doesNotMatch(page, /noindex|run\.app|data-signal-portal/i);
+    assert.equal(config.rewrites.find(r => r.source === path)?.destination, path + '.html');
+    assert.ok(!config.redirects.some(r => r.source === path && !r.has), path + ' must not redirect');
+    assert.equal(config.redirects.find(r => r.source === path + '.html')?.destination, path);
+    titles.add(page.match(/<title>([^<]+)<\/title>/)?.[1]);
+    descriptions.add(page.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+  }
+  assert.equal(titles.size, intents.length);
+  assert.equal(descriptions.size, intents.length);
+  assert.ok(!titles.has(undefined) && !descriptions.has(undefined));
+});
+
+test('Signal intent links and example scopes preserve the live free check and written quote boundaries', () => {
+  const hub = read('public/signal/index.html');
+  assert.match(hub, /id="free-check"[^>]*>[\s\S]*?data-signal-portal/);
+  assert.ok(!config.rewrites.some(r => r.source.startsWith('/signal/') && r.source.includes(':')));
+  for (const path of intents) {
+    const page = read('public' + path + '.html');
+    assert.ok(hub.includes('href="' + path + '"'), 'hub links ' + path);
+    assert.ok(page.includes('href="/signal"') && page.includes('href="/signal#free-check"'), path);
+    assert.ok(intents.filter(other => other !== path && page.includes('href="' + other + '"')).length >= 2, path);
+    assert.match(page, /Illustrative scenario/);
+    assert.doesNotMatch(page, /£197|10 public pages|guaranteed rankings/i);
+  }
+  const standard = read('public/signal/website-audit-service.html');
+  assert.match(standard, /£297 total · up to 50 pages/i);
+  assert.match(standard, /UK business buyers/i);
+  assert.match(standard, /automated PDF/i);
+  assert.match(standard, /Website changes are not included/i);
+  const larger = read('public/signal/full-website-review.html');
+  assert.match(larger, /£397 to 250 pages · £497 to 500/i);
+  assert.match(larger, /written quote only/i);
+  assert.match(larger, /above 500 pages need a bespoke quote/i);
+  assert.match(larger, /not an unlimited crawl/i);
+  const modernisation = read('public/signal/ai-website-modernisation.html');
+  assert.match(modernisation, /scoped and quoted separately/i);
+  assert.match(modernisation, /not a promise to appear/i);
+});
+
+test('Signal canonical routes return the intended built HTML and work on mobile without scripts', async () => {
+  const {createServer} = await import('node:http');
+  const {chromium} = (await import('../apps/aopdf/node_modules/playwright/index.js')).default;
+  const dist = new URL('../dist/', import.meta.url);
+  const types = {'.html':'text/html','.css':'text/css','.jpg':'image/jpeg','.js':'application/javascript'};
+  const service = createServer((req,res) => {
+    const path = new URL(req.url, 'http://fixture.invalid').pathname;
+    const redirect = config.redirects.find(r => !r.has && r.source === path);
+    if (redirect) { res.writeHead(redirect.permanent ? 308 : 307, {Location:redirect.destination}); res.end(); return; }
+    const file = config.rewrites.find(r => r.source === path)?.destination ?? path;
+    if (!file.startsWith('/signal/') && !file.startsWith('/analytics/')) {res.writeHead(404); res.end(); return;}
+    try {
+      const data=readFileSync(new URL('.'+file,dist));
+      res.setHeader('Content-Type',types[file.slice(file.lastIndexOf('.'))] ?? 'application/octet-stream');
+      res.end(data);
+    } catch {res.writeHead(404); res.end();}
+  });
+  await new Promise(resolve => service.listen(0,'127.0.0.1',resolve));
+  const origin = 'http://127.0.0.1:' + service.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch(process.env.SIGNAL_TEST_CHROMIUM ? {executablePath:process.env.SIGNAL_TEST_CHROMIUM} : {});
+    for (const width of [320,1280]) {
+      const context = await browser.newContext({javaScriptEnabled:false,viewport:{width,height:900}});
+      const page = await context.newPage();
+      await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
+      for (const path of ['/signal', ...intents]) {
+        const response = await page.goto(origin + path);
+        assert.equal(response.status(), 200, path);
+        assert.equal(response.request().redirectedFrom(), null, path);
+        assert.equal(await page.getByRole('heading',{level:1}).count(), 1, path);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ' fits ' + width);
+        if (path === '/signal') continue;
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('href'), '#main', path + ' skip link');
+        await page.locator('main a[href="/signal#free-check"]').first().click();
+        assert.equal(page.url(), origin + '/signal#free-check', path);
+        const portal = new URL(await page.locator('#free-check a[data-signal-portal]').getAttribute('href'));
+        assert.equal(portal.protocol, 'https:');
+        assert.equal(portal.searchParams.get('lang'), 'en');
+      }
+      await context.close();
+    }
+  } finally {await browser?.close(); await new Promise(resolve => service.close(resolve));}
+});
