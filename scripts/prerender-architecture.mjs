@@ -1,4 +1,5 @@
 import { breadcrumbMarkup, breadcrumbStyle } from "./breadcrumbs.mjs";
+import { documents, navTitles } from "./site-content/index.mjs";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -181,14 +182,10 @@ const groupContent = {
     section: "Resource library",
     intro: "Public material clearly separates binding authority from guidance, standards, recommendations and AxiomOrdo interpretation.",
     cards: [
-      ["Regulatory insights", "Evidence-led analysis of current regulatory developments.", "/resources/insights"],
-      ["Regulatory briefings", "Focused summaries with source and effective-date controls.", "/resources/regulatory-briefings"],
-      ["Tools and checklists", "Operational aids linked to their underlying requirements.", "/resources/tools"],
-      ["Guides", "Implementation guidance with scope and limitations stated.", "/resources/guides"],
-      ["Research", "Methods, evaluations and supporting analysis.", "/resources/research"],
-      ["Case studies", "Application evidence and bounded outcomes.", "/resources/case-studies"],
-      ["Technical documentation", "Schemas, interfaces and implementation references.", "/resources/documentation"],
-      ["Glossary", "Controlled definitions across regulatory domains.", "/resources/glossary"],
+      ["Insights", "Dated, attributed analysis of maritime QHSE, AI governance and website visibility.", "/resources/insights"],
+      ["Tools", "Thirteen local PDF workflows, a free website grade and an inspection checklist.", "/resources/tools"],
+      ["Guides", "Implementation guidance with scope, audience and review date stated.", "/resources/guides"],
+      ["Case studies", "Documented work with its starting position, result and limitations.", "/resources/case-studies"],
     ],
   },
   company: {
@@ -302,7 +299,56 @@ function pretty(value) {
   return value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }
 
+// Authored documents use a deliberately small inline syntax: [label](href).
+// Everything is escaped first, and only same-origin, HTTPS and mailto links
+// are turned back into anchors.
+function inlineMarkup(value) {
+  return escapeHtml(String(value)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) =>
+    /^(?:\/|https:\/\/|mailto:)/.test(href) ? `<a href="${href}">${label}</a>` : match,
+  );
+}
+
+function renderTable(table) {
+  const head = table.columns.map((column) => `<th scope="col">${escapeHtml(column)}</th>`).join("");
+  const body = table.rows
+    .map((row) => `<tr>${row.map((cell, index) => (index === 0 ? `<th scope="row">${inlineMarkup(cell)}</th>` : `<td>${inlineMarkup(cell)}</td>`)).join("")}</tr>`)
+    .join("");
+  const caption = table.caption ? `<caption>${escapeHtml(table.caption)}</caption>` : "";
+  return `<div class="table-wrap"><table>${caption}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function renderDocument(doc) {
+  const meta = [
+    doc.owner ? `<span>Owner: ${escapeHtml(doc.owner)}</span>` : "",
+    doc.updated ? `<span>Last reviewed: ${escapeHtml(doc.updated)}</span>` : "",
+    doc.scope ? `<span>Scope: ${escapeHtml(doc.scope)}</span>` : "",
+  ].filter(Boolean).join("");
+  const sections = doc.sections.map((section) => {
+    const parts = [`<h2>${escapeHtml(section.heading)}</h2>`];
+    for (const paragraph of section.paragraphs ?? []) parts.push(`<p>${inlineMarkup(paragraph)}</p>`);
+    if (section.bullets?.length) parts.push(`<ul>${section.bullets.map((item) => `<li>${inlineMarkup(item)}</li>`).join("")}</ul>`);
+    if (section.steps?.length) parts.push(`<ol>${section.steps.map((item) => `<li>${inlineMarkup(item)}</li>`).join("")}</ol>`);
+    if (section.table) parts.push(renderTable(section.table));
+    for (const paragraph of section.after ?? []) parts.push(`<p>${inlineMarkup(paragraph)}</p>`);
+    if (section.note) parts.push(`<aside class="doc-note">${inlineMarkup(section.note)}</aside>`);
+    return `<section class="doc-section">${parts.join("")}</section>`;
+  }).join("");
+  const related = doc.related?.length
+    ? `<nav class="doc-related" aria-label="Related pages"><h2>Related pages</h2><ul>${doc.related
+        .map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`)
+        .join("")}</ul></nav>`
+    : "";
+  return `<article class="doc" id="doc"><div class="doc-meta">${meta}</div>${sections}${related}</article>`;
+}
+
+function renderActions(actions) {
+  return `<div class="actions">${actions
+    .map(([label, href], index) => `<a class="button${index ? " alt" : ""}" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+    .join("")}</div>`;
+}
+
 function routeMetadata(route) {
+  if (documents[route]) return documents[route];
   if (corporateByRoute[route]) return corporateByRoute[route];
   if (legacyRoutes[route]) return legacyRoutes[route];
   if (details[route]) return details[route];
@@ -343,7 +389,7 @@ function routeTrail(route, knownRoutes) {
     const parent = logicalParents[candidate] ?? candidate;
     if (knownRoutes.has(parent)) ancestors.push(parent);
   }
-  const name = path => navigationNames.get(path) ?? routeMetadata(path).title.split(" | ")[0];
+  const name = path => navigationNames.get(path) ?? navTitles[path] ?? routeMetadata(path).title.split(" | ")[0];
   return [{ name: "Home", path: "/" }, ...[...new Set(ancestors)].filter(path => path !== route).map(path => ({ name: name(path), path })), { name: name(route), path: route }];
 }
 
@@ -377,6 +423,27 @@ const sitemapLastmod = {
   "/signal": "2026-12-06", // Offer and quote wording: a8e846f.
   "/signal/es/": "2026-12-04", // Armed Forces offer: 800cf24.
   "/signal/fire-risk-assessment-five-employee-rule.html": "2026-12-02", // Publication: 4264274.
+  // Content completeness programme: authored pages replacing route-scope copy.
+  "/company/methodology": "2026-12-08",
+  "/company/authority-policy": "2026-12-08",
+  "/trust": "2026-12-08",
+  "/trust/security": "2026-12-08",
+  "/trust/data-handling": "2026-12-08",
+  "/trust/availability": "2026-12-08",
+  "/trust/subprocessors": "2026-12-08",
+  "/trust/ai-governance": "2026-12-08",
+  "/trust/responsible-disclosure": "2026-12-08",
+  "/resources": "2026-12-08",
+  "/resources/insights": "2026-12-08",
+  "/resources/guides": "2026-12-08",
+  "/resources/tools": "2026-12-08",
+  "/resources/case-studies": "2026-12-08",
+  "/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/": "2026-12-08",
+  "/platforms/meriden": "2026-12-08",
+  "/meriden/ai-governance": "2026-12-08",
+  "/meriden/management-systems": "2026-12-08",
+  "/solutions/audit-assurance": "2026-12-08",
+  "/solutions/evidence-provenance": "2026-12-08",
 };
 const sitemapUrls = [
   "/",
@@ -413,7 +480,8 @@ rmSync(outputRoot, { recursive: true, force: true });
 
 for (const route of routes) {
   const metadata = routeMetadata(route);
-  const content = staticContent(route);
+  const doc = documents[route];
+  const content = doc ? null : staticContent(route);
   const title = `${metadata.title} | AxiomOrdo`;
   const canonical = `${siteOrigin}${route}`;
   const outputRoute = route.replace(/\/$/, "");
@@ -421,15 +489,19 @@ for (const route of routes) {
   mkdirSync(join(outputRoot, outputRoute.slice(1, outputRoute.lastIndexOf("/"))), { recursive: true });
   const notice = corporateByRoute[route];
   const trail = routeTrail(route, new Set(routes));
-  const page = template
+  let page = template
     .replace(/\n  <meta name="description"[^>]*\/>/, `\n  <meta name="description" content="${escapeHtml(metadata.description)}" />\n  <title>${escapeHtml(title)}</title>\n  <link rel="canonical" href="${escapeHtml(canonical)}" />`)
     .replace('<div class="crumbs" id="crumbs"></div>', breadcrumbMarkup(trail))
     .replace("</head>", `${breadcrumbStyle}</head>`)
+    .replace('<div class="eyebrow" id="eyebrow"></div>', `<div class="eyebrow" id="eyebrow">${escapeHtml(doc?.eyebrow ?? "")}</div>`)
     .replace('<h1 id="title"></h1>', `<h1 id="title">${escapeHtml(metadata.title)}</h1>`)
     .replace('<p class="lede" id="lede"></p>', `<p class="lede" id="lede">${escapeHtml(metadata.description)}</p>`)
-    .replace('<h2 id="section-title"></h2>', `<h2 id="section-title">${escapeHtml(notice ? "Website policy" : content.section)}</h2>`)
-    .replace('<p class="intro" id="section-intro"></p>', `<p class="intro" id="section-intro">${escapeHtml(notice ? "Read the scoped notice below and use the separate product notices for trial services." : content.intro)}</p>`)
-    .replace('<div class="grid" id="grid"></div>', `<div class="${notice ? "policy-content" : "grid"}" id="grid">${notice ? corporatePolicyHtml(notice) : staticCardsHtml(content.cards)}</div>`);
+    .replace('<h2 id="section-title"></h2>', doc ? "" : `<h2 id="section-title">${escapeHtml(notice ? "Website policy" : content.section)}</h2>`)
+    .replace('<p class="intro" id="section-intro"></p>', doc ? "" : `<p class="intro" id="section-intro">${escapeHtml(notice ? "Read the scoped notice below and use the separate product notices for trial services." : content.intro)}</p>`)
+    .replace('<div class="grid" id="grid"></div>', doc
+      ? renderDocument(doc)
+      : `<div class="${notice ? "policy-content" : "grid"}" id="grid">${notice ? corporatePolicyHtml(notice) : staticCardsHtml(content.cards)}</div>`);
+  if (doc?.actions?.length) page = page.replace(/<div class="actions">[\s\S]*?<\/div>/, renderActions(doc.actions));
   writeFileSync(outputPath, page);
 }
 

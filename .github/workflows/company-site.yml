@@ -20,6 +20,8 @@ on:
       - "public/architecture-v2/**"
       - "scripts/generate-google-start-samples.mjs"
       - "scripts/prerender-architecture.mjs"
+      - "scripts/site-content/**"
+      - "tests/priority-content.test.mjs"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
       - "tests/csp-data-scripts.test.mjs"
@@ -47,6 +49,8 @@ on:
       - "public/architecture-v2/**"
       - "scripts/generate-google-start-samples.mjs"
       - "scripts/prerender-architecture.mjs"
+      - "scripts/site-content/**"
+      - "tests/priority-content.test.mjs"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
       - "tests/csp-data-scripts.test.mjs"
@@ -77,6 +81,8 @@ jobs:
       - run: node --test tests/meriden-canonical.test.mjs tests/meriden-migration.test.mjs
       - run: node --test tests/da-login-routing.test.mjs
       - run: node --test tests/signal-discovery.test.mjs tests/signal-precision.test.mjs scripts/activate-signal-portal.test.mjs
+      - name: Verify authored priority pages and retired routes
+        run: node --test tests/priority-content.test.mjs
       - name: Verify initial HTML breadcrumbs and safe serialization
         run: node --test tests/breadcrumbs.test.mjs tests/breadcrumb-rendering.test.mjs tests/csp-data-scripts.test.mjs
       - name: Verify breadcrumb desktop and mobile browser behavior
