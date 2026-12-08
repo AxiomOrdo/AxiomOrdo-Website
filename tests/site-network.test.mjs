@@ -22,3 +22,9 @@ test('Spanish Signal and DA status get accurate headings and destinations',()=>{
  assert.match(result,/Local PDF tools/);
  assert.doesNotMatch(result,/href="https:\/\/www\.axiomordo\.com\/da"/);
 });
+
+test('footer navigation stays visible when legacy mobile CSS hides generic nav',()=>{
+ const result=completePublicNavigation(page,'architecture-v2/routes/company/methodology.html');
+ assert.match(result,/\.ao-network\{display:block;/);
+ assert.match(result,/data-related-resources="true"/);
+});

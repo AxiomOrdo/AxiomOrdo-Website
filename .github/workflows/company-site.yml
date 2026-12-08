@@ -24,7 +24,7 @@ on:
       - "tests/priority-content.test.mjs"
       - "scripts/site-network.mjs"
       - "scripts/complete-company-footers.mjs"
-      - "tests/site-network.test.mjs"
+      - "tests/site-network*.mjs"
       - "apps/aopdf/components/footer.tsx"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
@@ -57,7 +57,7 @@ on:
       - "tests/priority-content.test.mjs"
       - "scripts/site-network.mjs"
       - "scripts/complete-company-footers.mjs"
-      - "tests/site-network.test.mjs"
+      - "tests/site-network*.mjs"
       - "apps/aopdf/components/footer.tsx"
       - "scripts/breadcrumbs.mjs"
       - "tests/breadcrumb*.mjs"
@@ -94,4 +94,4 @@ jobs:
       - name: Verify initial HTML breadcrumbs and safe serialization
         run: node --test tests/breadcrumbs.test.mjs tests/breadcrumb-rendering.test.mjs tests/csp-data-scripts.test.mjs
       - name: Verify breadcrumb desktop and mobile browser behavior
-        run: node --test tests/breadcrumbs.browser.test.mjs
+        run: node --test tests/breadcrumbs.browser.test.mjs tests/site-network.browser.test.mjs
