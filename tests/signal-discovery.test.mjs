@@ -51,6 +51,9 @@ const intents = [
   'ai-website-modernisation',
   'website-redesign-migration',
   'website-not-showing-on-google',
+  'how-to-improve-my-website',
+  'why-my-website-isnt-generating-leads',
+  'ecommerce-website-audit',
 ].map(slug => '/signal/' + slug);
 
 test('each Signal intent is a distinct indexable destination, not an alias or duplicate', () => {
@@ -148,4 +151,16 @@ test('Signal canonical routes return the intended built HTML and work on mobile 
       await context.close();
     }
   } finally {await browser?.close(); await new Promise(resolve => service.close(resolve));}
+});
+
+
+test('buyer questions get distinct answers without extending the automated offer', () => {
+  const get = slug => read('public/signal/' + slug + '.html');
+  assert.match(get('website-not-showing-on-google'), /website ranking higher/);
+  assert.match(get('how-to-improve-my-website'), /Three checks you can do today/);
+  assert.match(get('why-my-website-isnt-generating-leads'), /Check the route to an enquiry/);
+  assert.match(get('ecommerce-website-audit'), /does not inspect private feeds, Search Console, sales data, payment flows/);
+  assert.match(get('ecommerce-website-audit'), /does not walk a route you nominate/);
+  assert.match(get('website-audit-service'), /ask us for a separate quote/);
+  assert.match(get('ai-website-modernisation'), /Search crawler access is separate from permission/);
 });
