@@ -100,3 +100,21 @@ test("trust pages state the certifications and tests that are not held", () => {
   assert.ok(data.includes("Known gaps"), "data handling records its gaps");
   assert.ok(data.includes("has not been separately published"), "free-check retention gap is stated");
 });
+
+test("Signal disclosures distinguish founder review from automatic delivery and score from coverage", () => {
+  const methodology = readFileSync(outputFor("/company/methodology"), "utf8");
+  const authority = readFileSync(outputFor("/company/authority-policy"), "utf8");
+  const governance = readFileSync(outputFor("/trust/ai-governance"), "utf8");
+  for (const page of [methodology, authority, governance]) {
+    assert.doesNotMatch(page, /operator review[^.]*before delivery|reviewed by an operator before delivery/i);
+    assert.match(page, /currently reviews every Ordo Signal report/);
+  }
+  assert.match(methodology, /verified evidence covering at least 60% of the rubric weight/);
+  assert.match(methodology, /not a minimum score/);
+  assert.match(methodology, /delivery does not wait for operator approval/i);
+  const data = readFileSync(outputFor("/trust/data-handling"), "utf8");
+  assert.match(data, /Google sign-in account data/);
+  assert.match(data, /verified email address/);
+  const providers = readFileSync(outputFor("/trust/subprocessors"), "utf8");
+  for (const provider of ["Google", "Stripe", "Resend"]) assert.ok(providers.includes(provider));
+});

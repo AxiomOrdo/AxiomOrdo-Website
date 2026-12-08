@@ -35,7 +35,7 @@ export const companyDocuments = {
           rows: [
             [
               "Ordo Signal website audit",
-              "Documented rules applied to the HTML the server returns, followed by an operator review of flagged wording",
+              "Documented rules applied to the HTML the server returns; the automated report is delivered separately from the founder's review practice",
               "Address, status, response size, observed value, criterion and recoverable points for every finding",
               "Whether the advice on the site is correct, or how an AI system ranks or recommends it",
             ],
@@ -80,7 +80,7 @@ export const companyDocuments = {
         paragraphs: [
           "Each check has a defined criterion and a points value. The five areas and their maximum points are set out below and total 100.",
           "Only checks with enough evidence to decide them count towards the score. If we cannot observe what a check requires, the check is excluded rather than scored as a failure. The report shows the points earned and the maximum available in each area.",
-          "A grade requires 60% of the available points. The report also prints the score band beside the letter; the published example report shows C for 55–69.9.",
+          "A grade requires verified evidence covering at least 60% of the rubric weight. This is an evidence-coverage threshold, not a minimum score: a sufficiently evidenced site can receive a low score and still be graded. The report also prints the score band beside the letter; the published example report shows C for 55–69.9.",
           "Priority is set by the points a fix can recover: high is six points or more, medium is three to under six, and low is under three. That is why a small technical fix can outrank a longer piece of writing.",
           "The score is a rubric result. It is not a measurement of how an AI assistant ranks or recommends a business, and it is not a legal or regulatory assessment.",
         ],
@@ -98,16 +98,12 @@ export const companyDocuments = {
         note: "The rubric is versioned. The published example report records ordo_signal.rubric.v2 v2.1.0, with SHA-256 values for the scoring rules and the audit record. Reports are only comparable where they used the same version.",
       },
       {
-        heading: "Manual review",
-        bullets: [
-          "An operator reads each flagged absolute claim in context and records an excerpt. Up to eight excerpts are kept per finding.",
-          "We check whether a cited source actually supports the published wording, rather than counting a link as proof.",
-          "We check whether a visible date matches the page's own record and its structured data.",
-          "A finding is released only if it names the affected address, the observed value, the criterion and a change someone can make and verify.",
-          "Where the automated result is ambiguous, the report says so. We do not convert an unclear signal into a confident finding.",
-        ],
+        heading: "Human review and automated delivery",
         paragraphs: [
-          "The manual step is a review of evidence quality, not a rewrite of the client's content. We do not edit a client's site, and an audit is a separate purchase from any implementation work.",
+          "Phillip Inzaghi currently reviews every Ordo Signal report. This is the founder's review practice; it is not a promise that review or approval takes place before customer delivery.",
+          "The £297 self-serve report is generated and delivered automatically after payment clears and the delivery email is confirmed. Sales receives a BCC copy of the same report. Automated delivery does not wait for operator approval.",
+          "The purchase includes the automated assessment and Design A PDF. Human review is not a contracted component of that offer. Any separately commissioned human review or implementation work must have its own agreed scope.",
+          "If a review identifies an error, the correction and refund provisions in the purchase terms apply. Questions about findings can be sent to sales@axiomordo.com.",
         ],
       },
       {
@@ -275,7 +271,7 @@ export const companyDocuments = {
         heading: "Who reviews the work",
         paragraphs: [
           "Phillip Inzaghi is AxiomOrdo's founder, director and current reviewer. He is responsible for the source hierarchy, the published conclusion and the correction decision.",
-          "An Ordo Signal report has two review points: the automated result, then an operator review of flagged wording and excerpts before delivery. A Meriden review records the agreed scope, the evidence supplied and the reviewer's conclusion.",
+          "Phillip currently reviews every Ordo Signal report. The self-serve report is delivered automatically, and this review practice is not a pre-delivery approval gate or a contracted human-review service. A Meriden review records the agreed scope, the evidence supplied and the reviewer's conclusion.",
           "Material pages state an owner and a last-reviewed date. We are adding these records to older pages rather than back-dating them.",
           "We do not claim independent peer review. Where a conclusion needs a specialist or legal opinion outside our competence, we say so and refer the reader rather than guess.",
         ],

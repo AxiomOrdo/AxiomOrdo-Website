@@ -116,3 +116,25 @@ retirement decision and the trust-page gap statements.
 Known unrelated failure at the time of writing: `tests/armed-forces-discount.test.mjs`
 expects `src/App.tsx` to contain a link to `/armed-forces-discount.html`, which
 is absent from the base commit. This work did not change that file.
+
+## Corrections following live Signal review — 8 December 2026
+
+The owner confirmed that he currently reviews every report. The methodology,
+authority policy and AI-governance page now state that practice without promising
+review before delivery. The live self-serve pipeline sends the buyer attachment
+and Sales BCC automatically, without an operator-approval gate. The £297 purchase
+terms exclude a contracted human-review service; separately commissioned review
+requires its own scope. No delivery logic or purchase contract was changed.
+
+The 60% grade threshold is verified rubric-weight coverage, not points earned.
+Source: Signal `products/ordo_signal/score.py`, coverage-floor check, and
+`products/ordo_signal/rubrics/rubric.v1.json`.
+
+The free-check disclosure now includes Google authentication, the verified email,
+a derived account identifier, sessions and check history. Source: Signal
+`signal_portal/views.py` callback and `signal_portal/providers.py` openid/email
+configuration. Named providers include Google sign-in, Stripe Checkout and Resend
+report delivery. The provider table does not invent provider retention periods or
+processing locations. Source: the deployed Signal integration and verified live
+checkout-to-email delivery. The existing standalone privacy-notice gap remains
+explicit; these corrections do not claim to close it.
