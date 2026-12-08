@@ -1,4 +1,4 @@
-import { SiteNetwork } from "../../../src/components/SiteNetwork";
+import { SiteNetwork } from "./site-network";
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import corporate from '../../../src/lib/corporate-notices.json';
