@@ -23,7 +23,7 @@ const groups: { heading: string; items: FooterItem[] }[] = [
   },
   {
     heading: "Part of AxiomOrdo",
-    items: groupBrands.map((brand) => ({ label: brand.name, href: brand.link.href, brand: brand.id })),
+    items: groupBrands.map((brand) => ({ label: brand.name === "Gate Zero" ? "Gate Zero — enquiry" : brand.name, href: brand.link.href, brand: brand.id })),
   },
   { heading: "Company", items: companyLinks },
   { heading: "Legal", items: legalLinks },
