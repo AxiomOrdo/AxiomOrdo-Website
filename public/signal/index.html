@@ -47,7 +47,18 @@
     .section{padding:clamp(2.3rem,5vw,3.75rem) 0}.section+.section{border-top:1px solid var(--line)}
     .summary{max-width:68ch}.example{max-width:68ch;margin-top:1rem;border-left:4px solid #92713e;background:#fffdf8}.example p+p{margin-top:.5rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1.3rem}
-    .intent-links{list-style:none;padding:0;margin-bottom:0}
+    .intent-links{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin-bottom:0}
+    .intent-links li{min-width:0;--card-tint:#fffdf8}
+    .intent-links li:nth-child(n+4):nth-child(-n+6){--card-tint:#f0f3f8}
+    .intent-links li:nth-child(n+7){--card-tint:#f6eee0}
+    .intent-card{position:relative;display:grid;align-content:start;gap:.45rem;height:100%;padding:1.15rem 2.6rem 1.2rem 1.15rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card-tint);text-decoration:none}
+    .intent-card h3{margin:0}.intent-card p{color:var(--muted);font-size:.95rem;line-height:1.5}
+    .intent-card:hover,.intent-card:focus-visible{border-color:var(--navy)}
+    .intent-card:hover h3,.intent-card:focus-visible h3{text-decoration:underline}
+    .intent-icon{color:var(--sapphire);margin-bottom:.2rem}
+    .intent-arrow{position:absolute;top:1rem;right:1rem;color:var(--sapphire);font-weight:750}
+    @media(max-width:60rem){.intent-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:37rem){.intent-links{grid-template-columns:minmax(0,1fr)}}
     .card{background:#fffdf8}.badge{display:inline-block;background:#e9e2d4;color:#554019;border-radius:.25rem;padding:.28rem .5rem}
     .card .price{color:var(--ink);font:2rem/1.2 Georgia,serif;margin:.25rem 0 .65rem}
     .grid+.summary{margin-top:1.3rem}
@@ -74,7 +85,7 @@
         <div class="hero-grid">
           <div class="instrument" id="free-check" tabindex="-1" aria-labelledby="instrument-title">
             <h2 id="instrument-title">Get your free website grade</h2>
-            <p>Enter your website address to see how easily search engines and AI tools can reach and understand your public pages.</p>
+            <p>Get a free grade and one verified finding from up to 50 public pages. No credit card needed.</p>
             <div class="actions"><a class="link-btn" data-signal-portal href="https://signal-live-web-36268973764.europe-west2.run.app/?lang=en">Check a website for free</a><a href="/signal/sample-report.html" hreflang="en">See an example report (in English)</a></div>
           </div>
           <aside class="sample" aria-label="Example grade">
@@ -96,17 +107,17 @@
     <section class="section" aria-labelledby="next-step">
       <div class="wrap">
         <h2 id="next-step">Find the right next step for your site</h2>
-        <p class="summary">Start with a free grade, get a report with the evidence or scope a specific change. If a page has disappeared from Google or you’re about to move your site, start with the checks for that problem.</p>
+        <p class="summary">Check your site, get the full report or find help with a specific problem.</p>
         <ul class="grid intent-links">
-          <li class="card"><h3><a href="/signal/website-checker">Free website checker</a></h3><p>Get a starting grade and see how much of your site was assessed.</p></li>
-          <li class="card"><h3><a href="/signal/website-audit-service">Website audit service</a></h3><p>Get the evidence behind the grade and a clear order for the fixes.</p></li>
-          <li class="card"><h3><a href="/signal/full-website-review">Full website review</a></h3><p>Agree coverage for larger sites, catalogues or several page types.</p></li>
-          <li class="card"><h3><a href="/signal/ai-website-modernisation">AI website modernisation</a></h3><p>Make services, authorship and evidence easier for people and search tools to follow.</p></li>
-          <li class="card"><h3><a href="/signal/website-redesign-migration">Redesign and migration checks</a></h3><p>Keep important pages and enquiry routes working when a site moves or changes.</p></li>
-          <li class="card"><h3><a href="/signal/website-not-showing-on-google">Website not showing on Google</a></h3><p>Separate a page Google has not indexed from one that ranks poorly.</p></li>
-          <li class="card"><h3><a href="/signal/how-to-improve-my-website">How can I improve my website?</a></h3><p>Start with one service page.</p></li>
-          <li class="card"><h3><a href="/signal/why-my-website-isnt-generating-leads">Why isn’t my website generating leads?</a></h3><p>Check the route to an enquiry.</p></li>
-          <li class="card"><h3><a href="/signal/ecommerce-website-audit">Can customers find your products?</a></h3><p>Public pages, not your shop admin.</p></li>
+          <li><a class="intent-card" href="/signal/website-checker" aria-labelledby="intent-title-1" aria-describedby="intent-desc-1"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18a8 8 0 1 1 16 0M12 14l4-4M6 18h12"/></svg><h3 id="intent-title-1">Free website checker</h3><p id="intent-desc-1">Get a grade and see how many pages were checked.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/website-audit-service" aria-labelledby="intent-title-2" aria-describedby="intent-desc-2"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h8l4 4v14H5V3h2m7 0v5h5M8 12h8m-8 4h8"/></svg><h3 id="intent-title-2">Website audit service</h3><p id="intent-desc-2">See the evidence and which fixes to make first.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/full-website-review" aria-labelledby="intent-title-3" aria-describedby="intent-desc-3"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12v14H8zM4 16V3h12M11 10h6m-6 4h6"/></svg><h3 id="intent-title-3">Full website review</h3><p id="intent-desc-3">Agree a scope for larger sites, catalogues or multiple layouts.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/ai-website-modernisation" aria-labelledby="intent-title-4" aria-describedby="intent-desc-4"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 15v6m-3-3h6"/></svg><h3 id="intent-title-4">AI website modernisation</h3><p id="intent-desc-4">Make your services, authors and evidence easier to find.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/website-redesign-migration" aria-labelledby="intent-title-5" aria-describedby="intent-desc-5"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15m-4-4 4 4-4 4m5 6H5m4-4-4 4 4 4"/></svg><h3 id="intent-title-5">Redesign and migration checks</h3><p id="intent-desc-5">Keep key pages and enquiry routes working when you move.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/website-not-showing-on-google" aria-labelledby="intent-title-6" aria-describedby="intent-desc-6"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 15l5 5m-3-11a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/></svg><h3 id="intent-title-6">Website not showing on Google</h3><p id="intent-desc-6">Find out if a page is missing from Google or ranking low.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/how-to-improve-my-website" aria-labelledby="intent-title-7" aria-describedby="intent-desc-7"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19h16M6 15l5-5 3 3 5-6m-4 0h4v4"/></svg><h3 id="intent-title-7">How can I improve my website?</h3><p id="intent-desc-7">Start with one service page.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/why-my-website-isnt-generating-leads" aria-labelledby="intent-title-8" aria-describedby="intent-desc-8"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><h3 id="intent-title-8">Why isn’t my website generating leads?</h3><p id="intent-desc-8">Check how visitors get from a service page to an enquiry.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="intent-card" href="/signal/ecommerce-website-audit" aria-labelledby="intent-title-9" aria-describedby="intent-desc-9"><svg class="intent-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16l-1 13H5L4 8zm5 0V6a3 3 0 0 1 6 0v2"/></svg><h3 id="intent-title-9">Can customers find your products?</h3><p id="intent-desc-9">Check public product pages without touching shop admin.</p><span class="intent-arrow" aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </section>
@@ -122,11 +133,11 @@
         <p class="summary">The free check assesses up to 50 distinct public pages. Your grade shows how many pages Signal assessed and how many addresses it discovered. Each paid report is available in English or Spanish and includes the evidence behind your grade and a prioritised plan for up to 10 working days of implementation.</p>
         <p data-armed-forces-discount><a href="/armed-forces-discount.html"><strong>10% Armed Forces discount</strong></a> on paid Ordo Signal website audits. Ask before paying.</p>
         <div class="grid">
-          <article class="card"><h3>Business</h3><p class="price">£297</p><p>Up to 50 public pages.</p></article>
+          <article class="card"><h3>Business</h3><p class="price">£297</p><p>Up to 50 public pages. UK business buyers only.</p></article>
           <article class="card"><h3>Extended</h3><p class="price">£397</p><p>Up to 250 public pages. Written quote only.</p></article>
           <article class="card"><h3>Ecommerce</h3><p class="price">£497</p><p>Up to 500 public pages. Written quote only.</p></article>
         </div>
-        <p class="summary">£297 total, no VAT charged, for up to 50 public pages. UK business buyers only. Get a free grade and one verified finding, review the scope, pay, then confirm your delivery email. Your Design A PDF is due within two UK working days after payment clears and your email is confirmed. Sales receives a BCC copy. If the report is missing, unusable or materially different from what was ordered, we will correct it or refund it in full. For more than 500 pages, contact us for a quote.</p>
+        <p class="summary">The Business report costs £297 total, with no VAT charged. To buy it after your free check, review the scope, pay, then confirm your delivery email. Your Design A PDF is due within two UK working days after payment clears and your email is confirmed. Sales receives a BCC copy. If the report is missing, unusable or materially different from what was ordered, we will correct it or refund it in full. For more than 500 pages, contact us for a quote.</p>
         <p><a href="https://signal-live-web-36268973764.europe-west2.run.app/purchase-terms/?lang=en">Purchase terms</a> · <a href="https://signal-web-36268973764.europe-west2.run.app/?lang=en">Access earlier orders</a></p>
         <p class="actions"><a href="mailto:sales@axiomordo.com?subject=Ordo%20Signal%20enquiry">Request a fixed audit quote</a></p>
       </div>

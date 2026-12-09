@@ -129,7 +129,7 @@ test('Signal canonical routes return the intended built HTML and work on mobile 
   let browser;
   try {
     browser = await chromium.launch(process.env.SIGNAL_TEST_CHROMIUM ? {executablePath:process.env.SIGNAL_TEST_CHROMIUM} : {});
-    for (const width of [320,1280]) {
+    for (const width of [320,768,1280]) {
       const context = await browser.newContext({javaScriptEnabled:false,viewport:{width,height:900}});
       const page = await context.newPage();
       await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
@@ -139,7 +139,32 @@ test('Signal canonical routes return the intended built HTML and work on mobile 
         assert.equal(response.request().redirectedFrom(), null, path);
         assert.equal(await page.getByRole('heading',{level:1}).count(), 1, path);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + ' fits ' + width);
-        if (path === '/signal') continue;
+        if (path === '/signal') {
+          const cards = page.locator('.intent-links > li > a.intent-card');
+          assert.equal(await cards.count(), 9);
+          assert.deepEqual(await cards.evaluateAll(links => links.map(link => link.getAttribute('href'))), intents);
+          assert.equal(await page.locator('.intent-links svg[aria-hidden="true"]').count(), 9);
+          assert.equal(await page.locator('.intent-links a a, .intent-links a button, .intent-links [tabindex]').count(), 0);
+          const columns = width >= 1280 ? 3 : width >= 768 ? 2 : 1;
+          assert.deepEqual(await cards.evaluateAll(links => {
+            const y = new Map();
+            for (const link of links) {
+              const top = Math.round(link.getBoundingClientRect().top);
+              y.set(top, (y.get(top)||0) + 1);
+            }
+            return [...y.values()];
+          }), Array.from({length:Math.ceil(9/columns)}, (_, index) => Math.min(columns,9 - index*columns)));
+          const cardName = await cards.first().getAttribute('aria-labelledby');
+          assert.equal(await page.locator('#'+cardName).textContent(), 'Free website checker');
+          await cards.first().focus();
+          assert.equal(await cards.first().evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), true);
+          await page.keyboard.press('Tab');
+          assert.equal(await page.locator(':focus').getAttribute('href'), intents[1]);
+          await Promise.all([page.waitForURL(origin + intents[1]), page.keyboard.press('Enter')]);
+          await page.goto(origin + '/signal');
+          await Promise.all([page.waitForURL(origin + intents.at(-1)), cards.last().click({position:{x:10,y:10}})]);
+          continue;
+        }
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('href'), '#main', path + ' skip link');
         await page.locator('main a[href="/signal#free-check"]').first().click();
@@ -163,4 +188,19 @@ test('buyer questions get distinct answers without extending the automated offer
   assert.match(get('ecommerce-website-audit'), /does not walk a route you nominate/);
   assert.match(get('website-audit-service'), /ask us for a separate quote/);
   assert.match(get('ai-website-modernisation'), /Search crawler access is separate from permission/);
+});
+
+test('free grade and UK-only paid offer remain separate in English and Spanish', () => {
+  for (const [path, restriction] of [
+    ['public/signal/index.html', /UK business buyers only/i],
+    ['public/signal/es/index.html', /Solo para empresas del Reino Unido/i],
+  ]) {
+    const page = read(path);
+    const instrument = page.match(/<div class="instrument"[\s\S]*?<aside class="sample"/)?.[0];
+    assert.ok(instrument, path);
+    assert.match(instrument, /data-signal-portal/);
+    assert.doesNotMatch(instrument, restriction);
+    assert.match(page, new RegExp('<article class="card"><h3>[^<]+</h3><p class="price">[^<]*297[^<]*</p><p>[^<]*' + restriction.source, 'i'));
+    assert.equal((page.match(new RegExp(restriction.source, 'gi')) || []).length, 1);
+  }
 });
