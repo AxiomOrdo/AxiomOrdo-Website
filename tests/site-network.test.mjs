@@ -6,7 +6,8 @@ test('public Signal pages get canonical reciprocal links and relevant resources 
  const result=completePublicNavigation(page,'signal/index.html');
  assert.match(result,/https:\/\/www\.meridencompliance\.com\//);
  assert.match(result,/https:\/\/ards\.axiomordo\.com\//);
- assert.match(result,/Document Assurance — unavailable/);
+ assert.match(result,/href="https:\/\/www\.axiomordo\.com\/da\/">Document Assurance — free trial<\/a>/);
+ assert.doesNotMatch(result,/Document Assurance — unavailable/i);
  assert.match(result,/company\/methodology/);
  assert.match(result,/href="\/legal\/privacy"/);
  assert.equal(completePublicNavigation(result,'signal/index.html'),result);
@@ -17,10 +18,12 @@ test('private journeys, documents and hydrated roots are not modified',()=>{
  for(const path of ['index.html','ao-pdf/index.html','signal/sample-report.html','samples/example.html','da-workspace-status.html','da/login/index.html','checkout/index.html'])assert.equal(completePublicNavigation(page,path),page,path);
 });
 test('Spanish Signal and DA status get accurate headings and destinations',()=>{
- assert.match(completePublicNavigation(page,'signal/es/index.html'),/Recursos relacionados/);
+ const es = completePublicNavigation(page,'signal/es/index.html');
+ assert.match(es,/Recursos relacionados/);
+ assert.match(es,/Document Assurance — prueba gratuita/);
  const result=completePublicNavigation(page,'da-trial-unavailable.html');
  assert.match(result,/Local PDF tools/);
- assert.doesNotMatch(result,/href="https:\/\/www\.axiomordo\.com\/da"/);
+ assert.doesNotMatch(result,/href="https:\/\/www\.axiomordo\.com\/da\/?"/);
 });
 
 test('footer navigation stays visible when legacy mobile CSS hides generic nav',()=>{
