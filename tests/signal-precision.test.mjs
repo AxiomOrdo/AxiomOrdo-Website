@@ -43,14 +43,14 @@ for (const [language, page, tiers, terms] of [
     ['Business', '£297', 'Up to 50 public pages'],
     ['Extended', '£397', 'Up to 250 public pages'],
     ['Ecommerce', '£497', 'Up to 500 public pages'],
-  ], [/up to 50 distinct public pages/i, /affected pages and evidence where available/i, /English or Spanish/, /prioritised fix plan/,
+  ], [/up to 50 distinct public pages/i, /affected pages and evidence where available/i, /automated assessment delivered as a PDF in English or Spanish/, /prioritised fix plan/,
     /more than 500 pages, contact us for a quote/i, /two UK working days/,
     /no VAT charged/]],
   ['Spanish', spanish, [
     ['Empresa', '297 £', 'Hasta 50 páginas públicas'],
     ['Ampliado', '397 £', 'Hasta 250 páginas públicas'],
     ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas'],
-  ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /páginas afectadas y las pruebas disponibles/, /inglés o español/, /plan de mejoras por orden de prioridad/,
+  ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /páginas afectadas y las pruebas disponibles/, /se genera de forma automática y se entrega en PDF, en inglés o español/, /plan de mejoras por orden de prioridad/,
     /más de 500 páginas, pídenos un presupuesto/i, /dos días laborables del Reino Unido/,
     /sin IVA/]],
 ]) {
