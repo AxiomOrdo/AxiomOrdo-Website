@@ -83,3 +83,19 @@ for (const [name, page, scope, exclusions, outcomes, delivery] of [
     assert.match(page, /separate fixed-fee quote|separate quote with a fixed fee|presupuesto aparte con un precio fijo/);
   });
 }
+
+for (const [name, page, included, originalOrder, states, webTeam, payment] of [
+  ['English hub', html, /The Business report includes one recheck after your fixes are live/, /Email Sales with your original order reference/, /same scope.*fixed, still open or could not be verified/, 'to your web team', 'The Business report costs £297 total'],
+  ['Spanish hub', spanish, /El informe Empresa incluye una comprobación de seguimiento una vez publicados los cambios/, /Escribe a Ventas con la referencia del pedido original/, /mismo alcance.*se han corregido.*siguen pendientes.*no hemos podido verificar/, 'a tu equipo web', 'El informe Empresa cuesta 297 £ en total'],
+  ['Audit service page', service, /The £297 Business report includes one recheck after your fixes are live/, /Email Sales with your original order reference/, /same scope.*fixed, still open or could not be verified/, 'to your own web team first', null],
+]) {
+  test(name + ' scopes the included recheck to Business after live fixes', () => {
+    const blocks = [...page.matchAll(/<p\b[^>]*data-signal-business-recheck[^>]*>(.*?)<\/p>/gs)];
+    assert.equal(blocks.length, 1);
+    const [block, text] = blocks[0];
+    for (const condition of [included, originalOrder, states]) assert.match(text, condition);
+    assert.doesNotMatch(text, /Extended|Ecommerce|Ampliado|Comercio electrónico|same day|working days|días laborables/i);
+    assert.ok(page.indexOf(webTeam) >= 0 && page.indexOf(webTeam) < page.indexOf(block));
+    if (payment) assert.ok(page.indexOf(payment) > page.indexOf(block));
+  });
+}
