@@ -160,11 +160,9 @@ test('Signal canonical routes return the intended built HTML and work on mobile 
           assert.equal(await cards.first().evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), true);
           await page.keyboard.press('Tab');
           assert.equal(await page.locator(':focus').getAttribute('href'), intents[1]);
-          await page.keyboard.press('Enter');
-          assert.equal(page.url(), origin + intents[1]);
+          await Promise.all([page.waitForURL(origin + intents[1]), page.keyboard.press('Enter')]);
           await page.goto(origin + '/signal');
-          await cards.last().click({position:{x:10,y:10}});
-          assert.equal(page.url(), origin + intents.at(-1));
+          await Promise.all([page.waitForURL(origin + intents.at(-1)), cards.last().click({position:{x:10,y:10}})]);
           continue;
         }
         await page.keyboard.press('Tab');
