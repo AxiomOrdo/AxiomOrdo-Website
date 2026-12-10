@@ -210,7 +210,7 @@ function rule04(pages) {
   const qualifying = [];
   for (const page of pages) {
     const headings = [...page.html.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => ({
-      level: Number(m[1][1]),
+      level: Number(m[1]),
       text: stripTags(m[2]),
       end: m.index + m[0].length,
       start: m.index,
@@ -218,7 +218,7 @@ function rule04(pages) {
     let ok = false;
     for (let i = 0; i < headings.length && !ok; i++) {
       const h = headings[i];
-      if (!h.text.includes("?")) continue;
+      if (!h.text.endsWith("?")) continue;
       const next = headings.slice(i + 1).find((n) => n.level <= h.level);
       const section = page.html.slice(h.end, next ? next.start : undefined);
       if (/<(ul|ol|table)\b/i.test(section)) ok = true;
