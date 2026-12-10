@@ -46,3 +46,10 @@ test('build and both React entry points include the FAQ without client-only inje
   assert.match(read('src/homepage/ConversionHome.tsx'), /<PageFaq\s+route="\/"\s*\/>/);
   assert.match(read('apps/aopdf/app/tools/\u005bslug\u005d/page.tsx'), /<PageFaq route=\{\`\/ao-pdf\/tools\/\$\{tool\.slug\}\`\}/);
 });
+
+test('AO-PDF can compile the FAQ using only its own React install and older JS lib target', () => {
+  const component = read('apps/aopdf/components/page-faq.tsx');
+  assert.match(component, /\.\.\/\.\.\/\.\.\/src\/lib\/page-faqs\.json/);
+  assert.doesNotMatch(component, /Object\.hasOwn\(/);
+  assert.match(read('apps/aopdf/app/tools/[slug]/page.tsx'), /@\/components\/page-faq/);
+});

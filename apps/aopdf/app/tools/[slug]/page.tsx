@@ -1,4 +1,4 @@
-import PageFaq from '../../../../../src/lib/PageFaq';
+import PageFaq from '@/components/page-faq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import { PDF_TOOLS } from '@/lib/pdf-tools';
 import Navbar from '@/components/navbar';

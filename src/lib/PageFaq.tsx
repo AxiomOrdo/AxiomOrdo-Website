@@ -5,7 +5,7 @@ const copy: Readonly<Record<string, ReadonlyArray<readonly [string, string]> | u
 
 export default function PageFaq({ route }: { route: string }) {
   const path = route.replace(/\/$/, '') || '/';
-  const questions = Object.hasOwn(copy, path) ? copy[path] : undefined;
+  const questions = Object.prototype.hasOwnProperty.call(copy, path) ? copy[path] : undefined;
   if (!questions?.length) return null;
   return (
     <section className="ao-page-faq" data-page-faq="true" aria-labelledby="ao-page-faq-title">
