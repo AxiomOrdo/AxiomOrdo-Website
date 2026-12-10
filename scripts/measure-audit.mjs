@@ -162,6 +162,7 @@ const AUTHORITATIVE_HOST = (host) =>
   [
     "iso.org", "unece.org", "nist.gov", "hse.gov.uk", "ico.org.uk",
     "opss.gov.uk", "un.org", "who.int", "oecd.org", "ilo.org", "imo.org",
+    "iogp.org",
     "europa.eu", "eur-lex.europa.eu", "companieshouse.gov.uk",
     "find-and-update.company-information.service.gov.uk",
   ].some((d) => host === d || host.endsWith(`.${d}`));
