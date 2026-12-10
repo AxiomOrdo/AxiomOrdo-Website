@@ -53,3 +53,12 @@ test('AO-PDF can compile the FAQ using only its own React install and older JS l
   assert.doesNotMatch(component, /Object\.hasOwn\(/);
   assert.match(read('apps/aopdf/app/tools/[slug]/page.tsx'), /@\/components\/page-faq/);
 });
+
+test('FAQ copy passes the same claim detector used on the published site', async () => {
+  const { unqualifiedClaims, visibleText } = await import('../scripts/lib/claims.mjs');
+  const { addPageFaq, pageFaqs } = await import('../scripts/lib/page-faqs.mjs');
+  for (const route of Object.keys(pageFaqs)) {
+    const fixture = addPageFaq('<!doctype html><html><head></head><body><main><p>Sample page.</p></main></body></html>', route);
+    assert.deepEqual(unqualifiedClaims(visibleText(fixture)), [], route);
+  }
+});

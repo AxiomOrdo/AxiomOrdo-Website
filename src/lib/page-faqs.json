@@ -348,7 +348,7 @@
   "/trust/availability": [
     [
       "What delivery and availability commitments apply?",
-      "Commitments depend on the service. The table explains delivery terms and which services operate on a best-effort basis. AxiomOrdo does not offer a general uptime SLA."
+      "Commitments depend on the service. The table explains the delivery and availability limits for each service. AxiomOrdo does not offer a general uptime SLA."
     ]
   ],
   "/trust/data-handling": [
