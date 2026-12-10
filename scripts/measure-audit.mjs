@@ -251,7 +251,12 @@ const VISIBLE_DATE = new RegExp(`\\b(?:\\d{1,2}\\s+(?:${MONTHS})\\s+20\\d{2}|(?:
 const DATE_KEYS = new Set(["datePublished", "dateModified", "uploadDate", "dateCreated"]);
 function rule05(pages) {
   const withDate = [];
+  const without = [];
   const sources = { jsonld: [], visible: [] };
+  const looseDate = new RegExp(
+    `\\b(?:\\d{1,2}[\\s/.-](?:${MONTHS})\\s+20\\d{2}|(?:${MONTHS})\\s+20\\d{2}|20\\d{2}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/20\\d{2})\\b`,
+    "i",
+  );
   for (const page of pages) {
     let has = false;
     for (const block of jsonLdBlocks(page.html)) {
@@ -267,8 +272,12 @@ function rule05(pages) {
       has = true;
     }
     if (has) withDate.push(page.url);
+    else {
+      const hits = [...new Set(page.text.match(looseDate) ?? [])].slice(0, 4);
+      without.push({ url: page.url, hits, jsonld: jsonLdBlocks(page.html).length });
+    }
   }
-  return { pages: withDate.length, withDate, sources };
+  return { pages: withDate.length, withDate, without, sources };
 }
 
 /* Rule 06 — public profiles that identify the same firm.
@@ -362,6 +371,11 @@ if (process.argv.includes("--details04")) {
   for (const p of r04.noQuestions) lines.push(`    ${p.url} :: ${p.heads.join(" | ").slice(0, 170)}`);
 }
 lines.push(`  05 date pages: jsonld ${r05.sources.jsonld.length}, visible ${r05.sources.visible.length}, union ${r05.pages}`);
+if (process.argv.includes("--details05")) {
+  const withHits = r05.without.filter((p) => p.hits.length);
+  lines.push(`  05 assessed pages without a date: ${r05.without.length} (of which ${withHits.length} contain a date-like string the rule does not accept)`);
+  for (const p of withHits) lines.push(`    ${p.url} :: ${p.hits.join(" | ")} (jsonld blocks: ${p.jsonld})`);
+}
 lines.push(`  06 profiles: ${r06.profiles.join(", ") || "none"}`);
 lines.push(`  07 homepage /resources links: ${r07.links.join(", ") || "none"}`);
 if (missing.length) lines.push(`  missing locally: ${missing.map((m) => m.url).join(", ")}`);

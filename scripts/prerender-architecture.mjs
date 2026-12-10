@@ -502,6 +502,13 @@ for (const route of routes) {
       ? renderDocument(doc)
       : `<div class="${notice ? "policy-content" : "grid"}" id="grid">${notice ? corporatePolicyHtml(notice) : staticCardsHtml(content.cards)}</div>`);
   if (doc?.actions?.length) page = page.replace(/<div class="actions">[\s\S]*?<\/div>/, renderActions(doc.actions));
+  const documentedDate = sitemapLastmod[route];
+  if (documentedDate) {
+    page = page.replace(
+      "</head>",
+      `<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "${canonical}", "dateModified": "${documentedDate}"}</script></head>`,
+    );
+  }
   writeFileSync(outputPath, page);
 }
 
