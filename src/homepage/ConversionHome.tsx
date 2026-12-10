@@ -7,6 +7,8 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { ToolsIndex } from "./components/ToolsIndex";
 import { experiment } from "./content";
+import PageFaq from "../lib/PageFaq";
+import "../lib/page-faq.css";
 
 /**
  * Which arm of the "repeat the Signal action after the example" hypothesis to
@@ -51,6 +53,7 @@ export default function ConversionHome() {
         <SignalProof repeatAction={repeatSignalAction} />
         <GroupBrands />
         <Articles />
+        <PageFaq route="/" />
       </main>
       <SiteFooter />
     </div>

@@ -1,3 +1,4 @@
+import PageFaq from '../../../../src/lib/PageFaq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
@@ -23,6 +24,7 @@ export default function ToolsPage() {
           <p className="text-zinc-400 max-w-2xl mx-auto">Inspect, compare, hash, redact supported content, or transform PDFs inside one browser-local workspace with shared limits, source/output separation, and session-local history.</p>
         </div>
         <ToolsGrid />
+        <PageFaq route="/ao-pdf/tools/" />
       </main>
       <Footer />
     </div>

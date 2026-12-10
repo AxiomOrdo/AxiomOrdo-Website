@@ -1,3 +1,4 @@
+import PageFaq from '../../../src/lib/PageFaq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
@@ -42,6 +43,7 @@ export default function LegalDocumentPage({
             </section>
           ))}
         </div>
+        <PageFaq route={path} />
       </main>
       <Footer />
     </div>
