@@ -14,9 +14,14 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runCheck } from "../scripts/check-claims.mjs";
-import { unqualifiedClaims } from "../scripts/lib/claims.mjs";
+import { unqualifiedClaims, decodeEntities, visibleText } from "../scripts/lib/claims.mjs";
 
 const SCRIPT = fileURLToPath(new URL("../scripts/check-claims.mjs", import.meta.url));
+
+test('HTML extraction decodes entities once and honours valid script closing tags', () => {
+  assert.equal(decodeEntities('&amp;lt;'), '&lt;');
+  assert.equal(visibleText('<p>Ordinary page.</p><script>We guarantee results.</script ><p>Visible answer.</p>'), 'Ordinary page. Visible answer.');
+});
 
 function fixture(pages, baselineSentences) {
   const dir = mkdtempSync(path.join(tmpdir(), "claims-gate-"));

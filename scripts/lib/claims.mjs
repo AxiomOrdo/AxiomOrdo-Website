@@ -1,3 +1,6 @@
+import { parse } from "parse5";
+import { decodeHTML } from "entities";
+
 /**
  * Shared rule for Ordo Signal audit finding 01 — unqualified absolute claims.
  *
@@ -51,29 +54,19 @@ export function quotedProbe(sentence) {
   return sentence.replace(/(^|\s)(['"])([^'"]{2,})\2(?=\s|$|[.,;:])/g, "$1 ");
 }
 
-export function decodeEntities(s) {
-  return s
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
-}
+export const decodeEntities = decodeHTML;
 
-/** Visible text of an HTML document: no scripts, styles, SVG or comments. */
+/** Extract text with an HTML parser; this is not a markup sanitizer. */
 export function visibleText(html) {
-  return decodeEntities(
-    html
-      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
-      .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/<[^>]+>/g, " "),
-  ).replace(/\s+/g, " ").trim();
+  const parts = [];
+  const excluded = new Set(['script', 'style', 'noscript', 'svg', 'template']);
+  function walk(node) {
+    if (excluded.has(node.tagName)) return;
+    if (node.nodeName === '#text') parts.push(node.value);
+    for (const child of node.childNodes ?? []) walk(child);
+  }
+  walk(parse(html));
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
 }
 
 /** Sentence units for claim detection: include short promises, split at . ! ? boundaries. */
