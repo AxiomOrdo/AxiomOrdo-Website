@@ -166,7 +166,7 @@ export const rubric: RubricArea[] = [
 ];
 
 export const proof = {
-  heading: "What a Signal report gives you to act on",
+  heading: "What can a Signal Report Give You To Act On?",
   /** From "What the full audit shows" on /signal. */
   lede: "We trace how a search tool reaches your service pages, identifies the people behind the advice and follows the evidence for your claims. The report shows where that trail breaks and which changes are worth making first.",
   rubricHeading: "Every site is scored out of 100",
