@@ -208,24 +208,37 @@ function rule03(pages) {
  * under the heading. */
 function rule04(pages) {
   const qualifying = [];
+  const nonQualifyingWithQuestions = [];
+  const noQuestions = [];
   for (const page of pages) {
+    /* The capture group is "(h[1-3])", so m[1] is e. "h1" — the digit
+     * is m[1][1]. Number(m[1]) would be NaN and sections would never end. */
     const headings = [...page.html.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => ({
-      level: Number(m[1]),
+      level: Number(m[1][1]),
       text: stripTags(m[2]),
       end: m.index + m[0].length,
       start: m.index,
     }));
     let ok = false;
-    for (let i = 0; i < headings.length && !ok; i++) {
+    const questions = [];
+    for (let i = 0; i < headings.length; i++) {
       const h = headings[i];
       if (!h.text.endsWith("?")) continue;
       const next = headings.slice(i + 1).find((n) => n.level <= h.level);
       const section = page.html.slice(h.end, next ? next.start : undefined);
-      if (/<(ul|ol|table)\b/i.test(section)) ok = true;
+      const hasList = /<(ul|ol|table)\b/i.test(section);
+      questions.push({ text: h.text, hasList });
+      if (hasList) ok = true;
     }
     if (ok) qualifying.push(page.url);
+    else if (questions.length) nonQualifyingWithQuestions.push({ url: page.url, questions });
+    else
+      noQuestions.push({
+        url: page.url,
+        heads: headings.slice(0, 5).map((h) => `h${h.level} ${h.text}`),
+      });
   }
-  return { pages: qualifying.length, qualifying };
+  return { pages: qualifying.length, qualifying, nonQualifyingWithQuestions, noQuestions };
 }
 
 /* Rule 05 — dates exposed.
@@ -339,6 +352,15 @@ for (const s of r01.bySentence.slice(0, 12)) {
 lines.push(`  02 authoritative hosts: ${r02.authoritative.map((h) => `${h.host} (${h.urls.size} urls)`).join(", ") || "none"}`);
 lines.push(`  02 all external hosts: ${r02.all.map((h) => h.host).join(", ")}`);
 lines.push(`  04 qualifying pages: ${r04.qualifying.join(", ")}`);
+if (process.argv.includes("--details04")) {
+  lines.push(`  04 non-qualifying assessed pages WITH question headings: ${r04.nonQualifyingWithQuestions.length}`);
+  for (const p of r04.nonQualifyingWithQuestions) {
+    lines.push(`    ${p.url}`);
+    for (const q of p.questions) lines.push(`      [${q.hasList ? "list" : "no list"}] ${q.text.slice(0, 100)}`);
+  }
+  lines.push(`  04 assessed pages with NO h1–h3 question: ${r04.noQuestions.length}`);
+  for (const p of r04.noQuestions) lines.push(`    ${p.url} :: ${p.heads.join(" | ").slice(0, 170)}`);
+}
 lines.push(`  05 date pages: jsonld ${r05.sources.jsonld.length}, visible ${r05.sources.visible.length}, union ${r05.pages}`);
 lines.push(`  06 profiles: ${r06.profiles.join(", ") || "none"}`);
 lines.push(`  07 homepage /resources links: ${r07.links.join(", ") || "none"}`);
