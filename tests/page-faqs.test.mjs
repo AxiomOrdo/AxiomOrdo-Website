@@ -62,3 +62,14 @@ test('FAQ copy passes the same claim detector used on the published site', async
     assert.deepEqual(unqualifiedClaims(visibleText(fixture)), [], route);
   }
 });
+
+test('a live directory index and the generated Meriden resources rewrite both receive the FAQ', async () => {
+  const { addPageFaq } = await import('../scripts/lib/page-faqs.mjs');
+  const source = read('public/meriden/resources/index.html');
+  const script = read('scripts/add-page-faqs.mjs');
+  assert.match(script, /\['\/meriden\/resources', \['meriden\/resources\/index\.html'\]\]/);
+  const html = addPageFaq(source, '/meriden/resources');
+  assert.equal((html.match(/data-page-faq="true"/g) ?? []).length, 1);
+  assert.match(html, /Which Meriden resources can I start with\?/);
+  assert.match(html, /https:\/\/www\.axiomordo\.com\/meriden\/resources/);
+});
