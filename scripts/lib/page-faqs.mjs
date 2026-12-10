@@ -21,3 +21,8 @@ export function addPageFaq(html, route) {
   if (head < 0 || head >= main) throw new Error('FAQ target has no closing head: ' + route);
   return html.slice(0, head) + '<link rel="stylesheet" href="/page-faq.css">' + html.slice(head, main) + box + html.slice(main);
 }
+
+// A live directory index can take precedence over a configured rewrite.
+export const pageFaqFilesystemCopies = new Map([
+  ['/meriden/resources', ['meriden/resources/index.html']],
+]);
