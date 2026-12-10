@@ -14,13 +14,12 @@
  *  - A sentence that withholds a promise ("does not guarantee …") is the
  *    opposite of a claim; an explicitly negated absolute ("is not an
  *    unlimited crawl") is a boundary.
- *  - "immediate" counts only next to outcome nouns; Spanish boundary words
- *    are recognised because the site is bilingual (Spanish absolute
- *    detection remains narrower than English — noted in the harness).
+ *  - "immediate" counts only next to outcome nouns. This is a conservative
+ *    English-language review aid, not a complete multilingual semantic audit.
  */
 
 export const ABSOLUTE_TERMS = [
-  /\bguaranteed?\b/i, /\b100\s?%/i, /\balways\b/i, /\bnever\b/i,
+  /\bguarantee(?:s|d)?\b/i, /\b100\s?%/i, /\balways\b/i, /\bnever\b/i,
   /\bbest\b(?![- ]practice)/i, /\bfastest\b/i, /\beasiest\b/i, /\bsimplest\b/i,
   /\bseamless(ly)?\b/i, /\beffortless(ly)?\b/i, /\binstant(ly)?\b/i,
   /\bimmediately\b/i,
@@ -33,15 +32,10 @@ export const ABSOLUTE_TERMS = [
   /\bturnkey\b/i, /\bno[- ]risk\b/i, /\bno doubt\b/i, /\bflawless(ly)?\b/i,
 ];
 
-export const BOUNDARY_QUALIFIER =
-  /\b(up to|typically|usually|generally|wherever|depends?|subject to|for example|such as|in most|may|might|could|depending|as of|around|about|approximately|roughly|often|when|if|within|no longer|not yet|not always|pudo|puede|podría|requiere|hasta|depende|generalmente|normalmente|aproximadamente|cuando)\b/i;
-
-/* A sentence that explicitly withholds a promise is the opposite of a claim
- * (e. "does not guarantee that a pilot succeeds"). Only the
- * guarantee/promise/assure family is treated this way; absolute statements
- * about our own behaviour ("never stores …") still count. */
-export const DISCLAIMER =
-  /\b(?:does\s+not|do\s+not|not|without|no(?!\s+doubt))\b[^.]*\b(?:guarantee|promise|assur)\w*\b/i;
+// Only a nearby epistemic hedge can qualify a descriptive absolute. Purchase
+// conditions, deadlines and unrelated qualifiers never exempt a promise.
+const LOCAL_HEDGE = /\b(?:typically|usually|generally|may|might|could|often)\s+(?:\w+\s+){0,2}$/i;
+const NEGATED_PROMISE = /\b(?:does not|do not|not|without|no|neither)\s+(?:\w+\s+){0,5}(?:guarantee|guarantees|guaranteed|promise|promises)\b/i;
 
 /* An explicitly negated absolute is a boundary, not a claim: the ~30 chars
  * before the term must not end in a governing not/no (e. "is not an
@@ -82,9 +76,9 @@ export function visibleText(html) {
   ).replace(/\s+/g, " ").trim();
 }
 
-/** Sentence units for claim detection: >15 chars, split at . ! ? boundaries. */
+/** Sentence units for claim detection: include short promises, split at . ! ? boundaries. */
 export function splitSentences(text) {
-  return text.split(/(?<=[.!?])\s+/).filter((s) => s.length > 15);
+  return text.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 0);
 }
 
 /**
@@ -94,16 +88,24 @@ export function splitSentences(text) {
 export function unqualifiedClaims(text) {
   const out = [];
   for (const sentence of splitSentences(text)) {
-    const probe = quotedProbe(sentence);
-    const termIndex = ABSOLUTE_TERMS.findIndex((re) => re.test(probe));
-    if (termIndex < 0) continue;
-    const term = ABSOLUTE_TERMS[termIndex];
-    if (/permanent/.test(String(term)) && /\b(?:redirects?|redirected|redirecting|redactions?|redacting)\b/i.test(sentence)) continue;
-    if (BOUNDARY_QUALIFIER.test(sentence)) continue;
-    if (DISCLAIMER.test(sentence)) continue;
-    const match = probe.match(term);
-    if (match && negatedAbsolute(probe, match.index ?? 0)) continue;
-    out.push({ sentence: sentence.trim(), term: String(term) });
+    const clauses = quotedProbe(sentence).split(/;|,?\s+\b(?:but|however|yet)\b\s+|\band\s+(?=(?:we|our|it|they|you|the|this|guarantee|guarantees|always|never)\b)/i);
+    let offending;
+    for (const clause of clauses) {
+      // A denial governs only its clause, never a subsequent assertion.
+      if (NEGATED_PROMISE.test(clause)) continue;
+      for (const term of ABSOLUTE_TERMS) {
+        for (const match of clause.matchAll(new RegExp(term.source, 'gi'))) {
+          if (negatedAbsolute(clause, match.index)) continue;
+          if (/^permanent/i.test(match[0]) && /^\s+(?:redirects?|redactions?)\b/i.test(clause.slice(match.index + match[0].length))) continue;
+          if (!/guarantee|100/.test(term.source) && LOCAL_HEDGE.test(clause.slice(Math.max(0, match.index - 35), match.index))) continue;
+          offending = String(term);
+          break;
+        }
+        if (offending) break;
+      }
+      if (offending) break;
+    }
+    if (offending) out.push({ sentence: sentence.trim(), term: offending });
   }
   return out;
 }

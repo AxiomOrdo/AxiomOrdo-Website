@@ -1,3 +1,4 @@
+import { signalDates, isoContentDate, displayDate } from "./content-dates.mjs";
 import { breadcrumbMarkup, breadcrumbStyle } from "./breadcrumbs.mjs";
 import { documents, navTitles } from "./site-content/index.mjs";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -321,6 +322,7 @@ function renderDocument(doc) {
   const meta = [
     doc.owner ? `<span>Owner: ${escapeHtml(doc.owner)}</span>` : "",
     doc.updated ? `<span>Last reviewed: ${escapeHtml(doc.updated)}</span>` : "",
+    doc.modified ? `<span>Last updated: <time datetime="${doc.modified}">${displayDate(doc.modified)}</time></span>` : "",
     doc.scope ? `<span>Scope: ${escapeHtml(doc.scope)}</span>` : "",
   ].filter(Boolean).join("");
   const sections = doc.sections.map((section) => {
@@ -420,30 +422,9 @@ const sitemapLastmod = {
   "/": "2026-12-05",
   "/company/about": "2026-12-05",
   "/platforms": "2026-12-05",
-  "/signal": "2026-12-06", // Offer and quote wording: a8e846f.
-  "/signal/es/": "2026-12-04", // Armed Forces offer: 800cf24.
   "/signal/fire-risk-assessment-five-employee-rule.html": "2026-12-02", // Publication: 4264274.
-  // Content completeness programme: authored pages replacing route-scope copy.
-  "/company/methodology": "2026-12-08",
-  "/company/authority-policy": "2026-12-08",
-  "/trust": "2026-12-08",
-  "/trust/security": "2026-12-08",
-  "/trust/data-handling": "2026-12-08",
-  "/trust/availability": "2026-12-08",
-  "/trust/subprocessors": "2026-12-08",
-  "/trust/ai-governance": "2026-12-08",
-  "/trust/responsible-disclosure": "2026-12-08",
-  "/resources": "2026-12-08",
-  "/resources/insights": "2026-12-08",
-  "/resources/guides": "2026-12-08",
-  "/resources/tools": "2026-12-08",
-  "/resources/case-studies": "2026-12-08",
-  "/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/": "2026-12-08",
-  "/platforms/meriden": "2026-12-08",
-  "/meriden/ai-governance": "2026-12-08",
-  "/meriden/management-systems": "2026-12-08",
-  "/solutions/audit-assurance": "2026-12-08",
-  "/solutions/evidence-provenance": "2026-12-08",
+  ...Object.fromEntries(Object.entries(documents).map(([route, doc]) => [route, doc.modified ?? isoContentDate(doc.updated)])),
+  ...Object.fromEntries(Object.entries(signalDates).map(([route, record]) => [route, record.modified])),
 };
 const sitemapUrls = [
   "/",

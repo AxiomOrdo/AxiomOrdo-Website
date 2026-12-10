@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
- * measure-audit.mjs — reproduce the Ordo Signal baseline ratios against a
+ * measure-audit.mjs — measure explicitly resolved pages from an audit ledger against a
  * local `dist/` build.
  *
  * Audit: os-769b77a67413, 09 Dec 2026, rubric v2.1.0 (AxiomOrdo website
  * readiness report). One rule per finding 01–07. The audit's counters are not
- * published, so each rule states where this counter is stricter or looser
- * than theirs; the numbers produced here are the ones to quote.
+ * reproduced here. These diagnostic counts are not a new Signal score.
+ * Missing output, external routes and configured error responses stay unmeasured.
  *
  *   node scripts/measure-audit.mjs [--dist dist]
  *       [--ledger seo/audit-ledger-os-769b77a67413.tsv] [--json out.json]
  *
  * Needs only: dist/ (any static build), the audit's URL ledger, vercel.json
- * (for route → file hints) and the audit report's own route list. No network.
+ * (for explicit local route resolution). No network; inferred status only.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { parseLedger, resolveLocalPage, normalizeProfile } from "./lib/audit-scope.mjs";
 import { decodeEntities, unqualifiedClaims, visibleText } from "./lib/claims.mjs";
 
 const args = process.argv.slice(2);
@@ -28,7 +29,6 @@ const ledgerPath = path.resolve(
   argValue("--ledger", "seo/audit-ledger-os-769b77a67413.tsv"),
 );
 const jsonOut = argValue("--json", null);
-const details = args.includes("--details");
 
 if (!existsSync(distDir)) {
   console.error(`measure-audit: ${distDir} not found — run \`npm run build\` first.`);
@@ -36,71 +36,9 @@ if (!existsSync(distDir)) {
 }
 
 /* ---------------------------------------------------------------- ledger -- */
-const ledger = readFileSync(ledgerPath, "utf8")
-  .split("\n")
-  .filter((l) => l && !l.startsWith("#"))
-  .map((l) => {
-    const [url, http, html, h1, description] = l.split("\t");
-    return { url, http, html, h1, description, assessed: description !== "Not assessed" };
-  });
-const assessed = ledger.filter((r) => r.assessed);
-
-/* --------------------------------------------------- route → file mapping -- */
+const ledger = parseLedger(readFileSync(ledgerPath, "utf8"));
+const assessed = ledger.filter(row => row.assessed);
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
-const hasHostCondition = (rule) => Array.isArray(rule.has) && rule.has.length > 0;
-const sourceRegex = (source) => {
-  const escaped = source.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/:path\*/g, "(.*)").replace(/:path/g, "([^/]+)");
-  return new RegExp(`^${escaped}$`);
-};
-const expandDestination = (dest, match) => {
-  const groups = match.slice(1).map((g) => g ?? "");
-  return dest.replace(/:path\*/g, groups.join("/")).replace(/:path/g, groups[0] ?? "");
-};
-function localHints(pathname) {
-  const hints = [];
-  for (const rule of vercel.rewrites ?? []) {
-    if (hasHostCondition(rule)) continue;
-    const m = sourceRegex(rule.source).exec(pathname);
-    if (m && !rule.destination.startsWith("http")) hints.push(expandDestination(rule.destination, m));
-  }
-  for (const rule of vercel.redirects ?? []) {
-    if (hasHostCondition(rule)) continue;
-    const m = sourceRegex(rule.source).exec(pathname);
-    if (m && !rule.destination.startsWith("http")) hints.push(expandDestination(rule.destination, m));
-  }
-  return hints;
-}
-function candidatesFor(pathname) {
-  const p = pathname.replace(/^\//, "").replace(/\/$/, "");
-  const out = [];
-  if (pathname === "/" || p === "") out.push("index.html");
-  if (pathname.endsWith("/") && p) out.push(`${p}/index.html`);
-  if (p) {
-    if (/\.html?$/.test(p)) out.push(p); // URLs that already name the file
-    out.push(`${p}.html`);
-    out.push(`${p}/index.html`);
-    out.push(`architecture-v2/routes/${p}.html`);
-    out.push(`architecture-v2/routes/${p}/index.html`);
-  }
-  return out;
-}
-/**
- * Filesystem-first resolution: the repository's vercel.json has drifted from
- * the audited live state (e.g. insights article redirects exist in config but
- * the audit observed local 200s), so local hints and files win; the SPA shell
- * is the documented fallback, mirroring the framework's SPA behaviour.
- */
-function resolveFile(url) {
-  const pathname = new URL(url).pathname;
-  const hints = localHints(pathname);
-  const candidates = [...hints.flatMap((h) => candidatesFor(h)), ...candidatesFor(pathname)];
-  for (const rel of candidates) {
-    const abs = path.join(distDir, rel);
-    if (existsSync(abs)) return { rel, via: hints.length && candidates.indexOf(rel) < candidatesFor(pathname).length ? "vercel-hint" : "filesystem" };
-  }
-  if (existsSync(path.join(distDir, "index.html"))) return { rel: "index.html", via: "spa-fallback" };
-  return null;
-}
 
 /* ---------------------------------------------------------- html helpers -- */
 /* decodeEntities and visibleText live in lib/claims.mjs so the build gate
@@ -267,7 +205,7 @@ function rule05(pages) {
       });
     }
     if (has) sources.jsonld.push(page.url);
-    if (VISIBLE_DATE.test(page.text)) {
+    if (VISIBLE_DATE.test(page.text) || /<time\b[^>]*datetime=["']\d{4}-\d{2}-\d{2}["'][^>]*>[^<]+<\/time>/i.test(page.html)) {
       sources.visible.push(page.url);
       has = true;
     }
@@ -280,28 +218,26 @@ function rule05(pages) {
   return { pages: withDate.length, withDate, without, sources };
 }
 
-/* Rule 06 — public profiles that identify the same firm.
- * JSON-LD sameAs values plus links to known profile hosts (Companies House,
- * LinkedIn, X/Twitter, Facebook, Instagram, Crunchbase, GitHub, British
- * Veteran Owned — the last two added with the four verified sameAs profiles,
- * D.1). Same strictness as the audit's "1 profile" if they counted sameAs
- * entries only; we also count in-body profile links, which can only raise
- * the number. */
-const PROFILE_HOST = /(^|\.)(linkedin\.com|company-information\.service\.gov\.uk|companieshouse\.gov\.uk|x\.com|twitter\.com|facebook\.com|instagram\.com|crunchbase\.com|github\.com|britishveteranowned\.co\.uk)$/i;
+/* Rule 06 — supported company-profile URLs only. Company/officers URLs
+ * normalize to one identity; repository commits and Person sameAs are excluded.
+ * This verifies link shape, not current ownership of the external profile. */
 function rule06(pages) {
   const profiles = new Set();
   for (const page of pages) {
     for (const block of jsonLdBlocks(page.html)) {
       walkJsonLd(block, (node) => {
+        if (![node["@type"]].flat().some(type => ["Organization", "Corporation", "LocalBusiness"].includes(type))) return;
         const sameAs = node.sameAs;
         for (const v of Array.isArray(sameAs) ? sameAs : sameAs ? [sameAs] : []) {
-          if (typeof v === "string" && v.startsWith("http")) profiles.add(v);
+          const profile = typeof v === "string" ? normalizeProfile(v) : null;
+          if (profile) profiles.add(profile);
         }
       });
     }
     for (const m of page.html.matchAll(/href=["'](https?:\/\/[^"']+)["']/gi)) {
       try {
-        if (PROFILE_HOST.test(new URL(m[1]).hostname)) profiles.add(m[1]);
+        const profile = normalizeProfile(m[1]);
+        if (profile) profiles.add(profile);
       } catch {
         /* ignore */
       }
@@ -320,13 +256,12 @@ function rule07(homepage) {
 
 /* ----------------------------------------------------------------- run ---- */
 const resolved = assessed.map((row) => {
-  const file = resolveFile(row.url);
-  if (!file) return { ...row, file: null, html: "", text: "", via: "missing" };
-  const html = readFileSync(path.join(distDir, file.rel), "utf8");
-  return { ...row, file: file.rel, via: file.via, html, text: visibleText(html) };
+  const resolution = resolveLocalPage(row.url, distDir, vercel);
+  const html = resolution.file ? readFileSync(path.join(distDir, resolution.file), "utf8") : "";
+  return { ...row, ...resolution, html, text: visibleText(html) };
 });
-const pages = resolved.filter((p) => p.html);
-const missing = resolved.filter((p) => !p.html);
+const pages = resolved.filter(p => p.file);
+const missing = resolved.filter(p => !p.file);
 const homepage = pages.find((p) => new URL(p.url).pathname === "/");
 
 const r01 = rule01(pages);
@@ -341,20 +276,21 @@ const viaCounts = {};
 for (const p of resolved) viaCounts[p.via] = (viaCounts[p.via] ?? 0) + 1;
 
 const lines = [];
-lines.push("Ordo Signal os-769b77a67413 · rubric v2.1.0 · local reproduction");
+lines.push("Ordo Signal os-769b77a67413 · rubric v2.1.0 · local checks (not a Signal rescore)");
 lines.push(`Scope: ${ledger.length} ledger URLs · ${assessed.length} assessed · resolved local HTML: ${pages.length} · ${JSON.stringify(viaCounts)}`);
 lines.push("");
 lines.push("| # | Finding (audit) | Audit value | Local value | Rule strictness vs audit |");
 lines.push("| --- | --- | --- | --- | --- |");
-lines.push(`| 01 | Unqualified absolute claims | 10 | ${r01.total} sentences (${r01.distinct} distinct) | Stricter: sentence-level count, policy absolutes ("never", "zero") included; looser: one qualifier clears the sentence |`);
+lines.push(`| 01 | Unqualified absolute claims | 10 | ${r01.total} sentences (${r01.distinct} distinct) | Stricter: sentence-level count, policy absolutes ("never", "zero") included; conservative claim-level review; not the Signal scoring rule |`);
 lines.push(`| 02 | Authoritative source domains | 2 | ${r02.authoritative.length} (of ${r02.externalDomains} external domains linked) | Stricter: fixed allowlist (gov, standards, regulators); any page position accepted |`);
-lines.push(`| 03 | Quantified-evidence density | 3.3 / 1,000 (154 tokens / 47,082 words) | ${r03.per1000.toFixed(1)} / 1,000 (${r03.tokens} tokens / ${r03.words} words) | Stricter: every number incl. years and versions; corpus is this build's visible text |`);
+lines.push(`| 03 | Quantified-evidence density | 3.3 / 1,000 (154 tokens / 47,082 words) | ${r03.per1000.toFixed(1)} / 1,000 (${r03.tokens} tokens / ${r03.words} words) | Different metric: all numbers, including dates and identifiers; not proof of service evidence |`);
 lines.push(`| 04 | Question headings with list/table | 11 / 104 | ${r04.pages} / ${pages.length} | Comparable: h1–h3 ending "?", section until next same/higher heading must hold ul/ol/table |`);
 lines.push(`| 05 | Pages exposing a date | 35 / 104 | ${r05.pages} / ${pages.length} | Stricter: full dates only (JSON-LD or visible), bare years do not count |`);
 lines.push(`| 06 | Public profiles identifying the firm | 1 | ${r06.count} | Same as audit if sameAs-only; we also count in-body profile links |`);
 lines.push(`| 07 | Knowledge hub linked from homepage | not linked | ${r07.linked ? "linked" : "not linked"} | Exact: any internal href starting /resources on the homepage |`);
 
 lines.push("");
+lines.push(`Coverage: ${pages.length}/${assessed.length} assessed URLs measured locally; ${missing.length} unmeasured. Status codes are inferred from configuration, not live HTTP observations.`);
 lines.push("Details:");
 lines.push(`  01 top unqualified sentences:`);
 for (const s of r01.bySentence.slice(0, 12)) {
@@ -380,7 +316,7 @@ if (process.argv.includes("--details05")) {
 }
 lines.push(`  06 profiles: ${r06.profiles.join(", ") || "none"}`);
 lines.push(`  07 homepage /resources links: ${r07.links.join(", ") || "none"}`);
-if (missing.length) lines.push(`  missing locally: ${missing.map((m) => m.url).join(", ")}`);
+for (const page of missing) lines.push(`  unmeasured: ${page.url} — ${page.via}, status ${page.status ?? "unknown"}, final ${page.finalUrl}`);
 
 console.log(lines.join("\n"));
 
@@ -391,7 +327,8 @@ if (jsonOut) {
       {
         audit: "os-769b77a67413",
         rubric: "2.1.0",
-        scope: { ledger: ledger.length, assessed: assessed.length, resolved: pages.length, via: viaCounts },
+        scope: { ledger: ledger.length, assessed: assessed.length, resolved: pages.length, complete: missing.length === 0, via: viaCounts },
+        coverage: resolved.map(({ html, text, ...row }) => row),
         findings: {
           "01": { audit: 10, local: r01.total, distinct: r01.distinct, hits: r01.hits },
           "02": { audit: 2, local: r02.authoritative.length, externalDomains: r02.externalDomains, hosts: r02.all.map((h) => ({ host: h.host, authoritative: h.authoritative, urls: [...h.urls] })) },

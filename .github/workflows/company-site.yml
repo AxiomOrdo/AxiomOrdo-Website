@@ -20,6 +20,15 @@ on:
       - "public/architecture-v2/**"
       - "scripts/generate-google-start-samples.mjs"
       - "scripts/prerender-architecture.mjs"
+      - "scripts/content-dates.mjs"
+      - "scripts/sync-content-dates.mjs"
+      - "scripts/check-claims.mjs"
+      - "scripts/measure-audit.mjs"
+      - "scripts/lib/**"
+      - "seo/**"
+      - "tests/check-claims.test.mjs"
+      - "tests/measure-audit.test.mjs"
+      - "tests/content-dates.test.mjs"
       - "scripts/site-content/**"
       - "tests/priority-content.test.mjs"
       - "scripts/site-network.mjs"
@@ -53,6 +62,15 @@ on:
       - "public/architecture-v2/**"
       - "scripts/generate-google-start-samples.mjs"
       - "scripts/prerender-architecture.mjs"
+      - "scripts/content-dates.mjs"
+      - "scripts/sync-content-dates.mjs"
+      - "scripts/check-claims.mjs"
+      - "scripts/measure-audit.mjs"
+      - "scripts/lib/**"
+      - "seo/**"
+      - "tests/check-claims.test.mjs"
+      - "tests/measure-audit.test.mjs"
+      - "tests/content-dates.test.mjs"
       - "scripts/site-content/**"
       - "tests/priority-content.test.mjs"
       - "scripts/site-network.mjs"
@@ -85,6 +103,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: apps/aopdf
       - run: npm run build
+      - name: Verify audit scope, claim exceptions and visible dates
+        run: node --test tests/check-claims.test.mjs tests/measure-audit.test.mjs tests/content-dates.test.mjs
       - run: npm run test:google-start
       - run: node --test tests/meriden-canonical.test.mjs tests/meriden-migration.test.mjs
       - run: node --test tests/da-login-routing.test.mjs

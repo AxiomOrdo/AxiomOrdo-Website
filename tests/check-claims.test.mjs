@@ -14,6 +14,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runCheck } from "../scripts/check-claims.mjs";
+import { unqualifiedClaims } from "../scripts/lib/claims.mjs";
 
 const SCRIPT = fileURLToPath(new URL("../scripts/check-claims.mjs", import.meta.url));
 
@@ -28,7 +29,7 @@ function fixture(pages, baselineSentences) {
   writeFileSync(
     baseline,
     JSON.stringify({
-      accepted: (baselineSentences ?? []).map((sentence) => ({ sentence, class: "test" })),
+      accepted: (baselineSentences ?? []).map((sentence) => ({ sentence, class: "test", note: "Fixture review", files: ["index.html"] })),
     }),
   );
   return { dir, dist, baseline };
@@ -44,6 +45,45 @@ test("passes when every claim sentence is in the reviewed baseline", () => {
   } finally {
     rmSync(f.dir, { recursive: true, force: true });
   }
+});
+
+test('a timing condition or unrelated disclaimer cannot hide a guarantee', () => {
+  for (const sentence of [
+    'We guarantee first place within one day.',
+    'We guarantee 100% compliance when you buy our report.',
+    'We do not guarantee rankings, but we always deliver instant results.',
+    'We may discuss scope, and we guarantee instant results.',
+    'We do not guarantee rankings and we guarantee sales.',
+    'We do not guarantee rankings and guarantee sales.',
+    'Our service guarantees top rankings.',
+    '100% safe.',
+  ]) assert.ok(unqualifiedClaims(sentence).length > 0, sentence);
+});
+
+test('genuine negation remains distinct from an assertion', () => {
+  for (const sentence of ['We do not guarantee rankings.', 'This is not an unlimited crawl.', 'No guarantee of instant results is offered.']) {
+    assert.equal(unqualifiedClaims(sentence).length, 0, sentence);
+  }
+});
+
+test('an accepted statement moved to another page fails the gate', () => {
+  const sentence = 'We never share your details.';
+  const f = fixture({ 'index.html': `<p>${sentence}</p>`, 'sales.html': `<p>${sentence}</p>` }, [sentence]);
+  try { assert.deepEqual(runCheck(f.dist, f.baseline).regressions, [{ sentence, files: ['sales.html'] }]); }
+  finally { rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+test('unreviewed and unscoped baseline entries fail closed', () => {
+  const f = fixture({ 'index.html': '<p>We guarantee results.</p>' }, []);
+  try {
+    for (const entry of [
+      { sentence: 'We guarantee results.', class: 'unreviewed', files: ['index.html'], note: 'Pending' },
+      { sentence: 'We guarantee results.', class: 'policy', note: 'No page scope' },
+    ]) {
+      writeFileSync(f.baseline, JSON.stringify({ accepted: [entry] }));
+      assert.throws(() => runCheck(f.dist, f.baseline), /review|scope/i);
+    }
+  } finally { rmSync(f.dir, { recursive: true, force: true }); }
 });
 
 test("detects a NEW unqualified absolute claim (proven regression)", () => {
