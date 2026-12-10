@@ -2,7 +2,7 @@ import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveLocalPage } from './lib/audit-scope.mjs';
-import { addPageFaq, pageFaqs } from './lib/page-faqs.mjs';
+import { addPageFaq, pageFaqs, pageFaqFilesystemCopies } from './lib/page-faqs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -28,6 +28,17 @@ for (const key of Object.keys(pageFaqs)) {
   if (react) ++reactPages;
   else ++staticPages;
   coverage.push({file, before, after});
+  for (const copy of pageFaqFilesystemCopies.get(key) ?? []) {
+    if (owners.has(copy)) throw new Error('Duplicate FAQ output file: ' + copy);
+    owners.add(copy);
+    const copyFile = path.join(dist, copy);
+    const copyBefore = readFileSync(copyFile, 'utf8');
+    const copyAfter = addPageFaq(copyBefore, key);
+    if ((copyAfter.match(/<section\b[^>]*\bdata-page-faq(?:[\s=>])/g) ?? []).length !== 1) {
+      throw new Error('Expected exactly one rendered FAQ in served copy: ' + copy);
+    }
+    coverage.push({file: copyFile, before: copyBefore, after: copyAfter});
+  }
 }
 copyFileSync(path.join(root, 'src/lib/page-faq.css'), path.join(dist, 'page-faq.css'));
 for (const {file, before, after} of coverage) if (after !== before) writeFileSync(file, after);
