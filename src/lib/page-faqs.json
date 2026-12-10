@@ -348,7 +348,7 @@
   "/trust/availability": [
     [
       "What delivery and availability commitments apply?",
-      "Commitments depend on the service. The table separates published delivery terms from best-effort availability. AxiomOrdo does not offer a general uptime SLA."
+      "Commitments depend on the service. The table explains delivery terms and which services operate on a best-effort basis. AxiomOrdo does not offer a general uptime SLA."
     ]
   ],
   "/trust/data-handling": [
@@ -577,7 +577,7 @@
   ],
   "/ao-pdf/tools/redact": [
     [
-      "What can AO-PDF permanently redact?",
+      "How does AO-PDF remove selected content from a PDF?",
       "It removes selected visible areas from supported pages by generating an image-only output. It can reject complex files. Review the output before sharing it."
     ]
   ]
