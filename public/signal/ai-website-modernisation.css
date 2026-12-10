@@ -1,0 +1,60 @@
+/* This page alone uses the modernisation layout. */
+.modern-discovery-layout,
+.modern-close-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 5vw, 4rem);
+  align-items: start;
+}
+.modern-discovery .kicker,
+.modern-close .kicker { margin-bottom: .6rem; color: var(--navy); }
+.modern-discovery-layout > div > p:last-child,
+.modern-close-layout > div > p:not(.kicker) { max-width: 62ch; color: var(--muted); }
+.modern-boundary {
+  border-top: 3px solid var(--champagne);
+  padding: 1rem 1.15rem;
+  background: #fffdf8;
+  border-radius: 0 0 .55rem .55rem;
+}
+.modern-boundary p, .modern-guides { color: var(--muted); }
+.modern-boundary .source { margin-top: .65rem; }
+.modern-example.section { padding-top: 0; border-top: 0; }
+.modern-example-frame {
+  color: var(--ivory);
+  background: var(--navy);
+  padding: clamp(1.2rem, 4.2vw, 3rem);
+  border-radius: .65rem;
+  border-top: 4px solid var(--champagne);
+}
+.modern-example-frame > .kicker { margin-bottom: .7rem; }
+.modern-example-frame h2 { max-width: 28ch; color: var(--ivory); }
+.modern-example-intro, .modern-example-grid p:not(.kicker) { color: var(--light); }
+.modern-example-intro { max-width: 65ch; }
+.modern-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+  margin: 1.25rem 0;
+}
+.modern-example-grid section {
+  background: var(--sapphire);
+  border: 1px solid #75839c;
+  border-radius: .45rem;
+  padding: clamp(.9rem,2vw,1.3rem);
+}
+.modern-example-grid .kicker { margin-bottom: .55rem; }
+.modern-example-grid h3 { color: var(--ivory); }
+.modern-verify { border-top: 1px solid #75839c; padding-top: 1rem; max-width: 94ch; }
+.modern-close.section { border-top: 1px solid var(--line); }
+.modern-close .button { background: var(--navy); color: var(--ivory); }
+.modern-close .button:hover { background: var(--sapphire); }
+.modern-close a:focus-visible,
+.modern-discovery a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.modern-guides { border-left: 1px solid var(--line); padding-left: 1.1rem; }
+.modern-guides h3 { color: var(--navy); }
+.modern-guides ul { list-style: none; padding: 0; margin: 0; }
+.modern-guides a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 42rem) {
+  .modern-discovery-layout, .modern-example-grid, .modern-close-layout { grid-template-columns: minmax(0,1fr); }
+  .modern-guides { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
+}
