@@ -1,0 +1,343 @@
+{
+  "audit": "os-769b77a67413",
+  "rubric": "2.1.0",
+  "rule": "scripts/lib/claims.mjs — unqualified absolute claim sentences (finding 01)",
+  "scope": "Exact built HTML files listed for each reviewed statement. Matching wording on a new page requires another review. These are conservative detector exceptions, not proof that the original Signal audit is closed.",
+  "policy": "Every entry requires a reviewed classification, rationale and explicit file list. Generated unreviewed candidates fail the gate. Do not use blanket or wildcard exceptions.",
+  "accepted": [
+    {
+      "sentence": "Binding authority is never presented as equivalent to guidance or opinion.",
+      "class": "policy",
+      "note": "Assessed page — hierarchy/scope rule stating what the site does not do (kept; not a performance promise).",
+      "files": [
+        "architecture-v2/index.html",
+        "architecture-v2/routes/authors/phillip-inzaghi.html",
+        "architecture-v2/routes/carbonledger.html",
+        "architecture-v2/routes/clearmark.html",
+        "architecture-v2/routes/company/about.html",
+        "architecture-v2/routes/company/authority-policy.html",
+        "architecture-v2/routes/company/governance.html",
+        "architecture-v2/routes/company/methodology.html",
+        "architecture-v2/routes/company/partners.html",
+        "architecture-v2/routes/company.html",
+        "architecture-v2/routes/contact.html",
+        "architecture-v2/routes/emissary.html",
+        "architecture-v2/routes/fuelpath.html",
+        "architecture-v2/routes/goldenthread.html",
+        "architecture-v2/routes/industries/chemicals-manufacturing.html",
+        "architecture-v2/routes/industries/consumer-products.html",
+        "architecture-v2/routes/industries/energy-emissions.html",
+        "architecture-v2/routes/industries/fire-building-safety.html",
+        "architecture-v2/routes/industries/food-agriculture.html",
+        "architecture-v2/routes/industries/maritime.html",
+        "architecture-v2/routes/industries/timber-furniture.html",
+        "architecture-v2/routes/industries.html",
+        "architecture-v2/routes/legal/accessibility.html",
+        "architecture-v2/routes/legal/cookies.html",
+        "architecture-v2/routes/legal/ico-registration.html",
+        "architecture-v2/routes/legal/privacy.html",
+        "architecture-v2/routes/legal/terms.html",
+        "architecture-v2/routes/legal.html",
+        "architecture-v2/routes/meriden/ai-governance.html",
+        "architecture-v2/routes/meriden/ai-readiness-pilot.html",
+        "architecture-v2/routes/meriden/ards-founding-panel.html",
+        "architecture-v2/routes/meriden/management-systems.html",
+        "architecture-v2/routes/meriden/psc-checklist.html",
+        "architecture-v2/routes/meriden/psc-readiness.html",
+        "architecture-v2/routes/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams.html",
+        "architecture-v2/routes/meriden/resources.html",
+        "architecture-v2/routes/meriden-compliance/insights/auditing-assurance.html",
+        "architecture-v2/routes/meriden-compliance/insights/human-factors.html",
+        "architecture-v2/routes/meriden-compliance/insights/investigations.html",
+        "architecture-v2/routes/meriden-compliance/insights/leadership-accountability.html",
+        "architecture-v2/routes/meriden-compliance/insights/maritime-ai/why-ai-policies-fail.html",
+        "architecture-v2/routes/meriden-compliance/insights/maritime-ai.html",
+        "architecture-v2/routes/meriden-compliance/insights/risk-safety.html",
+        "architecture-v2/routes/meriden-compliance/insights/safety-management-systems.html",
+        "architecture-v2/routes/meriden-compliance/insights/training-competence.html",
+        "architecture-v2/routes/meriden-compliance/insights.html",
+        "architecture-v2/routes/meriden-compliance.html",
+        "architecture-v2/routes/platforms/meriden.html",
+        "architecture-v2/routes/platforms.html",
+        "architecture-v2/routes/resources/case-studies.html",
+        "architecture-v2/routes/resources/guides.html",
+        "architecture-v2/routes/resources/insights.html",
+        "architecture-v2/routes/resources/tools.html",
+        "architecture-v2/routes/resources.html",
+        "architecture-v2/routes/sentinel.html",
+        "architecture-v2/routes/solutions/audit-assurance.html",
+        "architecture-v2/routes/solutions/authority-mapping.html",
+        "architecture-v2/routes/solutions/compliance-decision-support.html",
+        "architecture-v2/routes/solutions/evidence-provenance.html",
+        "architecture-v2/routes/solutions/management-system-implementation.html",
+        "architecture-v2/routes/solutions/regulatory-data-interoperability.html",
+        "architecture-v2/routes/solutions/regulatory-intelligence.html",
+        "architecture-v2/routes/solutions.html",
+        "architecture-v2/routes/trust/ai-governance.html",
+        "architecture-v2/routes/trust/availability.html",
+        "architecture-v2/routes/trust/data-handling.html",
+        "architecture-v2/routes/trust/responsible-disclosure.html",
+        "architecture-v2/routes/trust/security.html",
+        "architecture-v2/routes/trust/subprocessors.html",
+        "architecture-v2/routes/trust.html",
+        "architecture-v2/routes/verilog.html"
+      ]
+    },
+    {
+      "sentence": "The hierarchy used in AxiomOrdo material Rank Source type How it is used Example 1 Legislation and binding instruments Treated as the requirement itself, identified at provision level An Act, statutory instrument, regulation or retained EU law 2 Decisions and notices of a regulator or court Treated as binding on the parties and matters they decide An enforcement notice or a court judgment 3 Official guidance from a regulator or government department Used to explain how a requirement is understood and applied, not as the requirement itself Home Office fire safety guidance 4 Recognised standards and international instruments Used where adopted by law or contract, or as a recognised benchmark ISO or EN standards, IMO instruments 5 Industry guidance and codes Used as an indication of accepted practice, labelled as such Trade-body guidance 6 AxiomOrdo interpretation and commentary Our reasoning, clearly labelled and never presented as authority An explainer or a worked example How a source is verified Identify the issuing body and the instrument, including its number, version and any amendment.",
+      "class": "policy",
+      "note": "Assessed page — table text defining how sources are used; no outcome promised.",
+      "files": [
+        "architecture-v2/routes/company/authority-policy.html"
+      ]
+    },
+    {
+      "sentence": "How pages are selected The homepage is always assessed.",
+      "class": "methodology",
+      "note": "Assessed page — describes the audit's own procedure (kept as methodology).",
+      "files": [
+        "architecture-v2/routes/company/methodology.html"
+      ]
+    },
+    {
+      "sentence": "Week two classifies the information types and rules that medical content is never entered.",
+      "class": "policy",
+      "note": "Assessed page — AO-PDF policy stating what is not accepted (kept; a rule, not a performance claim).",
+      "files": [
+        "architecture-v2/routes/meriden/ai-governance.html"
+      ]
+    },
+    {
+      "class": "exclusion",
+      "note": "Explicit denial of certification and PSC guarantees in the management-systems scope.",
+      "sentence": "The review does not issue a certificate, an audit opinion or a guarantee about Port State Control.",
+      "files": [
+        "architecture-v2/routes/meriden/management-systems.html"
+      ]
+    },
+    {
+      "sentence": "Match each class to a rule: never, only in an approved tool, or unrestricted.",
+      "class": "taxonomy",
+      "note": "Assessed page — defines classification labels for access rules, not a claim.",
+      "files": [
+        "architecture-v2/routes/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams.html"
+      ]
+    },
+    {
+      "sentence": "Scope and exclusions Where Meriden work stops In scope Outside scope Readiness against agreed evidence and the client's own procedures Statutory audit, certification or class approval Evidence gaps and the action to close them A guarantee that Port State Control or any inspection will pass Controlled implementation support and templates Legal advice or a substitute for the flag administration AI governance guidance inside the management system Procuring, deploying or approving an AI tool Pilot evaluation of the ARDS operator pack A commitment that ARDS will be adopted as a standard Supporting examples False Assurance in Maritime Compliance explains why documented controls do not prove that risk is controlled.",
+      "class": "exclusion",
+      "note": "Assessed page — explicit exclusion wording; the audit's own sample cites it as the legitimate scope form (kept).",
+      "files": [
+        "architecture-v2/routes/platforms/meriden.html"
+      ]
+    },
+    {
+      "class": "documented-result",
+      "note": "Six migration pairs and both aliases are present in vercel.json and verified by tests/meriden-migration.test.mjs; permanent describes HTTP redirect type.",
+      "sentence": "Observed result Six exact pairs now redirect permanently to the Meriden address that replaced them.",
+      "files": [
+        "architecture-v2/routes/resources/case-studies.html"
+      ]
+    },
+    {
+      "class": "service-limitation",
+      "note": "Best effort names the limited availability commitment; it is not a claim to outperform other providers.",
+      "sentence": "Availability: delivery targets, support and limits | AxiomOrdo AXIOM ORDO Meriden Compliance Insights About Contact Gate Zero pilot Menu Meriden Compliance Insights About Contact Gate Zero pilot Home › Trust › Availability Trust centre Availability: delivery targets, support and limits What each AxiomOrdo service promises about availability and delivery, what is best effort, and how incidents and delays are communicated.",
+      "files": [
+        "architecture-v2/routes/trust/availability.html"
+      ]
+    },
+    {
+      "class": "service-limitation",
+      "note": "Best effort is a limitation rather than a comparative performance claim.",
+      "sentence": "Availability and delivery by service Service Commitment Support What is not promised Corporate website Best effort.",
+      "files": [
+        "architecture-v2/routes/trust/availability.html"
+      ]
+    },
+    {
+      "class": "service-limitation",
+      "note": "Table labels uptime and response time as not promised; best effort and the bounded paid delivery target are stated separately.",
+      "sentence": "Email Uptime, uninterrupted access or that every page remains available Ordo Signal free check Best effort, dependent on Vercel and the Google Cloud application Email Uptime, a response time, or that a check completes for every address Ordo Signal paid report PDF delivered within two UK working days after payment clears and the delivery email is confirmed.",
+      "files": [
+        "architecture-v2/routes/trust/availability.html"
+      ]
+    },
+    {
+      "class": "exclusion",
+      "note": "Explicit warning that a certificate is not an unlimited guarantee, in the retained analytical article.",
+      "sentence": "Certification provides legitimate evidence, but the MLC itself does not treat a certificate as an unlimited guarantee.",
+      "files": [
+        "articles/false-assurance-maritime-compliance.html"
+      ]
+    },
+    {
+      "sentence": "Training completion: 100% completed without testing competence.",
+      "class": "illustrative",
+      "note": "Line from the illustrative fleet dashboard in the false-assurance article (outside assessed set).",
+      "files": [
+        "articles/false-assurance-maritime-compliance.html"
+      ]
+    },
+    {
+      "sentence": "The management-review dashboard shows 97% audit compliance, no major non-conformities, the lowest lost-time injury frequency in five years, 100% training completion, 96% permit compliance and 94% corrective actions closed on time.",
+      "class": "illustrative",
+      "note": "Worked scenario inside the false-assurance article, labelled as an operational dilemma; figures describe the fictional fleet, not AxiomOrdo performance (outside assessed set).",
+      "files": [
+        "articles/false-assurance-maritime-compliance.html"
+      ]
+    },
+    {
+      "class": "illustrative",
+      "note": "Action choice in the labelled fictional operational dilemma, not a service delivery promise.",
+      "sentence": "Choice B: escalate the uncertainty immediately Tell senior management that the indicators may not accurately represent operational control, identify what remains uncertain and commission a risk-based independent review.",
+      "files": [
+        "articles/false-assurance-maritime-compliance.html"
+      ]
+    },
+    {
+      "sentence": "Has it been fully mapped?",
+      "class": "question",
+      "note": "Reflective checklist question in an article (outside assessed set); a question asserts nothing.",
+      "files": [
+        "articles/false-assurance-maritime-compliance.html"
+      ]
+    },
+    {
+      "sentence": "Start Work Checks are intended to help frontline workers confirm that the controls or safeguards designed to prevent fatalities and serious injuries are present and functioning at the exact task location immediately before work begins.",
+      "class": "policy",
+      "note": "Hedged safety guidance ('intended to') outside the assessed set.",
+      "files": [
+        "articles/why-work-should-not-start-just-because-the-permit-is-approved.html"
+      ]
+    },
+    {
+      "sentence": "Together, they can leave nobody responsible for comparing the approved plan with the actual conditions immediately before exposure begins.",
+      "class": "policy",
+      "note": "Safety analysis of failure modes (outside assessed set); 'can leave' is already hedged.",
+      "files": [
+        "articles/why-work-should-not-start-just-because-the-permit-is-approved.html"
+      ]
+    },
+    {
+      "sentence": "Work should never start because the paperwork is complete.",
+      "class": "policy",
+      "note": "Safety rule in the permit article (outside assessed set) — advises against an action, does not promise an outcome.",
+      "files": [
+        "articles/why-work-should-not-start-just-because-the-permit-is-approved.html"
+      ]
+    },
+    {
+      "sentence": "A primary mechanical isolation valve on a secondary cross-feed cannot be fully locked because its actuator has seized.",
+      "class": "illustrative",
+      "note": "Worked failure scenario in safety content (outside assessed set).",
+      "files": [
+        "articles/why-work-should-not-start-just-because-the-permit-is-approved.html"
+      ]
+    },
+    {
+      "sentence": "A Start Work Check confirms, immediately before work begins, that the critical safeguards are physically present, functioning and understood at the actual worksite.",
+      "class": "policy",
+      "note": "Safety guidance describing a procedure, not an outcome promise (outside assessed set; article on permit-approved work).",
+      "files": [
+        "articles/why-work-should-not-start-just-because-the-permit-is-approved.html"
+      ]
+    },
+    {
+      "class": "service-limitation",
+      "note": "The homepage says the fully automated journey is not yet live; no availability or launch promise is made.",
+      "sentence": "Pilot enquiries are open; the fully automated customer journey is not yet live, and no rollout date is promised here.",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "sentence": "The permanent internal-use licence is conditional on completing the agreed pilot feedback process.",
+      "class": "policy",
+      "note": "Licence terms on the Meriden AI-readiness pilot — explicitly conditional, a scope statement not a promise.",
+      "files": [
+        "meriden/ai-readiness-pilot.html"
+      ]
+    },
+    {
+      "sentence": "Always work to your Safety Management System and flag state requirements.",
+      "class": "policy",
+      "note": "Imperative safety instruction (outside assessed set).",
+      "files": [
+        "meriden/checklist.html"
+      ]
+    },
+    {
+      "class": "exclusion",
+      "note": "The readiness review expressly excludes certification and guaranteed PSC outcomes.",
+      "sentence": "Meriden does not issue or renew certificates, determine regulatory compliance on behalf of an authority, or guarantee a PSC outcome.",
+      "files": [
+        "meriden/psc-readiness-review.html"
+      ]
+    },
+    {
+      "class": "illustrative",
+      "note": "Spanish fictional sample report, audit os-fc1e20039025, reports verified scoring weight, not customer outcomes.",
+      "sentence": "Signal pudo verificar el 100 % de los puntos disponibles.",
+      "files": [
+        "signal/es/sample-report.html"
+      ]
+    },
+    {
+      "class": "illustrative",
+      "note": "Fictional sample report, audit os-fc1e20039025, reports verified scoring weight, not customer outcomes.",
+      "sentence": "Signal could verify 100% of the available points.",
+      "files": [
+        "signal/sample-report.html"
+      ]
+    },
+    {
+      "class": "illustrative",
+      "note": "Labelled scenario on the audit service page describes an absent link, not a guarantee or a claim about client outcomes.",
+      "sentence": "A worked example Illustrative scenario A useful advisory page is live, but the service page never links to it.",
+      "files": [
+        "signal/website-audit-service.html"
+      ]
+    },
+    {
+      "sentence": "AO-PDF records only the selected tool, outcome, duration, and coarse browser/runtime information—never filenames or document-derived data.",
+      "files": [
+        "ao-pdf/tools/compare/index.html",
+        "ao-pdf/tools/compress/index.html",
+        "ao-pdf/tools/delete-pages/index.html",
+        "ao-pdf/tools/evidence-manifest/index.html",
+        "ao-pdf/tools/flatten/index.html",
+        "ao-pdf/tools/images-to-pdf/index.html",
+        "ao-pdf/tools/inspect/index.html",
+        "ao-pdf/tools/merge/index.html",
+        "ao-pdf/tools/page-numbers/index.html",
+        "ao-pdf/tools/redact/index.html",
+        "ao-pdf/tools/rotate/index.html",
+        "ao-pdf/tools/split/index.html",
+        "ao-pdf/tools/watermark/index.html"
+      ],
+      "class": "privacy-commitment",
+      "note": "Existing tool-workspace telemetry restriction. governance/telemetry-contract.ts permits tool, outcome, bounded duration and error code and rejects arbitrary properties; tests/telemetry-contract.test.ts exercises this contract."
+    },
+    {
+      "sentence": "Session history stores operation metadata only in this browser tab and never stores source filenames, document text, or hashes.",
+      "files": [
+        "ao-pdf/tools/compare/index.html",
+        "ao-pdf/tools/compress/index.html",
+        "ao-pdf/tools/delete-pages/index.html",
+        "ao-pdf/tools/evidence-manifest/index.html",
+        "ao-pdf/tools/flatten/index.html",
+        "ao-pdf/tools/images-to-pdf/index.html",
+        "ao-pdf/tools/inspect/index.html",
+        "ao-pdf/tools/merge/index.html",
+        "ao-pdf/tools/page-numbers/index.html",
+        "ao-pdf/tools/redact/index.html",
+        "ao-pdf/tools/rotate/index.html",
+        "ao-pdf/tools/split/index.html",
+        "ao-pdf/tools/watermark/index.html"
+      ],
+      "class": "privacy-commitment",
+      "note": "Existing browser-session history restriction. lib/assurance/workspace-history.ts validates operation metadata; the workspace does not write source filenames, document text or file hashes into session history."
+    }
+  ]
+}

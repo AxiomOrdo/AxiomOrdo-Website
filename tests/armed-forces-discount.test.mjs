@@ -26,7 +26,10 @@ test('central Armed Forces offer describes scope and private claims', () => {
 });
 
 test('parent homepage and localized Signal landing and pricing link to the discount', () => {
-  const parent = read('src/App.tsx');
+  // The homepage link is authored in src/homepage/content.ts and rendered
+  // into index.html by scripts/prerender-homepage.mjs; App.tsx only holds the
+  // client-side group pages, so the rendered homepage is the file to check.
+  const parent = read('index.html');
   assert.ok(parent.includes('href="' + terms + '"'));
   for (const base of ['public/signal/', 'public/signal/es/']) {
     const page = read(base + 'index.html');

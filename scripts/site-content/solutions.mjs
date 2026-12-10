@@ -10,6 +10,7 @@ export const solutionDocuments = {
       "AxiomOrdo does not offer statutory audit or certification. This page sets out the audit-readiness work delivered through Meriden reviews and Ordo Signal audits.",
     owner: "Phillip Inzaghi, founder and director",
     updated: "8 December 2026",
+    modified: "2026-12-10",
     scope: "Audit readiness and evidence review, delivered through current offers",
     actions: [
       ["See the readiness review", "/meriden/psc-readiness"],
@@ -62,6 +63,7 @@ export const solutionDocuments = {
           "A company produces an approved permit, a completed risk assessment and a signed toolbox talk for high-risk work. Every document is correct.",
           "The same company cannot show that the isolation was physically in place when work began. The documents answer whether the work was planned and authorised. They do not answer whether the safeguard was present at the point of work.",
           "The conclusion is not that the paperwork is false. It is that the evidence set is incomplete for the question being asked. The fix is operational evidence at the point of work, which is a different control from the permit itself.",
+          "IOGP Report 459-1 describes Start Work Checks as a way for frontline workers to check safeguards at the task location before work starts. See the [original IOGP guidance](https://idms.iogp.org/Documents/1084). It is industry guidance, not a certification or a guarantee that work is safe.",
           "This distinction is set out in [False Assurance in Maritime Compliance](https://www.meridencompliance.com/insights/maritime-qhse/false-assurance-maritime-compliance) and [Why Work Should Not Start Just Because the Permit Is Approved](https://www.meridencompliance.com/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved).",
         ],
       },

@@ -238,6 +238,8 @@ export const articlesSection = {
   heading: "Articles",
   note: "Each title opens the article on the site that publishes it.",
   all: { label: "Browse all Meriden Compliance insights", href: `${MERIDEN}/insights` },
+  /* The AxiomOrdo hub that gathers guides, insights and tools in one place. */
+  resources: { label: "Browse AxiomOrdo guides and resources", href: `${AO}/resources` },
 };
 
 export const articles: Article[] = [
@@ -299,6 +301,7 @@ export const companyLinks: LinkItem[] = [
   { label: "Founder: Phillip Inzaghi", href: `${AO}/authors/phillip-inzaghi` },
   { label: "ARDS Standard", href: "https://ards.axiomordo.com/" },
   { label: "Contact", href: `${AO}/contact` },
+  { label: "Resources and guides", href: `${AO}/resources` },
   {
     label: "Companies House record",
     href: "https://find-and-update.company-information.service.gov.uk/company/17179868",

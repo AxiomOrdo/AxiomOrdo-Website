@@ -38,16 +38,27 @@ export function Articles() {
               </li>
             ))}
           </ul>
-          <a
-            href={articlesSection.all.href}
-            data-group-brand="meriden"
-            data-placement="articles"
-            className="mt-3 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-blue underline decoration-blue/35 underline-offset-4 transition-colors hover:decoration-blue"
-          >
-            <span>
-              <LabelWithArrow label={articlesSection.all.label} external />
-            </span>
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <a
+              href={articlesSection.all.href}
+              data-group-brand="meriden"
+              data-placement="articles"
+              className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-blue underline decoration-blue/35 underline-offset-4 transition-colors hover:decoration-blue"
+            >
+              <span>
+                <LabelWithArrow label={articlesSection.all.label} external />
+              </span>
+            </a>
+            <a
+              href={articlesSection.resources.href}
+              data-placement="articles"
+              className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-blue underline decoration-blue/35 underline-offset-4 transition-colors hover:decoration-blue"
+            >
+              <span>
+                <LabelWithArrow label={articlesSection.resources.label} />
+              </span>
+            </a>
+          </div>
         </div>
       </Container>
     </section>

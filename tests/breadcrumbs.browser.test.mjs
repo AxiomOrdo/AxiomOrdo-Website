@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { extname, resolve } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { createServer } from 'node:http';
 import test from 'node:test';
 import playwright from '../apps/aopdf/node_modules/playwright/index.js';
@@ -28,7 +28,7 @@ const fixture = createServer((req,res) => {
       }
     }
     let file = path === '/' ? resolve('dist/index.html') : staticFile ?? resolve(publicRoot,`.${asset.startsWith('/ao-pdf/_next/') ? decodeURIComponent(asset) : asset}`);
-    if(!file.startsWith(`${publicRoot}/`) && path !== '/') throw new Error('outside fixture');
+    if(!file.startsWith(`${publicRoot}${sep}`) && path !== '/') throw new Error('outside fixture');
     if(existsSync(file) && statSync(file).isDirectory()) file = resolve(file,'index.html');
     if(path.startsWith('/ao-pdf/')) for(const header of config.headers.find(r => r.source === '/ao-pdf/(.*)').headers) res.setHeader(header.key,header.value);
     res.setHeader('Content-Type',mime[extname(file)] ?? 'application/octet-stream');

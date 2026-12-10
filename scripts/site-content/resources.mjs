@@ -339,6 +339,7 @@ export const resourceDocuments = {
       "A documented AxiomOrdo project with its problem, starting position, work performed, observed result and limitations, plus our case-study evidence standard.",
     owner: "Phillip Inzaghi, founder and director",
     updated: "8 December 2026",
+    modified: "2026-12-10",
     scope: "Documented work, not client testimonials",
     actions: [
       ["See the example report", "/signal/sample-report.html"],
@@ -355,7 +356,7 @@ export const resourceDocuments = {
       {
         heading: "AO-CS-001: consolidating six duplicated Meriden routes",
         paragraphs: [
-          "Type: internal consolidation project, not a client engagement. Status: complete. Change record available on request. Reviewed 8 December 2026.",
+          "Type: internal consolidation project, not a client engagement. Status: complete. Original review: 8 December 2026. The route record below was added on 10 December 2026.",
         ],
       },
       {
@@ -395,6 +396,23 @@ export const resourceDocuments = {
           "The canonical-host redirects remain ahead of the migration rules in the deployed configuration.",
           "A visitor following an old link reaches the maintained page instead of a stale copy.",
         ],
+      },
+      {
+        heading: "The six destination mappings",
+        paragraphs: [
+          "Each mapping covers the address shown and its trailing-slash form. The twelve redirect rules can be inspected in the [migration change record](https://github.com/AxiomOrdo/AxiomOrdo-Website/commit/6e278177e671b5bb4e458c10a32f0767a62a8ad2). These records document routing and sitemap changes; they do not measure search performance.",
+        ],
+        table: {
+          columns: ["Legacy AxiomOrdo route", "Maintained Meriden page"],
+          rows: [
+            ["/meriden/psc-checklist", "[PSC checklist](https://www.meridencompliance.com/resources/psc-self-inspection-checklist)"],
+            ["/meriden/ai-readiness-pilot", "[AI readiness pilot](https://www.meridencompliance.com/ai-readiness-pilot)"],
+            ["/meriden-compliance/insights", "[Insights](https://www.meridencompliance.com/insights)"],
+            ["/meriden-compliance/insights/maritime-qhse", "[Maritime QHSE](https://www.meridencompliance.com/insights/maritime-qhse)"],
+            ["/meriden-compliance/insights/maritime-qhse/false-assurance-maritime-compliance", "[False Assurance](https://www.meridencompliance.com/insights/maritime-qhse/false-assurance-maritime-compliance)"],
+            ["/meriden-compliance/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved", "[Start Work Checks](https://www.meridencompliance.com/insights/maritime-qhse/why-work-should-not-start-just-because-the-permit-is-approved)"],
+          ],
+        },
       },
       {
         heading: "Limitations",
