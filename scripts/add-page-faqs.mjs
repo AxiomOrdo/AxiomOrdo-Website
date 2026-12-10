@@ -2,7 +2,7 @@ import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveLocalPage } from './lib/audit-scope.mjs';
-import { addPageFaq, pageFaqs } from './lib/page-faqs.mjs';
+import { addPageFaq, pageFaqs, pageFaqFilesystemCopies } from './lib/page-faqs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -11,11 +11,6 @@ const owners = new Set();
 let staticPages = 0;
 let reactPages = 0;
 const coverage = [];
-// Production can serve this existing directory index ahead of the generated
-// rewrite. Update both bodies without changing either route or canonical.
-const filesystemCopies = new Map([
-  ['/meriden/resources', ['meriden/resources/index.html']],
-]);
 
 for (const key of Object.keys(pageFaqs)) {
   const route = key.startsWith('/ao-pdf') ? key + '/' : key;
@@ -33,7 +28,7 @@ for (const key of Object.keys(pageFaqs)) {
   if (react) ++reactPages;
   else ++staticPages;
   coverage.push({file, before, after});
-  for (const copy of filesystemCopies.get(key) ?? []) {
+  for (const copy of pageFaqFilesystemCopies.get(key) ?? []) {
     if (owners.has(copy)) throw new Error('Duplicate FAQ output file: ' + copy);
     owners.add(copy);
     const copyFile = path.join(dist, copy);
