@@ -16,6 +16,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { decodeEntities, unqualifiedClaims, visibleText } from "./lib/claims.mjs";
 
 const args = process.argv.slice(2);
 function argValue(flag, fallback) {
@@ -102,27 +103,8 @@ function resolveFile(url) {
 }
 
 /* ---------------------------------------------------------- html helpers -- */
-const decodeEntities = (s) =>
-  s
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
-function visibleText(html) {
-  return decodeEntities(
-    html
-      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
-      .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/<[^>]+>/g, " "),
-  ).replace(/\s+/g, " ").trim();
-}
+/* decodeEntities and visibleText live in lib/claims.mjs so the build gate
+ * (check-claims.mjs) and this harness share one definition. */
 const stripTags = (s) => decodeEntities(s.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 function jsonLdBlocks(html) {
   const out = [];
@@ -145,60 +127,15 @@ function walkJsonLd(node, visit) {
 
 /* --------------------------------------------------------------- rules ---- */
 /* Rule 01 — unqualified absolute claims.
- * Sentence must contain an absolute-promise term and no boundary qualifier.
- * Stricter than the audit's counter in two ways: (a) sentence granularity, a
- * page-level phrase hit counts once per sentence here, (b) the term list
- * includes policy-flavoured absolutes ("never", "zero") which the audit may
- * have excluded. Weaker in one way: a qualifier anywhere in the sentence
- * clears the whole sentence. */
-const ABSOLUTE_TERMS = [
-  /\bguaranteed?\b/i, /\b100\s?%/i, /\balways\b/i, /\bnever\b/i,
-  /\bbest\b(?![- ]practice)/i, /\bfastest\b/i, /\beasiest\b/i, /\bsimplest\b/i,
-  /\bseamless(ly)?\b/i, /\beffortless(ly)?\b/i, /\binstant(ly)?\b/i,
-  /\bimmediately\b/i,
-  /\bimmediate\s+(?:results?|access|delivery|deployments?|response|relief|value|returns?|fix(?:es)?|solutions?|benefits?)\b/i,
-  /\bcompletely\b/i, /\btotally\b/i, /\bfully\b/i,
-  /\bforever\b/i, /\bpermanent(ly)?\b/i, /\bunlimited\b/i,
-  /\bzero\s+(risk|downtime|failures?|compromises?|exceptions?|breaches|latency)\b/i,
-  /\bworld-class\b/i, /\bindustry-leading\b/i, /\bunrivalled\b/i,
-  /\bunmatched\b/i, /\bbulletproof\b/i, /\bironclad\b/i, /\bfuture-proof\b/i,
-  /\bturnkey\b/i, /\bno[- ]risk\b/i, /\bno doubt\b/i, /\bflawless(ly)?\b/i,
-];
-const BOUNDARY_QUALIFIER =
-  /\b(up to|typically|usually|generally|wherever|depends?|subject to|for example|such as|in most|may|might|could|depending|as of|around|about|approximately|roughly|often|when|if|within|no longer|not yet|not always|pudo|puede|podría|requiere|hasta|depende|generalmente|normalmente|aproximadamente|cuando)\b/i;
-/* A sentence that explicitly withholds a promise is the opposite of a claim
- * (e. "does not guarantee that a pilot succeeds"). Only the
- * guarantee/promise/assure family is treated this way; absolute statements
- * about our own behaviour ("never stores …") still count and must be reworded. */
-const DISCLAIMER =
-  /\b(?:does\s+not|do\s+not|not|without|no(?!\s+doubt))\b[^.]*\b(?:guarantee|promise|assur)\w*\b/i;
-/* An explicitly negated absolute is a boundary, not a claim: the ~30 chars
- * before the term must not end in a governing not/no (e. "is not an
- * unlimited crawl"). */
-function negatedAbsolute(sentence, index) {
-  const prefix = sentence.slice(Math.max(0, index - 30), index);
-  return /\b(?:not|n'?t|no|without)\b(?:\s+\w+){0,3}\s*$/.test(prefix);
-}
-/* Quoted material is not the site's own assertion: terms inside a quoted
- * span (sample reports quoting anti-patterns, for example) do not count. */
-const quotedProbe = (sentence) => sentence.replace(/(^|\s)(['"])([^'"]{2,})\2(?=\s|$|[.,;:])/g, "$1 ");
+ * The rule itself lives in lib/claims.mjs, shared with the build gate so the
+ * ratio and the gate can never disagree. Strictness vs the audit: stricter on
+ * sentence granularity and policy absolutes ("never"), looser where one
+ * qualifier anywhere in the sentence clears it. */
 function rule01(pages) {
   const hits = [];
   for (const page of pages) {
-    const sentences = page.text.split(/(?<=[.!?])\s+/).filter((s) => s.length > 15);
-    for (const sentence of sentences) {
-      const probe = quotedProbe(sentence);
-      const termIndex = ABSOLUTE_TERMS.findIndex((re) => re.test(probe));
-      if (termIndex < 0) continue;
-      const term = ABSOLUTE_TERMS[termIndex];
-      /* "permanent redirect" / "Permanent Redaction" are defined technical
-       * vocabulary, not promises. */
-      if (/permanent/.test(String(term)) && /\b(?:redirects?|redirected|redirecting|redactions?|redacting)\b/i.test(sentence)) continue;
-      if (BOUNDARY_QUALIFIER.test(sentence)) continue;
-      if (DISCLAIMER.test(sentence)) continue;
-      const match = probe.match(term);
-      if (match && negatedAbsolute(probe, match.index ?? 0)) continue;
-      hits.push({ url: page.url, sentence: sentence.trim(), term: String(term) });
+    for (const { sentence, term } of unqualifiedClaims(page.text)) {
+      hits.push({ url: page.url, sentence, term });
     }
   }
   const bySentence = new Map();
