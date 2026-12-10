@@ -282,10 +282,12 @@ function rule05(pages) {
 
 /* Rule 06 — public profiles that identify the same firm.
  * JSON-LD sameAs values plus links to known profile hosts (Companies House,
- * LinkedIn, X/Twitter, Facebook, Instagram, Crunchbase). Same strictness as
- * the audit's "1 profile" if they counted sameAs entries only; we also count
- * in-body profile links, which can only raise the number. */
-const PROFILE_HOST = /(^|\.)(linkedin\.com|company-information\.service\.gov\.uk|companieshouse\.gov\.uk|x\.com|twitter\.com|facebook\.com|instagram\.com|crunchbase\.com)$/i;
+ * LinkedIn, X/Twitter, Facebook, Instagram, Crunchbase, GitHub, British
+ * Veteran Owned — the last two added with the four verified sameAs profiles,
+ * D.1). Same strictness as the audit's "1 profile" if they counted sameAs
+ * entries only; we also count in-body profile links, which can only raise
+ * the number. */
+const PROFILE_HOST = /(^|\.)(linkedin\.com|company-information\.service\.gov\.uk|companieshouse\.gov\.uk|x\.com|twitter\.com|facebook\.com|instagram\.com|crunchbase\.com|github\.com|britishveteranowned\.co\.uk)$/i;
 function rule06(pages) {
   const profiles = new Set();
   for (const page of pages) {
