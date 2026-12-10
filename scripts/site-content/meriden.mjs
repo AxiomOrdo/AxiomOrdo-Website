@@ -88,7 +88,7 @@ export const meridenDocuments = {
           columns: ["In scope", "Outside scope"],
           rows: [
             ["Readiness against agreed evidence and the client's own procedures", "Statutory audit, certification or class approval"],
-            ["Evidence gaps and the action to close them", "A guarantee that Port State Control or any inspection will pass"],
+            ["Evidence gaps and the action to close them", "A decision on the outcome of a Port State Control or other inspection"],
             ["Controlled implementation support and templates", "Legal advice or a substitute for the flag administration"],
             ["AI governance guidance inside the management system", "Procuring, deploying or approving an AI tool"],
             ["Pilot evaluation of the ARDS operator pack", "A commitment that ARDS will be adopted as a standard"],
@@ -260,7 +260,7 @@ export const meridenDocuments = {
           "A practical action plan ordered by what matters before external scrutiny.",
           "A management debrief that states a bounded position, not a compliance score.",
         ],
-        note: "The review does not issue a certificate, an audit opinion or a guarantee about Port State Control. Exact scope, fee and timetable are confirmed in writing first.",
+        note: "The review does not issue certificates or audit opinions, and it cannot predict a Port State Control inspection outcome. Exact scope, fee and timetable are confirmed in writing first.",
       },
       {
         heading: "Templates and working packs",

@@ -1,3 +1,4 @@
+import PageFaq from '@/components/page-faq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import type { Metadata } from 'next';
 import Navbar from '@/components/navbar';
@@ -80,6 +81,7 @@ export default function LimitsPage() {
             operation.
           </p>
         </section>
+        <PageFaq route="/ao-pdf/limits/" />
       </main>
       <Footer />
     </div>

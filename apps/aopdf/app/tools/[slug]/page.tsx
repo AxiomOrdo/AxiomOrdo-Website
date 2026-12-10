@@ -1,3 +1,4 @@
+import PageFaq from '@/components/page-faq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import { PDF_TOOLS } from '@/lib/pdf-tools';
 import Navbar from '@/components/navbar';
@@ -36,6 +37,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <main className="flex-1 z-10 max-w-4xl mx-auto px-6 py-12 w-full">
         <Breadcrumbs items={[{ name: 'AO-PDF', path: '/ao-pdf/' }, { name: 'Document Assurance Workspace', path: '/ao-pdf/tools/' }, { name: tool.name, path: `/ao-pdf/tools/${tool.slug}/` }]} />
         <ToolWorkspace tool={tool} />
+        <PageFaq route={`/ao-pdf/tools/${tool.slug}`} />
       </main>
       <Footer />
     </div>

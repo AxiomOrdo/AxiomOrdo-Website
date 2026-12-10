@@ -1,3 +1,4 @@
+import PageFaq from '@/components/page-faq';
 import Breadcrumbs from '@/components/breadcrumbs';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
@@ -20,6 +21,7 @@ export default function HomePage() {
         <ToolShowcase />
         <PricingPreview />
         <CtaSection />
+        <PageFaq route="/ao-pdf/" />
       </main>
       <Footer />
     </div>

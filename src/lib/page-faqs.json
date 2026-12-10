@@ -1,0 +1,584 @@
+{
+  "/": [
+    [
+      "Which tool do I need?",
+      "Choose Ordo Signal to check a website, AO-PDF to work on PDFs in your browser, ExhibitKit to organise exhibits or the Document Assurance trial to preview a sample Word report."
+    ],
+    [
+      "Can I see an Ordo Signal report before buying?",
+      "Yes. Open the Northstar sample from this page to see the report format and the way findings are explained. The example is fictional."
+    ]
+  ],
+  "/company": [
+    [
+      "Who is AxiomOrdo and what does it do?",
+      "AxiomOrdo Ltd publishes website audits, maritime resources and document tools. The company pages link to our founder, methods and evidence policy."
+    ]
+  ],
+  "/company/about": [
+    [
+      "Who is behind AxiomOrdo?",
+      "Phillip Inzaghi is the founder and director of AxiomOrdo Ltd. You can verify the company and directorship through the Companies House record linked on this page."
+    ]
+  ],
+  "/company/authority-policy": [
+    [
+      "How do we decide which source to rely on?",
+      "We start with a source’s legal force, then check that it is current, applies to the relevant jurisdiction and addresses the exact question."
+    ]
+  ],
+  "/company/governance": [
+    [
+      "Where are AxiomOrdo’s evidence and review rules set out?",
+      "The authority policy explains source selection and corrections. The methodology explains what we check, how we record uncertainty and where human review fits."
+    ]
+  ],
+  "/company/methodology": [
+    [
+      "How does AxiomOrdo produce its findings?",
+      "The method depends on the service. Signal records observations from public web pages; a Meriden review records the agreed scope, evidence supplied and reviewer’s conclusion."
+    ]
+  ],
+  "/company/partners": [
+    [
+      "Where should I direct a partnership enquiry?",
+      "Use the Contact page to explain the work you have in mind. This page is a navigation route and does not list confirmed partners or an application scheme."
+    ]
+  ],
+  "/contact": [
+    [
+      "How do I contact AxiomOrdo?",
+      "Email sales@axiomordo.com for a group enquiry. Tell us which service or tool it relates to so we can direct it to the right place."
+    ]
+  ],
+  "/authors/phillip-inzaghi": [
+    [
+      "What does Phillip Inzaghi write about?",
+      "Phillip writes about maritime QHSE, AI governance and how to check the evidence behind an assurance finding. His published articles are linked from the Insights and Resources pages."
+    ]
+  ],
+  "/armed-forces-discount.html": [
+    [
+      "How do I claim the Armed Forces discount?",
+      "Email us before paying and name the product or audit you’re interested in. We’ll confirm eligibility privately. Please don’t send a service number."
+    ]
+  ],
+  "/legal": [
+    [
+      "Which AxiomOrdo policy applies to me?",
+      "Use the corporate notices for this website. For AO-PDF or the Document Assurance trial, use the product-specific notices linked here. Purchases have their own applicable terms."
+    ]
+  ],
+  "/legal/ico-registration": [
+    [
+      "How can I verify AxiomOrdo’s ICO registration?",
+      "Use the ICO register link on this page to check the entry for AxiomOrdo Ltd, registration reference ZC216112."
+    ]
+  ],
+  "/legal/privacy": [
+    [
+      "Where can I read how AxiomOrdo uses my personal data?",
+      "This notice describes data handled through the corporate website and gives the contact route for privacy requests. Each product has its own notice where applicable."
+    ]
+  ],
+  "/legal/terms": [
+    [
+      "Do these website terms cover purchases?",
+      "No. They cover public browsing and informational material. A purchase, subscription or professional engagement has its own applicable agreement."
+    ]
+  ],
+  "/legal/cookies": [
+    [
+      "Where can I check which browser technologies this site uses?",
+      "This notice explains the technologies used by the corporate site, when optional measurement may apply and how it can be controlled. Use each product’s notice for its own storage and cookies."
+    ]
+  ],
+  "/legal/accessibility": [
+    [
+      "How do I report an accessibility problem on this site?",
+      "Use the contact route in this statement. Tell us the page and what you couldn’t do so we can investigate or provide an alternative."
+    ]
+  ],
+  "/industries": [
+    [
+      "Which sectors does this section cover?",
+      "It links to maritime, manufacturing, consumer products, food, timber, energy and fire and building safety. Start with the sector relevant to your evidence or regulatory question."
+    ]
+  ],
+  "/industries/chemicals-manufacturing": [
+    [
+      "What kind of evidence is relevant to chemicals and manufacturing?",
+      "Supplier declarations and material records can help trace a specific substance or product question. This overview is a starting point, not a list of rules for every market."
+    ]
+  ],
+  "/industries/consumer-products": [
+    [
+      "Where should a consumer product evidence trail start?",
+      "Identify the exact product and market, then link each relevant claim to its supporting declaration or record. This overview does not determine which rules apply to your business."
+    ]
+  ],
+  "/industries/energy-emissions": [
+    [
+      "What belongs in an emissions evidence trail?",
+      "Record the source data, reporting boundary and assumptions so someone can retrace the calculation. The applicable reporting scheme determines what evidence is required."
+    ]
+  ],
+  "/industries/fire-building-safety": [
+    [
+      "Where can I see an example of checking a fire safety claim against its source?",
+      "The Ordo Signal guide on the old five-employee rule shows how a public claim can become outdated. It states the jurisdiction and limits rather than treating the rule as universal."
+    ]
+  ],
+  "/industries/food-agriculture": [
+    [
+      "How should I connect a food or agriculture claim to its evidence?",
+      "Identify the product, market and claim first. Then match it to the relevant rule and traceable supplier or product records, rather than relying on a sector label alone."
+    ]
+  ],
+  "/industries/maritime": [
+    [
+      "Where can a ship or shore team find practical maritime resources?",
+      "Meriden Compliance publishes editable templates and a PSC self-inspection checklist. Its readiness review is a separate service with an agreed scope."
+    ]
+  ],
+  "/industries/timber-furniture": [
+    [
+      "What helps trace a timber or furniture product claim?",
+      "Record the product and supplier, what is being claimed and which evidence supports it. Verify any market-specific duties against the current primary source."
+    ]
+  ],
+  "/solutions": [
+    [
+      "Where do I start if I have evidence but still need a decision?",
+      "Start with the question you need to answer, then use the solution links to trace the relevant authority, test the evidence and record the decision."
+    ]
+  ],
+  "/solutions/audit-assurance": [
+    [
+      "What evidence can we review before an audit?",
+      "We can examine agreed records and identify where they do not support the position you need to explain. We do not issue a statutory audit opinion or certification."
+    ]
+  ],
+  "/solutions/authority-mapping": [
+    [
+      "What is regulatory authority mapping?",
+      "It links a specific requirement to its original authority, scope and applicable version so someone can check what the requirement actually says."
+    ]
+  ],
+  "/solutions/compliance-decision-support": [
+    [
+      "How can software support a compliance decision?",
+      "It can organise the source, interpretation, evidence and decision history. The responsible person still reviews whether the evidence supports the decision."
+    ]
+  ],
+  "/solutions/evidence-provenance": [
+    [
+      "How can you check the source behind a finding?",
+      "Look for what was observed, where and when it was recorded, and the criterion used to judge it. The worked example shows why date and jurisdiction matter."
+    ]
+  ],
+  "/solutions/management-system-implementation": [
+    [
+      "What tells me whether a management system is being implemented?",
+      "Look for procedures that people use, dated records of the work and corrective actions that are followed through. A written procedure alone cannot show that the control works."
+    ]
+  ],
+  "/solutions/regulatory-data-interoperability": [
+    [
+      "What makes a regulatory record reusable across systems?",
+      "Keep stable identifiers, source references and version information with the obligation, evidence and decision. ARDS publishes structures for representing that trail."
+    ]
+  ],
+  "/solutions/regulatory-intelligence": [
+    [
+      "How can I tell whether a regulatory change applies to me?",
+      "Check the original source, jurisdiction, start date and scope before treating a change as an obligation. Record why you decided it applies or does not apply."
+    ]
+  ],
+  "/platforms": [
+    [
+      "Which AxiomOrdo offers are available now?",
+      "This page links to Meriden Compliance products and Ordo Signal audits. Gate Zero is a construction evidence pilot, not a generally available product."
+    ]
+  ],
+  "/platforms/meriden": [
+    [
+      "How can Meriden help a ship or shore team?",
+      "Meriden provides maritime templates, a free PSC checklist and a scoped readiness review. It does not replace the company’s safety management system or issue statutory certificates."
+    ]
+  ],
+  "/meriden/ai-governance": [
+    [
+      "How do you control AI use in a ship safety management system?",
+      "Decide which tasks staff can use AI for, what information they may enter, who checks the output and what record stays in the SMS. Keep the decision with the person accountable for the work."
+    ]
+  ],
+  "/meriden/management-systems": [
+    [
+      "What does Meriden look for when reviewing an SMS?",
+      "The review can look at controlled documents, familiarisation, corrective actions and records that show procedures are used. Agree the exact scope before work begins."
+    ]
+  ],
+  "/meriden/psc-readiness": [
+    [
+      "What does a Port State Control readiness review cover?",
+      "Meriden reviews agreed vessel and shore-side records and arrangements, then sets out what appears ready, what needs checking and what to address first. Inspectors make their own decisions."
+    ]
+  ],
+  "/meriden/ards-founding-panel": [
+    [
+      "Does this page list the ARDS founding panel?",
+      "No. It is a route in the Meriden information architecture. Use the ARDS page for the published standard and its governance material."
+    ]
+  ],
+  "/meriden/resources": [
+    [
+      "Which Meriden resources can I start with?",
+      "Start with the 30-day AI rollout guide or the free PSC self-inspection checklist. The maritime QHSE toolkits are separate working packs."
+    ]
+  ],
+  "/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams": [
+    [
+      "What should a maritime team do in its first month of controlled AI use?",
+      "Agree permitted tasks and information boundaries first, run a limited pilot with human review, then decide what evidence to retain and review through the existing SMS."
+    ]
+  ],
+  "/ards": [
+    [
+      "What is the AxiomOrdo Regulatory Data Standard?",
+      "ARDS defines machine-readable structures for regulatory obligations, evidence, decisions and traceability. The technical site contains the specification, schemas and conformance material."
+    ]
+  ],
+  "/meriden-compliance/insights/auditing-assurance": [
+    [
+      "What makes a maritime audit finding useful?",
+      "A useful finding links a specific requirement to what was observed and what needs to change. Record the evidence and action owner so the finding can be followed up."
+    ]
+  ],
+  "/meriden-compliance/insights/human-factors": [
+    [
+      "What should I look at when human factors affect a safety control?",
+      "Consider workload, competence, communication and the conditions under which people have to make decisions. These can show why a written control is hard to use in practice."
+    ]
+  ],
+  "/meriden-compliance/insights/investigations": [
+    [
+      "What should a maritime incident investigation record?",
+      "Record the evidence, how it supports the findings and who owns each corrective action. Protect confidential material and distinguish observations from conclusions."
+    ]
+  ],
+  "/meriden-compliance/insights/leadership-accountability": [
+    [
+      "What should shore leadership be able to show about its controls?",
+      "Leaders should be able to say who owns a decision, what evidence they reviewed and how corrective actions were followed up."
+    ]
+  ],
+  "/meriden-compliance/insights/maritime-ai": [
+    [
+      "What needs to be recorded when a maritime team uses AI?",
+      "Record the permitted task, information limits, who reviewed the output and who approved its use. A policy without those records does not show what happened."
+    ]
+  ],
+  "/meriden-compliance/insights/maritime-ai/why-ai-policies-fail": [
+    [
+      "Why can a maritime AI policy fail in practice?",
+      "The policy can state an intent without telling a person which task is allowed, what information can be shared or who reviews the result. Those decisions need to be part of the working process."
+    ]
+  ],
+  "/meriden-compliance/insights/risk-safety": [
+    [
+      "How can I tell whether a safety control actually works?",
+      "Check what people do and what the records show under normal working conditions. A completed box can record an activity without showing whether the safeguard worked."
+    ]
+  ],
+  "/meriden-compliance/insights/safety-management-systems": [
+    [
+      "What shows a ship’s safety management system is in use?",
+      "Look for current procedures, records that show how they were followed and corrective actions reviewed after issues. The evidence should connect to the specific procedure, not just the manual heading."
+    ]
+  ],
+  "/meriden-compliance/insights/training-competence": [
+    [
+      "How do I show that crew can carry out a task, not just that they attended training?",
+      "Keep the training record and evidence that a competent person observed or assessed the task. A course attendance record alone does not demonstrate performance."
+    ]
+  ],
+  "/resources": [
+    [
+      "Where should I start with AxiomOrdo’s resources?",
+      "Open the sample Signal report to see how findings are presented, try a free tool, or choose a published guide relevant to your work."
+    ]
+  ],
+  "/resources/case-studies": [
+    [
+      "How did we move six Meriden pages without leaving broken links?",
+      "We mapped six legacy addresses to their matching pages and recorded each redirect. This is our own migration, not a client result or a traffic study."
+    ]
+  ],
+  "/resources/guides": [
+    [
+      "How can I tell whether a guide is relevant to me?",
+      "Each guide states its scope, audience and review date. Use those to judge whether it fits your work and check the original source when a decision depends on it."
+    ]
+  ],
+  "/resources/insights": [
+    [
+      "Where are AxiomOrdo’s articles published?",
+      "Maritime QHSE and AI governance articles are maintained by Meriden Compliance. Website visibility and readiness articles are published under Ordo Signal."
+    ]
+  ],
+  "/resources/tools": [
+    [
+      "Which free tools and checklists can I use?",
+      "This page links to AO-PDF’s browser workflows, the free Ordo Signal website grade and the Meriden PSC self-inspection checklist."
+    ]
+  ],
+  "/trust": [
+    [
+      "Where can I check what AxiomOrdo says about trust and security?",
+      "The trust centre links to data handling, subprocessors, current security controls and service availability. Use the relevant product notice for binding terms."
+    ]
+  ],
+  "/trust/ai-governance": [
+    [
+      "Does Ordo Signal measure AI rankings?",
+      "No. It applies documented checks to observable public web page signals. That shows what a search tool can examine, not where a provider ranks, cites or mentions a business."
+    ]
+  ],
+  "/trust/availability": [
+    [
+      "What delivery and availability commitments apply?",
+      "Commitments depend on the service. The table explains the delivery and availability limits for each service. AxiomOrdo does not offer a general uptime SLA."
+    ]
+  ],
+  "/trust/data-handling": [
+    [
+      "Where is my information processed and how long is it kept?",
+      "It depends on the product. The table summarises what can be evidenced, and the notice for the service you use takes precedence. It does not say all processing stays in the UK."
+    ]
+  ],
+  "/trust/responsible-disclosure": [
+    [
+      "How do I report a security or privacy concern?",
+      "Use the email and reporting instructions on this page. Include what you saw, the affected service and when it happened. Don’t send credentials or customer documents."
+    ]
+  ],
+  "/trust/security": [
+    [
+      "Do all AxiomOrdo products have the same security controls?",
+      "No. The controls differ by product. This page describes the measures we can evidence and the limits of what has been checked."
+    ]
+  ],
+  "/trust/subprocessors": [
+    [
+      "Which third-party providers support the public services?",
+      "The table lists the providers we can identify, their roles and processing information. Separate sites use their own notices, and this is not a complete supplier register."
+    ]
+  ],
+  "/signal": [
+    [
+      "What is the difference between the free grade and the paid report?",
+      "The free grade gives an A–E result and coverage for up to 50 public pages. The paid report adds the evidence behind findings and a prioritised list of changes."
+    ]
+  ],
+  "/signal/full-website-review": [
+    [
+      "What’s included in a review of a larger website?",
+      "We agree which public pages, services or languages to review. You get evidence and prioritised fixes. Login-only content and implementation are outside the review."
+    ],
+    [
+      "Can I request a review for more than 500 public pages?",
+      "Yes. Use the enquiry route for a bespoke quote. Agree the page types and sections to include before going ahead."
+    ]
+  ],
+  "/signal/website-checker": [
+    [
+      "What will the free website check tell me?",
+      "It returns an A–E readiness grade and tells you how many public pages were assessed, up to 50. It does not measure Google ranking or confirm indexing."
+    ],
+    [
+      "Does the free check include login-only pages?",
+      "No. It only assesses pages it can reach without signing in. Read the grade alongside the number of pages the check was able to assess."
+    ]
+  ],
+  "/signal/ai-website-modernisation": [
+    [
+      "Can website changes make it easier for AI tools to understand what I offer?",
+      "Accessible pages, clear service descriptions and evidence near the claims make the site easier to interpret. Each AI provider decides independently what to cite or mention."
+    ]
+  ],
+  "/signal/ecommerce-website-audit": [
+    [
+      "What should an ecommerce audit cover besides the homepage?",
+      "Include the important category and product pages, then check filters, duplicate addresses and whether essential product information can be reached. Agree which page types are in scope."
+    ]
+  ],
+  "/signal/fire-risk-assessment-five-employee-rule.html": [
+    [
+      "Why is the old five-employee wording a problem on a fire safety website?",
+      "The page explains the change to recording duties in England and Wales and links the current source. Check the applicable jurisdiction before updating a public claim."
+    ]
+  ],
+  "/signal/how-to-improve-my-website": [
+    [
+      "What should I fix first on my website?",
+      "Start with a problem that stops people from reaching a key page or taking the next step. Then clarify what you offer and put evidence beside the claims people need to trust."
+    ]
+  ],
+  "/signal/website-audit-service": [
+    [
+      "What comes with an Ordo Signal website audit?",
+      "You get a report showing what was assessed, the evidence behind the findings and which fixes to tackle first. It is a search and AI readiness review rather than a visual design assessment."
+    ]
+  ],
+  "/signal/website-not-showing-on-google": [
+    [
+      "How can I tell whether Google has indexed a specific page?",
+      "Use URL Inspection in Google Search Console and check the exact URL. Once it is indexed, use its Search Console performance data to look at visibility separately."
+    ]
+  ],
+  "/signal/website-redesign-migration": [
+    [
+      "Which links should I check before a website redesign goes live?",
+      "List the old addresses for key services, articles and contact routes. Match them to their replacements, then check each redirect reaches the intended page."
+    ]
+  ],
+  "/signal/why-my-website-isnt-generating-leads": [
+    [
+      "What should I check if people visit but don’t enquire?",
+      "Follow the visitor’s route from a service page to an enquiry on mobile. Check whether the offer, evidence and next step are clear and the contact route is usable."
+    ]
+  ],
+  "/signal/sample-report.html": [
+    [
+      "Is the Northstar report a real customer audit?",
+      "No. It uses a fictional business and illustrative examples to show how Ordo Signal presents findings, evidence and actions."
+    ]
+  ],
+  "/signal/es": [
+    [
+      "¿Qué diferencia hay entre la calificación gratuita y el informe de pago?",
+      "La revisión gratuita muestra una calificación de A a E y cuántas páginas públicas se han revisado, hasta 50. El informe de pago añade pruebas y acciones por orden de prioridad."
+    ]
+  ],
+  "/signal/es/sample-report.html": [
+    [
+      "¿El informe de Northstar corresponde a un cliente real?",
+      "No. Usa una empresa ficticia y ejemplos ilustrativos para mostrar cómo Ordo Signal presenta los hallazgos, las pruebas y las acciones."
+    ]
+  ],
+  "/ao-pdf": [
+    [
+      "Can I work on a PDF without uploading it?",
+      "Yes. AO-PDF processes supported files in your browser without sending the document contents to AxiomOrdo. The privacy notice explains the separate, limited analytics."
+    ]
+  ],
+  "/ao-pdf/tools": [
+    [
+      "What can I do in the AO-PDF workspace?",
+      "Choose a tool to inspect, compare, hash, redact supported content, organise or convert files. Each tool shows its accepted inputs and operating limits."
+    ]
+  ],
+  "/ao-pdf/limits": [
+    [
+      "What are the main AO-PDF limits?",
+      "The common limit is 100 MiB per file, 250 MiB total and up to 500 PDF pages. Some tools have lower limits. Encrypted PDFs aren’t supported."
+    ]
+  ],
+  "/ao-pdf/privacy": [
+    [
+      "Are my PDF contents or filenames sent to AxiomOrdo?",
+      "No. Document processing is local. The privacy notice explains the separate operational telemetry and the limited workspace history kept for the browser tab."
+    ]
+  ],
+  "/ao-pdf/terms": [
+    [
+      "What do the AO-PDF terms cover?",
+      "These terms cover the browser-based workflows, supported inputs and limits. Keep your source files and check any output before relying on it."
+    ]
+  ],
+  "/ao-pdf/acceptable-use": [
+    [
+      "Can I use AO-PDF on a document someone else owns?",
+      "Use it only when you have the rights and authority to process that document. The acceptable-use notice sets out your responsibilities."
+    ]
+  ],
+  "/ao-pdf/tools/merge": [
+    [
+      "How do I combine several PDFs into one file?",
+      "Select 2–20 supported PDFs, set their order and run Merge. AO-PDF makes a new file and leaves your originals unchanged."
+    ]
+  ],
+  "/ao-pdf/tools/split": [
+    [
+      "How do I extract pages from a PDF?",
+      "Select a supported PDF and choose the pages to extract. You can also split a supported document of up to 200 pages into separate files."
+    ]
+  ],
+  "/ao-pdf/tools/compress": [
+    [
+      "Will optimising my PDF make it smaller?",
+      "AO-PDF rebuilds object streams without recompressing embedded images. Depending on the document, the output may not be smaller."
+    ]
+  ],
+  "/ao-pdf/tools/rotate": [
+    [
+      "How do I rotate all the pages in a PDF?",
+      "Choose a rotation of 90°, 180° or 270°. AO-PDF applies it to every page and saves the result as a new file."
+    ]
+  ],
+  "/ao-pdf/tools/delete-pages": [
+    [
+      "How do I remove pages without changing the original PDF?",
+      "Select the pages to remove and leave at least one page in the output. AO-PDF creates a separate file."
+    ]
+  ],
+  "/ao-pdf/tools/watermark": [
+    [
+      "How do I add the same watermark to every page?",
+      "Enter printable Latin text for the watermark. AO-PDF adds it to every page of the output."
+    ]
+  ],
+  "/ao-pdf/tools/page-numbers": [
+    [
+      "How do I number the pages in a PDF?",
+      "Choose a supported position. AO-PDF inserts the page numbers at that position throughout the output."
+    ]
+  ],
+  "/ao-pdf/tools/flatten": [
+    [
+      "Which PDF form fields can I flatten?",
+      "AO-PDF flattens supported AcroForm field types. Do not assume it flattens all forms or annotations."
+    ]
+  ],
+  "/ao-pdf/tools/images-to-pdf": [
+    [
+      "How do I turn JPG or PNG images into a PDF?",
+      "Select up to 20 supported JPG or PNG images. AO-PDF combines them into one PDF without recognising text in the images."
+    ]
+  ],
+  "/ao-pdf/tools/inspect": [
+    [
+      "What can AO-PDF tell me about a PDF’s contents?",
+      "It reports the structures and content types it detects, with warnings and limits. The result cannot rule out all hidden content."
+    ]
+  ],
+  "/ao-pdf/tools/compare": [
+    [
+      "What differences can AO-PDF compare?",
+      "It compares extracted text, page geometry, annotations and rendered page appearance. The visual check does not establish that two documents are identical."
+    ]
+  ],
+  "/ao-pdf/tools/evidence-manifest": [
+    [
+      "How do I record a PDF’s SHA-256 hash?",
+      "Select the source files and generate a manifest. The hash identifies the file bytes; it does not prove authorship or authenticity."
+    ]
+  ],
+  "/ao-pdf/tools/redact": [
+    [
+      "How does AO-PDF remove selected content from a PDF?",
+      "It removes selected visible areas from supported pages by generating an image-only output. It can reject complex files. Review the output before sharing it."
+    ]
+  ]
+}
