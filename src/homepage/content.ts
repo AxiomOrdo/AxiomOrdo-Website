@@ -236,7 +236,7 @@ export interface Article {
 
 export const articlesSection = {
   heading: "Articles",
-  note: "Each title opens the article on the site that publishes it.",
+  note: "Four articles by Phillip Inzaghi, published on Meriden Compliance, alongside general information from our businesses.",
   all: { label: "Browse all Meriden Compliance insights", href: `${MERIDEN}/insights` },
   /* The AxiomOrdo hub that gathers guides, insights and tools in one place. */
   resources: { label: "Browse AxiomOrdo guides and resources", href: `${AO}/resources` },
@@ -249,6 +249,14 @@ export const articles: Article[] = [
     href: `${AO}/signal/fire-risk-assessment-five-employee-rule.html`,
     owner: "Ordo Signal",
     topic: "Worked example",
+  },
+  {
+    title: "Your Safety Dashboard Is Green. So Why Do the Same Findings Keep Coming Back?",
+    href: `${MERIDEN}/insights/maritime-qhse/why-maritime-safety-findings-keep-coming-back`,
+    owner: "Meriden Compliance",
+    topic: "Maritime QHSE",
+    author: "Phillip Inzaghi",
+    published: { iso: "2026-08-28", display: "28 August 2026" },
   },
   {
     title: "Why Work Should Not Start Just Because the Permit Is Approved",

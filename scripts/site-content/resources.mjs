@@ -44,12 +44,12 @@ export const resourceDocuments = {
         },
       },
       {
-        heading: "Published insights",
+        heading: "Articles by Phillip Inzaghi",
         paragraphs: [
-          "All four are dated and attributed. Three are maintained on Meriden Compliance; the fire-risk guide is published here as part of Ordo Signal.",
+          "Four articles by Phillip Inzaghi are maintained on Meriden Compliance. General information, including the Ordo Signal fire-risk guide, is separate.",
         ],
         table: {
-          caption: "Published analysis",
+          caption: "Articles by Phillip Inzaghi",
           columns: ["Title", "Author", "Published", "What it covers"],
           rows: [
             [
@@ -61,7 +61,7 @@ export const resourceDocuments = {
             [
               "[False Assurance in Maritime Compliance](https://www.meridencompliance.com/insights/maritime-qhse/false-assurance-maritime-compliance)",
               "Phillip Inzaghi",
-              "4 August 2026 (updated 5 August 2026)",
+              "4 August 2026 (updated 12 December 2026)",
               "Why documented controls, certificates and green dashboards do not by themselves prove that risk is controlled",
             ],
             [
@@ -70,6 +70,22 @@ export const resourceDocuments = {
               "6 August 2026",
               "The difference between an authorised permit and the safeguards being physically present at the worksite",
             ],
+            [
+              "[Your Safety Dashboard Is Green. So Why Do the Same Findings Keep Coming Back?](https://www.meridencompliance.com/insights/maritime-qhse/why-maritime-safety-findings-keep-coming-back)",
+              "Phillip Inzaghi",
+              "28 August 2026 (updated 12 December 2026)",
+              "Why recurring findings should prompt an assessment of organisational learning",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "General Information",
+        paragraphs: ["[Browse Meriden Compliance general information](https://www.meridencompliance.com/insights)."],
+        table: {
+          caption: "Other published information",
+          columns: ["Title", "Publisher", "Published", "What it covers"],
+          rows: [
             [
               "[Fire risk assessments: the five-employee rule](/signal/fire-risk-assessment-five-employee-rule.html)",
               "Ordo Signal",
@@ -154,12 +170,12 @@ export const resourceDocuments = {
     ],
     sections: [
       {
-        heading: "Published articles",
+        heading: "Articles by Phillip Inzaghi",
         paragraphs: [
-          "These are the articles currently published. Each names its author and publication date, and each is maintained on the site where it originally appeared.",
+          "These four articles by Phillip Inzaghi are maintained on Meriden Compliance.",
         ],
         table: {
-          caption: "Articles, in publication order",
+          caption: "Articles by Phillip Inzaghi, in publication order",
           columns: ["Article", "Published", "Author", "Summary"],
           rows: [
             [
@@ -170,7 +186,7 @@ export const resourceDocuments = {
             ],
             [
               "[False Assurance in Maritime Compliance: When Good Records Hide Poor Control](https://www.meridencompliance.com/insights/maritime-qhse/false-assurance-maritime-compliance)",
-              "4 August 2026, updated 5 August 2026",
+              "4 August 2026, updated 12 December 2026",
               "Phillip Inzaghi, founder, AxiomOrdo",
               "A procedure, permit or certificate shows that a control is documented. It does not show that the control works. The article sets out what operational evidence adds.",
             ],
@@ -180,6 +196,22 @@ export const resourceDocuments = {
               "Phillip Inzaghi, founder, AxiomOrdo",
               "A permit records that work was planned and authorised. A start-work check asks whether the safeguards are present, working and understood at the point of work.",
             ],
+            [
+              "[Your Safety Dashboard Is Green. So Why Do the Same Findings Keep Coming Back?](https://www.meridencompliance.com/insights/maritime-qhse/why-maritime-safety-findings-keep-coming-back)",
+              "28 August 2026, updated 12 December 2026",
+              "Phillip Inzaghi, founder, AxiomOrdo",
+              "Why recurring findings should prompt an assessment of organisational learning.",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "General Information",
+        paragraphs: ["[Browse Meriden Compliance general information](https://www.meridencompliance.com/insights)."],
+        table: {
+          caption: "Other published information",
+          columns: ["Article", "Published", "Publisher", "Summary"],
+          rows: [
             [
               "[Fire risk assessments: the five-employee rule](/signal/fire-risk-assessment-five-employee-rule.html)",
               "2 December 2026",
