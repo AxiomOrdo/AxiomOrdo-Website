@@ -16,8 +16,14 @@ export function Articles() {
         </div>
 
         <div className="lg:col-span-8">
+          {[
+            { title: "Articles by Phillip Inzaghi", items: articles.filter(article => article.author === "Phillip Inzaghi") },
+            { title: "General Information", items: articles.filter(article => article.author !== "Phillip Inzaghi") }
+          ].map(group => (
+          <div key={group.title} className="mb-6">
+          <h3 className="mb-3 text-xl font-semibold">{group.title}</h3>
           <ul className="border-t border-edge">
-            {articles.map((article) => (
+            {group.items.map((article) => (
               <li key={article.href} className="border-b border-edge">
                 <a
                   href={article.href}
@@ -38,6 +44,8 @@ export function Articles() {
               </li>
             ))}
           </ul>
+          </div>
+          ))}
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
             <a
               href={articlesSection.all.href}

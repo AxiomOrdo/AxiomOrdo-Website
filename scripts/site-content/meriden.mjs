@@ -106,7 +106,7 @@ export const meridenDocuments = {
       {
         heading: "Where the offers live",
         paragraphs: [
-          "The Meriden shop, insights and AI readiness pilot are maintained on [www.meridencompliance.com](https://www.meridencompliance.com/). The review, checklist and pilot entry points on this site redirect to their exact Meriden addresses, so there is one maintained copy of each page.",
+          "The four articles by Phillip Inzaghi and other general information are listed separately on Meriden Compliance. The Meriden shop, insights and AI readiness pilot are maintained on [www.meridencompliance.com](https://www.meridencompliance.com/). The review, checklist and pilot entry points on this site redirect to their exact Meriden addresses, so there is one maintained copy of each page.",
           "If you need a scope discussion rather than a product, use the review enquiry route. We will confirm what can be reviewed, the fee and the timetable in writing before any work begins.",
         ],
       },
