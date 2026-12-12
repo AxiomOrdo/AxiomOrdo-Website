@@ -68,7 +68,11 @@ test('each Signal intent is a distinct indexable destination, not an alias or du
     assert.equal(sitemapUrls.filter(url => url === canonical).length, 1, path);
     assert.ok(!sitemapUrls.includes(canonical + '.html') && !sitemapUrls.includes(canonical + '/'), path);
     assert.equal((page.match(/<h1\b/g) || []).length, 1, path);
-    assert.doesNotMatch(page, /noindex|run\.app|data-signal-portal/i);
+    assert.doesNotMatch(page, /noindex/i);
+    if (path === '/signal/website-checker') {
+      assert.match(page, /Sign in with Google/);
+      assert.match(page, /data-signal-portal href="https:\/\/signal-live-web-36268973764\.europe-west2\.run\.app\/\?lang=en"/);
+    } else assert.doesNotMatch(page, /run\.app|data-signal-portal/i);
     assert.equal(config.rewrites.find(r => r.source === path)?.destination, path + '.html');
     assert.ok(!config.redirects.some(r => r.source === path && !r.has), path + ' must not redirect');
     assert.equal(config.redirects.find(r => r.source === path + '.html')?.destination, path);
@@ -87,7 +91,7 @@ test('Signal intent links and example scopes preserve the live free check and wr
   for (const path of intents) {
     const page = read('public' + path + '.html');
     assert.ok(hub.includes('href="' + path + '"'), 'hub links ' + path);
-    assert.ok(page.includes('href="/signal"') && page.includes('href="/signal#free-check"'), path);
+    assert.ok(page.includes('href="/signal"') && (path === "/signal/website-checker" || page.includes('href="/signal#free-check"')), path);
     assert.ok(intents.filter(other => other !== path && page.includes('href="' + other + '"')).length >= 2, path);
     assert.match(page, /Illustrative scenario/);
     assert.doesNotMatch(page, /£197|10 public pages|guaranteed rankings/i);
@@ -167,6 +171,10 @@ test('Signal canonical routes return the intended built HTML and work on mobile 
         }
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('href'), '#main', path + ' skip link');
+        if (path === '/signal/website-checker') {
+          await page.locator('main a[data-signal-portal][href$="/?lang=en"]').waitFor();
+          continue;
+        }
         await page.locator('main a[href="/signal#free-check"]').first().click();
         assert.equal(page.url(), origin + '/signal#free-check', path);
         const portal = new URL(await page.locator('#free-check a[data-signal-portal]').getAttribute('href'));
@@ -202,5 +210,19 @@ test('free grade and UK-only paid offer remain separate in English and Spanish',
     assert.doesNotMatch(instrument, restriction);
     assert.match(page, new RegExp('<article class="card"><h3>[^<]+</h3><p class="price">[^<]*297[^<]*</p><p>[^<]*' + restriction.source, 'i'));
     assert.equal((page.match(new RegExp(restriction.source, 'gi')) || []).length, 1);
+  }
+});
+
+test('homepage questions take readers to a matching guide and free checker', () => {
+  const home = read('index.html');
+  for (const [slug, id] of [
+    ['website-audit-service', 'audit-cost'],
+    ['website-not-showing-on-google', 'traffic-drop'],
+    ['why-my-website-isnt-generating-leads', 'enquiry-rate'],
+  ]) {
+    assert.ok(home.includes('href="/signal/' + slug + '#' + id + '"'), slug);
+    const guide = read('public/signal/' + slug + '.html').split('<article class="section buyer-guide"')[1].split('</article>')[0];
+    assert.ok(guide.includes('<h2 id="' + id + '">'), slug);
+    assert.ok(guide.includes('href="/signal/website-checker"'), slug);
   }
 });

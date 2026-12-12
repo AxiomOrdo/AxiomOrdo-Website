@@ -419,7 +419,7 @@ const unpromotedRoutes = new Set([
 ]);
 // Documented substantive content dates; do not refresh for builds or metadata-only edits.
 const sitemapLastmod = {
-  "/": "2026-12-05",
+  "/": "2026-12-12",
   "/company/about": "2026-12-05",
   "/platforms": "2026-12-05",
   "/signal/fire-risk-assessment-five-employee-rule.html": "2026-12-02", // Publication: 4264274.

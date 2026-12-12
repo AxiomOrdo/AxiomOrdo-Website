@@ -39,7 +39,7 @@ async function harness(t, origin = "https://www.axiomordo.com", width = 1280) {
       return route.fulfill({contentType:"text/css",body:css});
     }
     if (route.request().resourceType() !== "document") return route.abort();
-    return route.fulfill({contentType:"text/html", body:/^\/signal\/?$/.test(url.pathname) ? landing : home});
+    return route.fulfill({contentType:"text/html", body:url.pathname === "/signal/website-checker" ? file("public/signal/website-checker.html") : /^\/signal\/?$/.test(url.pathname) ? landing : home});
   });
   const page = await context.newPage();
   const open = path => page.goto(origin + path, {waitUntil:"domcontentloaded"});
@@ -124,4 +124,23 @@ test("390px preview lets users exercise controls without contacting the real pro
   assert.ok(control.width <= 390);
   await h.buttons().revoke.click();
   assert.match(await h.page.getByRole("status").textContent(), /analytics is off/);
+});
+
+test("marketing events use fixed labels after consent", async t => {
+  const h = await harness(t);
+  await h.page.goto("https://www.axiomordo.com/", {referer:"https://www.google.co.uk/?q=example"});
+  await h.buttons().allow.click();
+  await h.loaded();
+  assert.deepEqual(await h.page.evaluate(() => window.clarityCalls[1]), ["event","signal_source_google"]);
+  for (const [path, selector, name] of [
+    ["/", 'a[href="/signal/website-checker"]', "checker"],
+    ["/", 'a[href="/signal#services"]', "prices"],
+    ["/signal", 'a[href^="mailto:sales@axiomordo.com?"]', "quote"],
+    ["/signal/website-checker", 'a[data-signal-portal]', "free_check"],
+  ]) {
+    await h.open(path);
+    await h.loaded();
+    await h.page.locator(selector).first().dispatchEvent("click", {button:0, ctrlKey:true, bubbles:true});
+    assert.deepEqual(await h.page.evaluate(() => window.clarityCalls.at(-1)), ["event","signal_" + name + "_open"]);
+  }
 });

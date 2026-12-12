@@ -31,13 +31,8 @@ export const signal = {
   /** Brief wording. The entry price is the 50-page report on /signal#services. */
   offer: { lead: "Website readiness audits", price: "from £297" },
   summary: "See how clearly search engines and AI tools can read your website.",
-  /**
-   * The label says what happens next. It is not "Buy now": the route is an
-   * enquiry, then a fixed quote, then checkout. Change the label only when a
-   * direct purchase route has been verified.
-   */
-  action: { label: "See audit options", href: `${AO}/signal#services` },
-  actionNote: "A paid audit. It starts with an enquiry, not a checkout.",
+  action: { label: "Check your website for free", href: `${AO}/signal/website-checker` },
+  actionNote: "Sign in with Google to check up to 50 public pages. No card needed.",
   reportLine: "Each report shows the evidence behind your grade and a prioritised plan of fixes.",
   scoreCaption: "Every site is scored out of 100 across five areas.",
 };
@@ -72,7 +67,7 @@ export const tools: Tool[] = [
     job: "Audit how search engines and AI tools read your website",
     href: `${AO}/signal`,
     external: false,
-    note: "Paid audits from £297. You enquire first.",
+    note: "Check for free, then choose the £297 Business report or request a larger review.",
   },
   {
     /*
@@ -113,18 +108,14 @@ export const tools: Tool[] = [
     note: "Supported in Chromium browsers such as Chrome and Edge. Safari and Firefox are not yet supported.",
   },
   {
-    /*
-     * Public Trial restored in PR #117; signed-out Word SAMPLE download verified.
-     * Recheck the visitor route before release. This card does not promote Pro.
-     */
     id: "document-assurance",
     name: "Document Assurance",
     status: "open",
-    statusLabel: "Free trial",
-    job: "Build a sample report from your text",
+    statusLabel: "Design gallery",
+    job: "Explore sample report designs",
     href: `${AO}/da/`,
     external: false,
-    note: "Preview your text and download a watermarked Word sample.",
+    note: "Compare three layouts and download fictional PDF and Word samples.",
   },
 ];
 

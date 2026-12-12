@@ -1,11 +1,11 @@
 (() => {
   "use strict";
-  const allowed = new Set(["/", "/signal", "/signal/"]);
+  const allowed = new Set(["/", "/signal", "/signal/", "/signal/website-checker"]);
   if (!allowed.has(location.pathname)) return;
   const ui = document.getElementById("analytics-settings");
   if (!ui) return;
 
-  const key = "axiomordo.clarity-choice.v1";
+  const key = "axiomordo.clarity-choice.v2";
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const liveOrigin = location.origin === "https://www.axiomordo.com";
   const eligible = liveOrigin && !location.search;
@@ -16,7 +16,9 @@
 
   function saved() {
     try {
-      const choice = JSON.parse(localStorage.getItem(key));
+      const current = localStorage.getItem(key);
+      const choice = JSON.parse(current || localStorage.getItem("axiomordo.clarity-choice.v1"));
+      if (!current && choice?.value !== "denied") return null;
       if (choice && Number.isFinite(choice.until) && choice.until > Date.now()
           && ["granted", "denied"].includes(choice.value)) return choice.value;
     } catch { /* Unavailable or malformed storage never enables analytics. */ }
@@ -48,6 +50,14 @@
       (window.clarity.q ||= []).push(args);
     };
     inform("granted");
+    const host = document.referrer ? new URL(document.referrer).hostname : "";
+    const source = !host ? "direct_or_unknown"
+      : host === location.hostname ? "internal"
+      : /^(www\.)?google\.(com|co\.uk|es)$/.test(host) ? "google"
+      : /^(www\.)?bing\.com$/.test(host) ? "bing"
+      : /(^|\.)linkedin\.com$/.test(host) || host === "lnkd.in" ? "linkedin"
+      : "other";
+    window.clarity("event", "signal_source_" + source);
     tag = document.createElement("script");
     tag.async = true;
     tag.referrerPolicy = "no-referrer";
@@ -103,13 +113,22 @@
     const link = event.target instanceof Element && event.target.closest("a[href]");
     if (!link) return;
     const url = new URL(link.href, location.href);
-    const action = url.origin === location.origin && url.pathname === "/signal/sample-report.html"
-      ? "signal_sample_open"
-      : link.hasAttribute("data-signal-portal")
-        ? "signal_free_check_open"
-        : location.pathname === "/" && url.origin === location.origin && /^\/signal\/?$/.test(url.pathname)
-          ? "signal_landing_open"
-          : null;
+    const routes = new Map([
+      ["/signal/sample-report.html", "signal_sample_open"],
+      ["/signal/website-checker", "signal_checker_open"],
+      ["/signal/website-audit-service", "signal_cost_guide_open"],
+      ["/signal/website-not-showing-on-google", "signal_search_guide_open"],
+      ["/signal/why-my-website-isnt-generating-leads", "signal_leads_guide_open"],
+    ]);
+    let action;
+    if (link.hasAttribute("data-signal-portal")) action = "signal_free_check_open";
+    else if (url.protocol === "mailto:" && url.pathname === "sales@axiomordo.com" && url.searchParams.has("subject")) {
+      action = "signal_quote_open";
+    } else if (url.origin === location.origin) {
+      action = routes.get(url.pathname);
+      if (url.pathname === "/signal" && url.hash === "#services") action = "signal_prices_open";
+      else if (location.pathname === "/" && /^\/signal\/?$/.test(url.pathname)) action = "signal_landing_open";
+    }
     if (action) window.clarity("event", action);
 
     // Leave the instrumented document before rendering any non-marketing page.
