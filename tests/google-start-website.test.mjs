@@ -214,11 +214,11 @@ test("homepage leads buyers to Signal options, group brands and insights", async
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /see audit options/i }).first().waitFor(),
+    page.getByRole("link", { name: /check your website for free/i }).first().waitFor(),
   );
   assert.equal(
-    await page.getByRole("link", { name: /see audit options/i }).first().getAttribute("href"),
-    "/signal#services",
+    await page.getByRole("link", { name: /check your website for free/i }).first().getAttribute("href"),
+    "/signal/website-checker",
   );
   assert.ok(
     await page.getByRole("link", { name: /read about the gate zero/i }).count() >= 1,
@@ -289,8 +289,8 @@ test("JavaScript-independent fallback exposes the same buyer paths", async () =>
   assert.doesNotMatch(body, /seeking venture funding/i);
   assert.doesNotMatch(body, /try document assurance/i);
   assert.equal(
-    await page.getByRole("link", { name: /see audit options/i }).first().getAttribute("href"),
-    "/signal#services",
+    await page.getByRole("link", { name: /check your website for free/i }).first().getAttribute("href"),
+    "/signal/website-checker",
   );
 
   await context.close();
@@ -302,7 +302,7 @@ test("buyer journey remains visible on a mobile viewport", async () => {
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   await assert.doesNotReject(() =>
-    page.getByRole("link", { name: /see audit options/i }).first().waitFor(),
+    page.getByRole("link", { name: /check your website for free/i }).first().waitFor(),
   );
   await assert.doesNotReject(() =>
     page.getByRole("heading", { name: "Ordo Signal", exact: true }).waitFor(),
@@ -391,8 +391,8 @@ test("the homepage links the public Document Assurance trial without promoting P
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(baseUrl);
-    assert.equal(await page.getByRole("link", { name: "Build a sample report from your text", exact: true }).getAttribute("href"), "/da/");
-    assert.equal(await page.getByRole("link", { name: "Document Assurance (free trial)", exact: true }).getAttribute("href"), "/da/");
+    assert.equal(await page.getByRole("link", { name: "Explore sample report designs", exact: true }).getAttribute("href"), "/da/");
+    assert.equal(await page.getByRole("link", { name: "Document Assurance (design gallery)", exact: true }).getAttribute("href"), "/da/");
     assert.equal(await page.locator('a[href^="/da"]').count(), 2);
     assert.deepEqual(errors, []);
     const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
@@ -454,7 +454,7 @@ test('built homepage works with keyboard, labels its sample and fits mobile widt
           if (focus.href === '/signal/sample-report.html') reachedSample = true;
         }
         assert.ok(reachedSample, 'sample link is keyboard reachable');
-        assert.ok(seen.has('/signal#services'), 'audit action is keyboard reachable');
+        assert.ok(seen.has('/signal/website-checker') && seen.has('/signal#services'), 'audit action is keyboard reachable');
         assert.ok(seen.has('/contact'), 'contact is keyboard reachable');
         await page.locator('a[href="/signal/sample-report.html"]').focus();
         await page.keyboard.press('Enter');

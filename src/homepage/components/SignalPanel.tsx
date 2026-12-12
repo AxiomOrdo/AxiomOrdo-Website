@@ -67,6 +67,7 @@ export function SignalPanel() {
         </p>
         <SignalAction placement="hero" tone="on-dark" className="mt-3.5 w-full sm:mt-6 sm:w-auto" />
         <p className="mt-3 text-[0.8125rem] leading-5 text-haze sm:text-sm">{signal.actionNote}</p>
+        <a href="/signal#services" className="mt-2 inline-block text-sm font-semibold text-evidence underline underline-offset-4">See report prices and scope</a>
       </div>
 
       <div className="border-t border-white/10 px-5 py-4 sm:px-8 sm:py-5">

@@ -33,7 +33,7 @@
         {
           "heading": "Website providers and optional instrumentation",
           "paragraphs": [
-            "The AxiomOrdo homepage and public Ordo Signal landing page use Microsoft Clarity only if you allow optional analytics. We use clicks, scrolling and session replays to see what is hard to find or use. Microsoft processes technical and interaction data, including page and device information and pseudonymous identifiers, to provide Clarity. We do not enable advertising storage or send customer identifiers. Clarity is not used on sign-in, checkout, uploads or private reports. We rely on your consent for optional analytics; you can withdraw it in Analytics settings at any time. Hosting providers still process request metadata to operate and secure the website.",
+            "The AxiomOrdo homepage, public Ordo Signal landing page and checker introduction use Microsoft Clarity only if you allow optional analytics. We use referral sources, clicks, scrolling and session replays to see what is hard to find or use. Microsoft processes technical and interaction data, including page and device information and pseudonymous identifiers, to provide Clarity. We do not enable advertising storage or send customer identifiers. Clarity is not used on sign-in, checkout, uploads or private reports. We rely on your consent for optional analytics; you can withdraw it in Analytics settings at any time. Hosting providers still process request metadata to operate and secure the website.",
             "Vercel provides website hosting and delivery. Email correspondence passes through the email providers used by you and us. Information may be disclosed where required by law or necessary to investigate misuse. We do not sell enquiry information or treat an enquiry as a marketing subscription."
           ]
         },
@@ -81,7 +81,7 @@
         {
           "heading": "Optional technologies and future changes",
           "paragraphs": [
-            "Clarity is off until you select Allow analytics in Analytics settings on the AxiomOrdo homepage or the public Ordo Signal landing page. The site works without it.",
+            "Clarity is off until you select Allow analytics in Analytics settings on the AxiomOrdo homepage, public Ordo Signal landing page or checker introduction. The site works without it.",
             "To withdraw consent, return to Analytics settings on either of those pages and select Turn analytics off. This stops future collection from that browser; it does not undo processing that already took place. For questions about analytics data, email sales@axiomordo.com."
           ]
         },

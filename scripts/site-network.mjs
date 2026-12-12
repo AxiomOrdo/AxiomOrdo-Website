@@ -17,7 +17,7 @@ export function completePublicNavigation(html, outputPath) {
   const kind = path.startsWith('signal/') ? 'signal' : path === 'da-trial-unavailable.html' ? 'da' : /(?:evidence-provenance|authority-policy|methodology|case-studies)\.html$/.test(path) ? 'evidence' : /ai-governance\.html$/.test(path) ? 'ai' : null;
   if (!html.includes('data-site-network="true"')) {
     const links = destinations.filter(item => item.id !== (kind === 'signal' ? 'signal' : kind === 'da' ? 'da' : 'axiomordo'));
-    const labels = {'da':'Document Assurance — prueba gratuita','gate-zero':'Gate Zero — consultas'};
+    const labels = {'da':'Document Assurance — galería de diseños','gate-zero':'Gate Zero — consultas'};
     const nav = `<nav class="ao-network" data-site-network="true" aria-label="AxiomOrdo network"><p>${es?'Parte de AxiomOrdo':'Part of AxiomOrdo'}</p><ul>${links.map(item=>`<li><a href="${escape(item.href)}">${escape(es ? labels[item.id] || item.label : item.label)}</a></li>`).join('')}</ul></nav>`;
     html = html.replace(/<\/footer\s*>/i,nav+'</footer>');
   }

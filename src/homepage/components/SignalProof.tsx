@@ -73,6 +73,12 @@ export function SignalProof({ repeatAction }: { repeatAction: boolean }) {
           </article>
         </div>
 
+        <nav aria-label="Website audit guides" className="mt-8 grid gap-4 text-base font-semibold text-navy underline-offset-4 sm:grid-cols-3">
+          <a className="underline" href="/signal/website-audit-service#audit-cost">How much does a UK website audit cost?</a>
+          <a className="underline" href="/signal/website-not-showing-on-google#traffic-drop">Why has my Google traffic dropped?</a>
+          <a className="underline" href="/signal/why-my-website-isnt-generating-leads#enquiry-rate">Why do visits lead to so few enquiries?</a>
+        </nav>
+
         {repeatAction ? (
           <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-edge bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7">
             <div>

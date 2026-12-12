@@ -16,7 +16,7 @@ export function activateSignalPage(source, origin) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.env.SIGNAL_PORTAL_ORIGIN) {
-  for (const path of ['dist/signal/index.html', 'dist/signal/es/index.html']) {
+  for (const path of ['dist/signal/index.html', 'dist/signal/es/index.html', 'dist/signal/website-checker.html']) {
     const file = resolve(path);
     writeFileSync(file, activateSignalPage(readFileSync(file, 'utf8'), process.env.SIGNAL_PORTAL_ORIGIN));
   }

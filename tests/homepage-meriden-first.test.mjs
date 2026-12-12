@@ -25,7 +25,7 @@ test('unready concept brands are removed from sitemap promotion but their routes
     assert.ok(prerender.includes(`"/${slug}"`), `${slug} route must remain defined for direct access`);
   }
   // Substantive homepage change is recorded with a lastmod.
-  assert.match(sitemap, /<loc>https:\/\/www\.axiomordo\.com\/<\/loc><lastmod>2026-12-05<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/www\.axiomordo\.com\/<\/loc><lastmod>2026-12-12<\/lastmod>/);
 });
 
 test('architecture template navigation and footer promote only current offers', () => {

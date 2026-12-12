@@ -60,7 +60,7 @@ test("one h1 carries the group promise, and it is not a Meriden hero", () => {
 });
 
 test("the hierarchy runs: Signal action, tools index, product proof, group brands, articles", () => {
-  const order = [">See audit options<", 'id="tools"', 'id="signal-report"', 'id="group"', 'id="articles"'].map(
+  const order = [">Check your website for free<", 'id="tools"', 'id="signal-report"', 'id="group"', 'id="articles"'].map(
     (marker) => body.indexOf(marker),
   );
   assert.ok(order.every((i) => i !== -1), `a section is missing: ${order}`);
@@ -69,11 +69,11 @@ test("the hierarchy runs: Signal action, tools index, product proof, group brand
 
 test("the Signal action says what happens next and is never a purchase button", () => {
   assert.match(text, /Website readiness audits from £297/);
-  const actions = links.filter((l) => l.label === "See audit options");
+  const actions = links.filter((l) => l.label === "Check your website for free");
   assert.equal(actions.length, 1, "the static page is the control arm: one Signal action, in the first screen");
-  assert.equal(actions[0].href, `${AO}/signal#services`);
+  assert.equal(actions[0].href, `${AO}/signal/website-checker`);
   assert.equal(actions[0].placement, "hero");
-  assert.match(text, /It starts with an enquiry, not a checkout\./);
+  assert.match(text, /Sign in with Google to check up to 50 public pages\./);
   assert.doesNotMatch(text, /\bbuy now\b|\bpay now\b|\badd to (basket|cart)\b/i);
 });
 
@@ -99,13 +99,13 @@ test("four tools are visible, each labelled by its job and its status", () => {
   assert.equal(aoPdf.href, `${AO}/ao-pdf/`);
   assert.equal(aoPdf.label, "Merge and split PDFs in your browser, with no upload");
 
-  // The public Trial is live; the closed Pro workspace is not promoted.
+  // The public gallery is live; the closed Pro workspace is not promoted.
   const [trial] = inIndex("document-assurance");
   assert.equal(trial?.href, `${AO}/da/`);
-  assert.equal(trial?.label, "Build a sample report from your text");
+  assert.equal(trial?.label, "Explore sample report designs");
   const trialLinks = links.filter((l) => l.href === `${AO}/da/`);
   assert.equal(trialLinks.length, 2, "Trial card and footer must link the same URL");
-  assert.ok(trialLinks.some((l) => l.label === "Document Assurance (free trial)"));
+  assert.ok(trialLinks.some((l) => l.label === "Document Assurance (design gallery)"));
   assert.ok(!links.some((l) => /\/da\/(work|log|checkout)/.test(l.href)));
   assert.doesNotMatch(text, /Document Assurance \(unavailable\)/i);
 });
