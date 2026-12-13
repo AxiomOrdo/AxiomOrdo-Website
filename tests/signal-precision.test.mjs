@@ -8,7 +8,7 @@ const spanish = readFileSync(new URL('../public/signal/es/index.html', import.me
 test('Signal leads with a free website grade and an illustrative example', () => {
   assert.match(html, /How easy is it to find your website\?/);
   assert.match(html, /See an example report/);
-  assert.match(html, /Check a website for free/);
+  assert.match(html, /Get your free grade/);
   assert.doesNotMatch(html, /<form|<input|Get my free grade|View the £197 audit/);
   assert.match(html, /Example grade<\/span>\s*<span class="grade">C <small>\(55–69\.9\)<\/small><\/span>\s*<p>Illustrative result/);
   assert.equal(activateSignalPage(html, ''), html);
@@ -23,7 +23,7 @@ test('preserves logo, sample, navigation, canonical, contact and privacy', () =>
 
 test('keeps the portal origin override and language choice', () => {
   const source = activateSignalPage(html, 'https://signal.axiomordo.com');
-  assert.match(source, /href="https:\/\/signal\.axiomordo\.com\/\?lang=en"[^>]*>Check a website for free/);
+  assert.match(source, /href="https:\/\/signal\.axiomordo\.com\/\?lang=en"[^>]*>Get your free grade/);
   assert.match(source, /up to 10 working days/);
   assert.doesNotMatch(source, /Bookings and online payments are not open yet/);
   assert.throws(() => activateSignalPage(html, 'https://unrelated.example'), /verified HTTPS Signal origin/);
