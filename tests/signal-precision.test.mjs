@@ -38,21 +38,17 @@ test('mobile panel order, narrow layout, focus and reduced motion have explicit 
 
 for (const [language, page, tiers, terms] of [
   ['English', html, [
-    ['Business', '£297', 'Up to 50 public pages'],
-    ['Extended', '£397', 'Up to 250 public pages'],
-    ['Ecommerce', '£497', 'Up to 500 public pages'],
+    ['Business', '£47', 'Up to 50 public pages'],
   ], [/up to 50 distinct public pages/i, /evidence behind your grade/i, /English or Spanish/, /up to 10 working days/,
-    /more than 500 pages, contact us for a quote/i, /two UK working days/,
+    /more than 50 pages or an uncertain scope, contact us for a written quote/i, /follow-up report is not included/i, /two UK working days/,
     /no VAT charged/]],
   ['Spanish', spanish, [
-    ['Empresa', '297 £', 'Hasta 50 páginas públicas'],
-    ['Ampliado', '397 £', 'Hasta 250 páginas públicas'],
-    ['Comercio electrónico', '497 £', 'Hasta 500 páginas públicas'],
+    ['Empresa', '47 £', 'Hasta 50 páginas públicas'],
   ], [/hasta 50 páginas públicas distintas/i, /C <small>\(55–69,9\)/, /pruebas que respaldan tu calificación/, /inglés o español/, /hasta 10 días laborables/,
-    /más de 500 páginas, pídenos un presupuesto/i, /dos días laborables del Reino Unido/,
+    /más de 50 páginas o el alcance es incierto, pídenos un presupuesto por escrito/i, /no incluye una reevaluación posterior ni un informe de seguimiento/i, /dos días laborables del Reino Unido/,
     /sin IVA/]],
 ]) {
-  test(`${language} report pricing pairs each fee with the page count and quotes sites over 500`, () => {
+  test(`${language} states one report at £47 and quotes larger scope`, () => {
     const cards = Array.from(page.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g), match => match[1]);
     for (const [name, price, scope] of tiers) {
       const card = cards.find(content => content.includes(`<h3>${name}</h3>`));
@@ -61,6 +57,6 @@ for (const [language, page, tiers, terms] of [
       assert.ok(card.includes(scope), `${name} · ${scope}`);
     }
     for (const term of terms) assert.match(page, term);
-    assert.doesNotMatch(page, /£197|197 £|(?:Up to 10 public pages|Hasta 10 páginas públicas)\b/i);
+    assert.doesNotMatch(page, /£297|297 £|£397|397 £|£497|497 £|£197|197 £|(?:Up to 10 public pages|Hasta 10 páginas públicas)\b/i);
   });
 }

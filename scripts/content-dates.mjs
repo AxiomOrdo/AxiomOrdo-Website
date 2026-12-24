@@ -3,11 +3,12 @@
 // b315d80 / cfa1628: buyer guidance published 8 December 2026.
 // 10 December: reviewed branch repairs and page-specific FAQ copy.
 export const signalDates = {
-  '/signal': { file: 'signal/index.html', modified: '2026-12-12' },
-  '/signal/es/': { file: 'signal/es/index.html', modified: '2026-12-10', locale: 'es' },
-  ...Object.fromEntries(['full-website-review', 'how-to-improve-my-website', 'ecommerce-website-audit'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-10' }])),
+  ...Object.fromEntries(['full-website-review', 'ecommerce-website-audit', 'website-audit-service'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-24' }])),
+  '/signal': { file: 'signal/index.html', modified: '2026-12-24' },
+  '/signal/es/': { file: 'signal/es/index.html', modified: '2026-12-24', locale: 'es' },
+  ...Object.fromEntries(['how-to-improve-my-website'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-10' }])),
   ...Object.fromEntries(['ai-website-modernisation', 'website-redesign-migration'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-10' }])),
-  ...Object.fromEntries(['website-checker', 'website-audit-service', 'why-my-website-isnt-generating-leads', 'website-not-showing-on-google'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-12' }])),
+  ...Object.fromEntries(['website-checker', 'why-my-website-isnt-generating-leads', 'website-not-showing-on-google'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-12' }])),
 };
 
 export function isoContentDate(value) {
