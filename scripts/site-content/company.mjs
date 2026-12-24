@@ -101,7 +101,7 @@ export const companyDocuments = {
         heading: "Human review and automated delivery",
         paragraphs: [
           "Phillip Inzaghi currently reviews every Ordo Signal report. This is the founder's review practice; it is not a promise that review or approval takes place before customer delivery.",
-          "The £297 self-serve report is generated and delivered automatically after payment clears and the delivery email is confirmed. Sales receives a BCC copy of the same report. Automated delivery does not wait for operator approval.",
+          "The £47 self-serve report is generated and delivered automatically after payment clears and the delivery email is confirmed. Sales receives a BCC copy of the same report. Automated delivery does not wait for operator approval.",
           "The purchase includes the automated assessment and Design A PDF. Human review is not a contracted component of that offer. Any separately commissioned human review or implementation work must have its own agreed scope.",
           "If a review identifies an error, the correction and refund provisions in the purchase terms apply. Questions about findings can be sent to sales@axiomordo.com.",
         ],
