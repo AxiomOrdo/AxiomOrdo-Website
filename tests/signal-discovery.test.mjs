@@ -97,10 +97,10 @@ test('Signal intent links and example scopes preserve the live free check and wr
     assert.doesNotMatch(page, /£197|10 public pages|guaranteed rankings/i);
   }
   const standard = read('public/signal/website-audit-service.html');
-  assert.match(standard, /£297 total · up to 50 pages/i);
+  assert.match(standard, /£47 total · up to 50 pages/i);
   assert.match(standard, /UK business buyers/i);
   assert.match(standard, /automated PDF/i);
-  assert.match(standard, /Website changes are not included/i);
+  assert.match(standard, /Website changes and follow-up reports are not included/i);
   const larger = read('public/signal/full-website-review.html');
   assert.match(larger, /£397 to 250 pages · £497 to 500/i);
   assert.match(larger, /written quote only/i);
@@ -208,7 +208,7 @@ test('free grade and UK-only paid offer remain separate in English and Spanish',
     assert.ok(instrument, path);
     assert.match(instrument, /data-signal-portal/);
     assert.doesNotMatch(instrument, restriction);
-    assert.match(page, new RegExp('<article class="card"><h3>[^<]+</h3><p class="price">[^<]*297[^<]*</p><p>[^<]*' + restriction.source, 'i'));
+    assert.match(page, new RegExp('<article class="card"><h3>[^<]+</h3><p class="price">[^<]*47[^<]*</p><p>[^<]*' + restriction.source, 'i'));
     assert.equal((page.match(new RegExp(restriction.source, 'gi')) || []).length, 1);
   }
 });

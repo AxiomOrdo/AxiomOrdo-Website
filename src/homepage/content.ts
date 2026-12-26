@@ -29,7 +29,7 @@ export const hero = {
 export const signal = {
   name: "Ordo Signal",
   /** Brief wording. The entry price is the 50-page report on /signal#services. */
-  offer: { lead: "Website readiness audits", price: "from £297" },
+  offer: { lead: "Website readiness audits", price: "from £47" },
   summary: "See how clearly search engines and AI tools can read your website.",
   action: { label: "Check your website for free", href: `${AO}/signal/website-checker` },
   actionNote: "Sign in with Google to check up to 50 public pages. No card needed.",
@@ -67,7 +67,7 @@ export const tools: Tool[] = [
     job: "Audit how search engines and AI tools read your website",
     href: `${AO}/signal`,
     external: false,
-    note: "Check for free, then choose the £297 Business report or request a larger review.",
+    note: "Check for free, then choose the £47 Business report or request a larger review.",
   },
   {
     /*
