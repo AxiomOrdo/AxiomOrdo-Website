@@ -10,7 +10,7 @@ export function activateSignalPage(source, origin) {
   if (!allowedHost || url.protocol !== 'https:' || url.origin !== origin || url.username || url.password || url.port) {
     throw new Error('SIGNAL_PORTAL_ORIGIN must be the verified HTTPS Signal origin.');
   }
-  const portalLink = /data-signal-portal href="https:\/\/[^/"]+\/(\?lang=(?:en|es))"/;
+  const portalLink = /data-signal-portal href="https:\/\/[^/"]+\/(\?lang=(?:en|es))"/g;
   if (!portalLink.test(source)) throw new Error('Missing localized Signal portal link.');
   return source.replace(portalLink, `data-signal-portal href="${url.origin}/$1"`);
 }

@@ -4,8 +4,8 @@
 // 10 December: reviewed branch repairs and page-specific FAQ copy.
 export const signalDates = {
   ...Object.fromEntries(['full-website-review', 'ecommerce-website-audit', 'website-audit-service'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-24' }])),
-  '/signal': { file: 'signal/index.html', modified: '2026-12-24' },
-  '/signal/es/': { file: 'signal/es/index.html', modified: '2026-12-24', locale: 'es' },
+  '/signal': { file: 'signal/index.html', modified: '2026-12-28' },
+  '/signal/es/': { file: 'signal/es/index.html', modified: '2026-12-28', locale: 'es' },
   ...Object.fromEntries(['how-to-improve-my-website'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-10' }])),
   ...Object.fromEntries(['ai-website-modernisation', 'website-redesign-migration'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-10' }])),
   ...Object.fromEntries(['website-checker', 'why-my-website-isnt-generating-leads', 'website-not-showing-on-google'].map(slug => [`/signal/${slug}`, { file: `signal/${slug}.html`, modified: '2026-12-12' }])),
