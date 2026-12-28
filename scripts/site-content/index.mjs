@@ -30,6 +30,7 @@ export const navTitles = {
   "/resources": "Resources",
   "/resources/insights": "Insights",
   "/resources/guides": "Guides",
+  "/resources/guides/eu-ets-maritime": "Maritime EU ETS",
   "/resources/tools": "Tools",
   "/resources/case-studies": "Case studies",
   "/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/": "30-day AI rollout plan",
