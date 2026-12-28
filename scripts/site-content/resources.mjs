@@ -250,7 +250,7 @@ export const resourceDocuments = {
     description:
       "Implementation guides published by AxiomOrdo and Meriden Compliance, with the scope, audience and review date stated for each.",
     owner: "Phillip Inzaghi, founder and director",
-    updated: "8 December 2026",
+    updated: "28 December 2026",
     scope: "Implementation guidance and checklists",
     actions: [
       ["Read the 30-day plan", "/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/"],
@@ -263,6 +263,12 @@ export const resourceDocuments = {
           caption: "Guides and checklists currently published",
           columns: ["Guide", "Audience", "Reviewed", "What it does"],
           rows: [
+            [
+              "[Maritime EU ETS in 2027 for 2026 emissions](/resources/guides/eu-ets-maritime)",
+              "Fleet, QHSE, commercial and finance teams",
+              "28 December 2026",
+              "Check ship and voyage scope, reporting deadlines and allowance surrender for 2026 emissions",
+            ],
             [
               "[30-Day AI Rollout Plan for Maritime Teams](/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/)",
               "DPAs, QHSE managers and shore teams introducing controlled AI use",
@@ -300,6 +306,95 @@ export const resourceDocuments = {
       ["Insights", "/resources/insights"],
       ["Case studies", "/resources/case-studies"],
     ],
+  },
+  "/resources/guides/eu-ets-maritime": {
+    eyebrow: "Maritime · Published 28 December 2026",
+    title: "Maritime EU ETS in 2027 for 2026 emissions",
+    description: "Prepare verified reports for 2026 emissions by 31 March 2027, or earlier if required, and surrender allowances by 30 September 2027. Check which ships and voyages count.",
+    owner: "AxiomOrdo Ltd",
+    updated: "28 December 2026",
+    scope: "Fleet, QHSE, commercial and finance teams · EU and EEA shipping",
+    actions: [["Read the EU maritime ETS guidance", "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en"], ["Browse all guides", "/resources/guides"]],
+    sections: [
+      {
+        heading: "What changes on the 2026 account?",
+        paragraphs: [
+          "The EU Emissions Trading System (ETS) reaches full phase-in for shipping in the 2026 reporting year. Under Article 3gb, the phase-in rate for 2026 is 100% of the verified emissions subject to surrender. First determine which voyages and port activities count. For a typical leg between a covered European port and an outside port, 200 tonnes of CO₂ equivalent contribute 100 tonnes to the obligation.",
+          "The 70% step belonged to 2025 emissions surrendered in 2026. For 2026 emissions, include methane and nitrous oxide alongside carbon dioxide. Maritime monitoring, reporting and verification (MRV) has covered all three gases since 2024. Check the gas breakdown before reusing last year’s spreadsheet. See the [ETS Directive 2003/87/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02003L0087-20240301) and [Commission maritime ETS FAQ](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en).",
+        ],
+      },
+      {
+        heading: "Put four dates in the 2027 calendar",
+        bullets: [
+          "31 March • Submit verified 2026 ship reports and, for ETS activity, verified company totals through THETIS-MRV. The administering authority can require earlier reporting, as early as 28 February. Confirm the date and agree a timetable with an independent accredited verifier.",
+          "1 April • By this date the prior year’s emissions must appear as verified in the Union Registry. Check beforehand. A missing entry or verification can block the account.",
+          "30 June • Check carriage of a valid MRV document of compliance on ships covered by Article 18 that made voyages in the reporting period and call at covered ports.",
+          "30 September • Surrender the required allowances in the Union Registry through the responsible shipping company’s Maritime Operator Holding Account (MOHA). A positive balance alone does not complete surrender. Retain the transaction confirmation.",
+        ],
+        after: [
+          "Check the [Commission compliance calendar](https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/monitoring-reporting-and-verification_en), [MRV Regulation 2015/757](https://eur-lex.europa.eu/eli/reg/2015/757/2025-01-01/eng/pdf) and [Union Registry Regulation 2019/1122](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R1122-20260427) against the instructions for your account.",
+        ],
+      },
+      {
+        heading: "Which ships belong in the calculation?",
+        paragraphs: [
+          "Start with the ship’s certified gross tonnage (GT), activity and actual port calls, regardless of flag. Both MRV and the maritime ETS generally cover ships of 5,000 GT or more transporting cargo or passengers commercially on qualifying voyages. Offshore ships of at least 5,000 GT enter for 2027 emissions, ordinarily surrendered in 2028.",
+          "Since 2025, MRV has also covered offshore ships from 400 GT and general cargo ships from 400 to below 5,000 GT. A 4,500 GT general cargo ship can therefore have MRV duties without a 2026 maritime ETS surrender obligation. Confirm the ship category before applying that example.",
+          "Warships, fishing and fish-processing ships and certain non-commercial government ships are among the exclusions. Check Article 2 of the [MRV Regulation 2015/757](https://eur-lex.europa.eu/eli/reg/2015/757/2025-01-01/eng/pdf) and the [Commission maritime MRV FAQ](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en) for the full test, particularly for mixed activity.",
+        ],
+      },
+      {
+        heading: "Which stops change the voyage boundary?",
+        paragraphs: [
+          "For a covered ship, normally count all emissions between two covered ports and all emissions within a covered port, including time at berth and movements in port. Count 50% on a voyage between a covered port and an outside port in either direction. Norway and Iceland participate through the EEA. Check each territory and any route-specific derogations, including for certain island services, in the [Commission maritime ETS FAQ](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en).",
+          "A port where the ship loads or unloads cargo or embarks or disembarks passengers normally qualifies. Stopping solely to refuel does not split the voyage. Crew relief alone counts for offshore ships, unlike other ships. Keep the record of what actually happened at each stop.",
+          "For container ships, a stop at a listed neighbouring container transhipment port does not split the voyage. Abu Qir and Damietta in Egypt joined the list on 10 December 2026. Use the arrival time. A ship arriving on 9 December and leaving on 10 December falls under the earlier list for that stop. See the [port list amendment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2562) and [Commission MRV examples](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+        ],
+      },
+      {
+        heading: "Who signs off and who pays?",
+        paragraphs: [
+          "Start with the registered owner. An International Safety Management (ISM) company that assumes the full ISM responsibilities can also take on ETS and MRV under a documented mandate. Check the ships and effective date in the evidence supplied to the administering authority. Without the required mandate the registered owner remains responsible. See the [Company mandate rules 2023/2599](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32023R2599).",
+          "When the responsible company changes, the outgoing company must submit its verified partial report as close to handover as practicable and within three months. Submit through THETIS-MRV before releasing the ship from the outgoing fleet. Each company accounts for its own period. See the [Commission’s handover guidance](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+          "If another party contractually takes responsibility for fuel purchase or ship operation, Article 3gc of the [ETS Directive 2003/87/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02003L0087-20240301) provides for reimbursement of surrender costs. Operation here concerns cargo decisions or route and speed. Check national implementation and the contract. Agree the evidence, price basis, currency, settlement date and correction process. The shipping company retains the surrender duty.",
+        ],
+      },
+      {
+        heading: "Three different figures for the same vessel",
+        bullets: [
+          "MRV records emissions from covered activities. Keep the whole relevant voyage in the monitoring record, including the share outside the ETS calculation.",
+          "The EU ETS converts the applicable emissions into an allowance obligation. One EU allowance (EUA) corresponds to one tonne of CO₂ equivalent (tCO₂e).",
+          "FuelEU Maritime measures the annual average lifecycle greenhouse gas intensity of energy used on board. Its general threshold is above 5,000 GT for covered commercial ships. The initial reduction is 2% against its reference value from 2025. Check its own scope and reporting cycle in the [Commission FuelEU Maritime guide](https://transport.ec.europa.eu/transport-modes/maritime/decarbonising-maritime-transport-fueleu-maritime_en). An ETS balance cannot establish FuelEU compliance.",
+        ],
+      },
+      {
+        heading: "What should you take to the verifier?",
+        paragraphs: [
+          "Start with the approved monitoring plan and a list of ships and responsibility periods. Pick one voyage and trace port times, cargo operations, fuel records, measurement units and gas factors back to the source. Record gaps and measurement uncertainty. Follow the plan’s data gap procedure and keep the evidence for each correction.",
+          "Reconcile the ship reports to the company total. Keep the verifier’s findings, reporting receipts and Registry transaction records separately. Use your authorised systems for vessel documents and account details.",
+          "AxiomOrdo provides this guide for internal preparation. It does not certify emissions, file reports, trade allowances or provide financial advice.",
+        ],
+      },
+      {
+        heading: "Does full phase-in cover our entire worldwide fleet?",
+        paragraphs: [
+          "No. Test each ship, activity and leg first. The phase-in applies to the resulting in-scope amount after the relevant rules and reliefs. See the [Commission maritime ETS FAQ](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en).",
+        ],
+      },
+      {
+        heading: "Can finance carry last year’s CO₂ total forward?",
+        paragraphs: [
+          "No. Reconcile 2026 fuel and activity records with methane and nitrous oxide in CO₂ equivalent as well as CO₂. Confirm the reporting year and the responsible company for each period. See the [Commission maritime MRV FAQ](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+        ],
+      },
+      {
+        heading: "Does the charterer take over surrender by paying for fuel?",
+        paragraphs: [
+          "Fuel responsibility can affect cost recovery. It does not by itself transfer the company’s Registry duty. Check the mandate and Article 3gc of the [ETS Directive 2003/87/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02003L0087-20240301).",
+        ],
+      },
+    ],
+    related: [["All guides", "/resources/guides"], ["EMSA guidance on THETIS-MRV", "https://www.emsa.europa.eu/thetis-mrv.html"]],
   },
 
   "/resources/tools": {

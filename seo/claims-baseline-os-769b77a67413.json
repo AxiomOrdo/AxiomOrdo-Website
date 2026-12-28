@@ -6,6 +6,14 @@
   "policy": "Every entry requires a reviewed classification, rationale and explicit file list. Generated unreviewed candidates fail the gate. Do not use blanket or wildcard exceptions.",
   "accepted": [
     {
+      "sentence": "Under Article 3gb, the phase-in rate for 2026 is 100% of the verified emissions subject to surrender.",
+      "class": "statutory percentage",
+      "note": "Directive 2003/87/EC Article 3gb(c), 2026 reporting period. This is the phase-in share after scope, not a performance promise or a worldwide emissions claim.",
+      "files": [
+        "architecture-v2/routes/resources/guides/eu-ets-maritime.html"
+      ]
+    },
+    {
       "sentence": "Binding authority is never presented as equivalent to guidance or opinion.",
       "class": "policy",
       "note": "Assessed page — hierarchy/scope rule stating what the site does not do (kept; not a performance promise).",
@@ -61,6 +69,7 @@
         "architecture-v2/routes/platforms.html",
         "architecture-v2/routes/resources/case-studies.html",
         "architecture-v2/routes/resources/guides.html",
+        "architecture-v2/routes/resources/guides/eu-ets-maritime.html",
         "architecture-v2/routes/resources/insights.html",
         "architecture-v2/routes/resources/tools.html",
         "architecture-v2/routes/resources.html",
