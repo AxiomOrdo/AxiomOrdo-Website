@@ -10,7 +10,8 @@
       "class": "statutory percentage",
       "note": "Directive 2003/87/EC Article 3gb(c), 2026 reporting period. This is the phase-in share after scope, not a performance promise or a worldwide emissions claim.",
       "files": [
-        "architecture-v2/routes/resources/guides/eu-ets-maritime.html"
+        "architecture-v2/routes/resources/guides/eu-ets-maritime.html",
+        "architecture-v2/routes/resources/guides/eu-ets-maritime/voyage-example.html"
       ]
     },
     {
@@ -70,6 +71,7 @@
         "architecture-v2/routes/resources/case-studies.html",
         "architecture-v2/routes/resources/guides.html",
         "architecture-v2/routes/resources/guides/eu-ets-maritime.html",
+        "architecture-v2/routes/resources/guides/eu-ets-maritime/voyage-example.html",
         "architecture-v2/routes/resources/insights.html",
         "architecture-v2/routes/resources/tools.html",
         "architecture-v2/routes/resources.html",

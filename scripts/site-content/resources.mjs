@@ -313,8 +313,9 @@ export const resourceDocuments = {
     description: "Prepare verified reports for 2026 emissions by 31 March 2027, or earlier if required, and surrender allowances by 30 September 2027. Check which ships and voyages count.",
     owner: "AxiomOrdo Ltd",
     updated: "28 December 2026",
+    modified: "2026-12-29",
     scope: "Fleet, QHSE, commercial and finance teams · EU and EEA shipping",
-    actions: [["Read the EU maritime ETS guidance", "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en"], ["Browse all guides", "/resources/guides"]],
+    actions: [["Work through the voyage example", "/resources/guides/eu-ets-maritime/voyage-example"], ["Read the EU maritime ETS guidance", "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en"]],
     sections: [
       {
         heading: "What changes on the 2026 account?",
@@ -395,6 +396,84 @@ export const resourceDocuments = {
       },
     ],
     related: [["All guides", "/resources/guides"], ["EMSA guidance on THETIS-MRV", "https://www.emsa.europa.eu/thetis-mrv.html"]],
+  },
+
+  "/resources/guides/eu-ets-maritime/voyage-example": {
+    eyebrow: "Maritime · Published 29 December 2026",
+    title: "When to apply 50% in a maritime EU ETS voyage",
+    description: "A bulk carrier records 1,480 tonnes of CO₂ equivalent. Follow four entries from Halifax to Hamburg to see why 880 tonnes count in this EU ETS example.",
+    owner: "AxiomOrdo Ltd",
+    updated: "28 December 2026",
+    modified: "2026-12-29",
+    scope: "Fictional 2026 voyage · Fleet, QHSE and finance teams",
+    actions: [["Read the 2027 reporting guide", "/resources/guides/eu-ets-maritime"]],
+    sections: [
+      {
+        heading: "Why halving the total loses 140 tonnes",
+        paragraphs: [
+          "Only the crossing from Canada to the Netherlands gets the half share in this example. Halving the entire record gives 740 tonnes. That calculation mistakenly halves the emissions in both European ports and on the voyage between them.",
+          "Start with the last and next qualifying ports of call. Under the EU Emissions Trading System (ETS), the usual share is half for a voyage between a covered port and an outside port in either direction. Count the full amount between covered ports and within a covered port. Check the port’s jurisdiction and any derogations before applying these rules.",
+        ],
+      },
+      {
+        heading: "Follow the cargo from Halifax to Hamburg",
+        paragraphs: [
+          "A fictional bulk carrier of 18,000 gross tonnage (GT) loads in Halifax, discharges part of its cargo in Rotterdam and unloads the rest in Hamburg. One company is responsible throughout. The three cargo calls qualify, all activity shown falls in 2026 and no special relief applies.",
+          "A stop solely to take on fuel during the Atlantic crossing leaves the voyage intact. Keep the emissions during that stop in the crossing total. If the ship also handled cargo, check the call again before drawing the boundary.",
+          "These invented figures are in tonnes of CO₂ equivalent (tCO₂e). They already include carbon dioxide, methane and nitrous oxide. Port figures include time at berth and movements inside the port, counted once.",
+        ],
+        steps: [
+          "Halifax to Rotterdam. Of 1,200 tCO₂e, count half, or 600.",
+          "Rotterdam port. Count all 40 tCO₂e.",
+          "Rotterdam to Hamburg. Both ports are covered, so count all 220 tCO₂e.",
+          "Hamburg port. Count all 20 tCO₂e.",
+        ],
+        after: [
+          "Add 600 + 40 + 220 + 20 to get 880 tCO₂e. The other 600 tonnes on the crossing stay in the monitoring, reporting and verification (MRV) record. The check is 880 + 600 = 1,480.",
+        ],
+        note: "The two port stays and the European leg together account for 280 tonnes. Counting only half of those 280 explains the 140-tonne shortfall.",
+      },
+      {
+        heading: "Which year sets the surrender rate?",
+        paragraphs: [
+          "Under Article 3gb, the phase-in rate for 2026 is 100% of the verified emissions subject to surrender. Apply it after deciding what counts. In this example the planning figure stays at 880 tCO₂e.",
+          "Maritime MRV has covered methane (CH₄) and nitrous oxide (N₂O) since 2024. They enter the maritime ETS calculation alongside CO₂ for 2026 emissions. See the [Commission’s maritime ETS guidance](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en).",
+          "For 2026, the usual deadline for verified ship reports and applicable company totals is 31 March 2027. The administering authority can require earlier submission, as early as 28 February. Surrender for those emissions is due by 30 September 2027. Check the [Commission’s reporting calendar](https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/monitoring-reporting-and-verification_en) and your authority’s instructions.",
+        ],
+      },
+      {
+        heading: "What if a container ship stops at a listed port?",
+        paragraphs: [
+          "For a container ship, disregard a listed neighbouring container transhipment stop when identifying the voyage endpoints. Keep emissions during the stop in the continuing voyage. The two qualifying endpoints determine the share.",
+          "Suppose a container ship sails from Valencia via Tanger Med to Rotterdam. Only Valencia and Rotterdam qualify in this scenario. Both are covered, so the whole voyage counts, including the stop. Using 50% just because the ship stopped in Morocco would undercount this voyage.",
+          "The list includes East Port Said and Tanger Med. Regulation (EU) 2026/2562 added Abu Qir and Damietta from 10 December 2026. For the additions, check arrival time. A 9 December arrival followed by departure on the 10th is assessed under the earlier list. See the [Commission’s MRV port examples](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+        ],
+      },
+      {
+        heading: "Does changing an offshore vessel’s crew split the voyage?",
+        paragraphs: [
+          "Consider a separate fictional 6,500 GT service operation vessel in January 2027. Assume its certification confirms offshore service and the operation is otherwise covered. Between two qualifying calls it stops at a port in the European Economic Area.",
+        ],
+        bullets: [
+          "Its own crew changes. The port counts as a call for this offshore ship. Use the arrival and departure records to separate the legs.",
+          "It takes on fuel only. Keep the voyage together and retain the bunker delivery note and readings.",
+          "The log gives no purpose. Leave the boundary unresolved. Reconcile the bridge log with the agent’s statement and any crew-change or fuel records before assigning a share.",
+        ],
+        after: [
+          "Check the crew’s role. A technician transfer alone does not establish relief of the ship’s own crew. An offshore worksite is not automatically a port.",
+          "MRV extended to qualifying offshore ships of 400 GT and above in 2025. The offshore ETS extension starts with 2027 emissions for qualifying offshore ships of 5,000 GT or more. The usual surrender date for 2027 emissions is 30 September 2028. See the [Commission’s offshore scope guidance](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+        ],
+      },
+      {
+        heading: "What can finance use?",
+        paragraphs: [
+          "For illustration, one EU allowance corresponds to one tCO₂e. At an assumed €70 per allowance, 880 × €70 gives €61,600. At €80 the figure is €70,400. A €10 change moves this illustration by €8,800.",
+          "These are hypothetical prices. To estimate a funding need, reconcile the verified company total, applicable adjustments and available allowances. Keep contractual cost recovery separate. This example provides no market quote, financial advice, accredited verification or determination of a ship’s liability.",
+          "Before using the figures in a budget, check who must surrender allowances and who may recover costs in the [2027 reporting guide](/resources/guides/eu-ets-maritime).",
+        ],
+      },
+    ],
+    related: [["Maritime EU ETS in 2027 for 2026 emissions", "/resources/guides/eu-ets-maritime"]],
   },
 
   "/resources/tools": {
