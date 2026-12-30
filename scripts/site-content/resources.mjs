@@ -313,7 +313,7 @@ export const resourceDocuments = {
     description: "Prepare verified reports for 2026 emissions by 31 March 2027, or earlier if required, and surrender allowances by 30 September 2027. Check which ships and voyages count.",
     owner: "AxiomOrdo Ltd",
     updated: "28 December 2026",
-    modified: "2026-12-29",
+    modified: "2026-12-30",
     scope: "Fleet, QHSE, commercial and finance teams · EU and EEA shipping",
     actions: [["Work through the voyage example", "/resources/guides/eu-ets-maritime/voyage-example"], ["Read the EU maritime ETS guidance", "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en"]],
     sections: [
@@ -372,6 +372,7 @@ export const resourceDocuments = {
         heading: "What should you take to the verifier?",
         paragraphs: [
           "Start with the approved monitoring plan and a list of ships and responsibility periods. Pick one voyage and trace port times, cargo operations, fuel records, measurement units and gas factors back to the source. Record gaps and measurement uncertainty. Follow the plan’s data gap procedure and keep the evidence for each correction.",
+          "Use the [fuel records checklist](/resources/guides/eu-ets-maritime/reporting-checklist) to trace a day’s readings from the ship to the shore spreadsheet.",
           "Reconcile the ship reports to the company total. Keep the verifier’s findings, reporting receipts and Registry transaction records separately. Use your authorised systems for vessel documents and account details.",
           "AxiomOrdo provides this guide for internal preparation. It does not certify emissions, file reports, trade allowances or provide financial advice.",
         ],
@@ -404,7 +405,7 @@ export const resourceDocuments = {
     description: "A bulk carrier records 1,480 tonnes of CO₂ equivalent. Follow four entries from Halifax to Hamburg to see why 880 tonnes count in this EU ETS example.",
     owner: "AxiomOrdo Ltd",
     updated: "28 December 2026",
-    modified: "2026-12-29",
+    modified: "2026-12-30",
     scope: "Fictional 2026 voyage · Fleet, QHSE and finance teams",
     actions: [["Read the 2027 reporting guide", "/resources/guides/eu-ets-maritime"]],
     sections: [
@@ -469,11 +470,83 @@ export const resourceDocuments = {
         paragraphs: [
           "For illustration, one EU allowance corresponds to one tCO₂e. At an assumed €70 per allowance, 880 × €70 gives €61,600. At €80 the figure is €70,400. A €10 change moves this illustration by €8,800.",
           "These are hypothetical prices. To estimate a funding need, reconcile the verified company total, applicable adjustments and available allowances. Keep contractual cost recovery separate. This example provides no market quote, financial advice, accredited verification or determination of a ship’s liability.",
+          "To check the fuel quantities behind the emissions, follow the [ship and shore fuel records checklist](/resources/guides/eu-ets-maritime/reporting-checklist).",
           "Before using the figures in a budget, check who must surrender allowances and who may recover costs in the [2027 reporting guide](/resources/guides/eu-ets-maritime).",
         ],
       },
     ],
     related: [["Maritime EU ETS in 2027 for 2026 emissions", "/resources/guides/eu-ets-maritime"]],
+  },
+
+  "/resources/guides/eu-ets-maritime/reporting-checklist": {
+    eyebrow: "Maritime · Published 30 December 2026",
+    title: "Maritime MRV and EU ETS fuel records checklist",
+    description: "Trace one day’s fuel use from the bridge and engine-room logs to the shore spreadsheet. Check the units, explain differences and flag missing evidence.",
+    owner: "AxiomOrdo Ltd",
+    updated: "29 December 2026",
+    modified: "2026-12-30",
+    scope: "Ship and shore teams · Historical records · Fictional worked example",
+    actions: [["Read the reporting guide", "/resources/guides/eu-ets-maritime"], ["Check voyage boundaries", "/resources/guides/eu-ets-maritime/voyage-example"]],
+    sections: [
+      {
+        heading: "Start with a day you have already recorded",
+        paragraphs: [
+          "Pick a completed 24-hour period and one fuel grade. Ask the bridge, engine room and shore team to point to the records behind the same figure. Can someone reproduce the tonnes entered in the spreadsheet?",
+          "This is a suggested spot check. Keep the monitoring method, intervals and reporting boundaries in the ship’s monitoring plan. Compare the clock settings first. Noon to noon on ship’s time can span 23 or 25 hours after a clock change. Split the record at an arrival if the plan calls for separate sea and port figures.",
+        ],
+      },
+      {
+        heading: "1. Match the ship, dates and coverage",
+        bullets: [
+          "Shore team. Check the IMO number, ship type and gross tonnage against dated statutory or class records. Confirm the company responsible on that day. Use the monitoring plan revision in force for that interval. Check for gaps or overlaps at handover.",
+          "Bridge. Keep the original log times and UTC offsets. Compare the UTC start and finish with the engine log. Mark berth departures, arrivals, anchoring and any change of activity. Explain the purpose of each stop using the log and agent’s records.",
+          "Engine room. List the consumers, meters or tanks behind the total. Check whether the spreadsheet covers the same fuel and equipment, including any applicable auxiliaries and boilers.",
+        ],
+        note: "Check coverage for the year concerned. Maritime monitoring, reporting and verification (MRV) extended to qualifying offshore ships of 400 GT and above in 2025. The EU Emissions Trading System (ETS) offshore extension starts with 2027 emissions for qualifying offshore ships of 5,000 GT and above. See the [Commission’s ship scope guidance](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en).",
+      },
+      {
+        heading: "2. Follow the measurement back to its source",
+        paragraphs: [
+          "Use the checks that fit the plan. The [Commission’s maritime guidance, sections 4.5 and 6.2 (PDF)](https://climate.ec.europa.eu/document/download/31875b4f-39b9-4cde-a4e2-fbb8f65ee703_en?filename=policy_transport_shipping_gd1_maritime_en.pdf) explains fuel methods and data controls.",
+        ],
+        bullets: [
+          "Delivery notes and stocks. Match the bunker delivery note to the fuel grade, quantity and receipt date. Reconcile opening stock plus deliveries, less fuel removed from the ship and closing stock. An internal tank transfer can change a tank balance without changing the ship total.",
+          "Tank readings. Check the sounding or gauge record, tank identity, conversion table and time. Under Method B, check all fuel tanks daily at sea and at each bunkering or de-bunkering.",
+          "Flow meters. Match each meter ID to its consumer and check the unit, calibration record and uncertainty. Distinguish a cumulative reading from a flow rate. Investigate resets, return flows and missing intervals before combining readings.",
+        ],
+      },
+      {
+        heading: "3. Find the two-tonne spreadsheet error",
+        paragraphs: [
+          "Use a fictional interval from 12:00 UTC on 3 June to 12:00 UTC on 4 June 2026. One net meter covers all use of the selected grade. There were no deliveries or removals. The recorded density applies at the same temperature as the measured volume.",
+        ],
+        steps: [
+          "Subtract the opening reading from the closing reading. 2,012.5 m³ − 2,000.0 m³ = 12.5 m³.",
+          "Convert volume to mass. 12.5 m³ × 840 kg/m³ = 10,500 kg, or 10.5 tonnes of fuel.",
+          "Cross-check the stock record. 48.0 tonnes opening − 37.5 tonnes closing = 10.5 tonnes used.",
+          "The spreadsheet shows 12.5 tonnes. The volume was copied into a mass column, overstating use by 2.0 tonnes. Preserve the original cell, correct the unit conversion and recheck the totals that use it.",
+        ],
+        note: "Use the density source and temperature basis applicable to the measurement. Do not multiply a mass reading by density again. The result here is fuel mass. Calculating greenhouse gases needs the applicable method and factors.",
+      },
+      {
+        heading: "4. Separate a copying error from a missing reading",
+        paragraphs: [
+          "If the source exists, compare the original with the cell, formula range and units. Check for duplicate rows and hidden filters. Record the old value, correction, reason, evidence reference, person and date.",
+          "If a reading is missing, mark the affected interval and any dependent total as unresolved. Follow the monitoring plan’s alternative method or data source. For missing emissions data without a listed alternative, use an appropriate conservative estimate under Annex I, Part C of the MRV Regulation. Keep the basis and flag the estimate. Do not silently enter zero.",
+          "If you estimate under point 2.1 or temporarily depart from the plan under point 2.2, point 2.3 requires the company to document how it will prevent a repeat and amend the plan under Article 7 without undue delay. See [Commission guidance on data gaps, section 7.4.4 (PDF)](https://climate.ec.europa.eu/document/download/31875b4f-39b9-4cde-a4e2-fbb8f65ee703_en?filename=policy_transport_shipping_gd1_maritime_en.pdf).",
+        ],
+      },
+      {
+        heading: "5. Give the next person a traceable record",
+        paragraphs: [
+          "Use the existing handover record. For example, “Fuel sheet, row 18. Engine log E4 and stock sheet S2 agree at 10.5 tonnes. Original entry 12.5 tonnes. Shore reviewer to check the monthly total before close.” Keep the source date, revision and reviewer’s decision with the entry.",
+          "On a change of company, the outgoing company must submit its verified partial emissions report as close as practicable to the change and within three months. Submit in THETIS-MRV before releasing the ship from the outgoing fleet. Check the [Commission’s change-of-company instructions](https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-monitoring-reporting-and-verification-maritime-transport-emissions_en).",
+          "Keep the internal check, independent accredited verification, reporting receipt and Union Registry surrender confirmation separate. The [reporting guide](/resources/guides/eu-ets-maritime) explains the dates. Use the [voyage example](/resources/guides/eu-ets-maritime/voyage-example) if a stop changes the boundary.",
+        ],
+        note: "Next step. Choose one closed interval and ask a colleague to reproduce the fuel total in your own records. Keep vessel data in your authorised workspace. This exercise is for historical records only. It does not process live data, file reports, certify figures or establish compliance.",
+      },
+    ],
+    related: [["Maritime EU ETS reporting guide", "/resources/guides/eu-ets-maritime"], ["Worked voyage example", "/resources/guides/eu-ets-maritime/voyage-example"]],
   },
 
   "/resources/tools": {
