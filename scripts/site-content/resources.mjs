@@ -374,6 +374,7 @@ export const resourceDocuments = {
           "Start with the approved monitoring plan and a list of ships and responsibility periods. Pick one voyage and trace port times, cargo operations, fuel records, measurement units and gas factors back to the source. Record gaps and measurement uncertainty. Follow the plan’s data gap procedure and keep the evidence for each correction.",
           "Use the [fuel records checklist](/resources/guides/eu-ets-maritime/reporting-checklist) to trace a day’s readings from the ship to the shore spreadsheet.",
           "Reconcile the ship reports to the company total. Keep the verifier’s findings, reporting receipts and Registry transaction records separately. Use your authorised systems for vessel documents and account details.",
+          "Try the [fictional fuel evidence demo](/samples/maritime-ets.html). Compare four precomputed examples and see why a missing day puts a result on hold. You cannot upload vessel records or calculate live emissions.",
           "AxiomOrdo provides this guide for internal preparation. It does not certify emissions, file reports, trade allowances or provide financial advice.",
         ],
       },
