@@ -102,9 +102,9 @@ test('Signal intent links and example scopes preserve the live free check and wr
   assert.match(standard, /automated PDF/i);
   assert.match(standard, /Website changes and follow-up reports are not included/i);
   const larger = read('public/signal/full-website-review.html');
-  assert.match(larger, /£397 to 250 pages · £497 to 500/i);
-  assert.match(larger, /written quote only/i);
-  assert.match(larger, /above 500 pages need a bespoke quote/i);
+  assert.match(larger, /Larger or uncertain scopes \u00b7 written quote/i);
+  assert.match(larger, /Agree the public page coverage and price in writing/i);
+  for (const page of [standard, larger]) assert.doesNotMatch(page, /\u00a3297|\u00a3397|\u00a3497|&pound;(?:297|397|497)/i);
   assert.match(larger, /not an unlimited crawl/i);
   const modernisation = read('public/signal/ai-website-modernisation.html');
   assert.match(modernisation, /scoped and quoted separately/i);
