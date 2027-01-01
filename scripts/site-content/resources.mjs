@@ -102,6 +102,11 @@ export const resourceDocuments = {
           columns: ["Item", "Type", "What it gives you"],
           rows: [
             [
+              "[Maritime EU ETS and MRV evidence guide](/resources/guides/eu-ets-maritime) / [Fictional demo](/samples/maritime-ets.html)",
+              "Guide and demonstration",
+              "Guide published 28 December 2026; fictional fuel evidence demo published 31 December 2026. Compare original, corrected and incomplete records. No vessel records required.",
+            ],
+            [
               "[30-Day AI Rollout Plan for Maritime Teams](/meriden/resources/30-day-ai-rollout-plan-for-maritime-teams/)",
               "Guide",
               "A four-week sequence covering permitted use, confidentiality, pilot controls, human review, evidence retention and management review",
